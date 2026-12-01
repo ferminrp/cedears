@@ -31,6 +31,8 @@ Each feature file uses H1, one intro paragraph, then these H2 sections in order:
 ## Features
 
 - [Site navigation](./site-nav.md) — Desktop **Secciones** bar; mobile bottom tabs + **Más** sheet; prefetch, progress bar, PWA notes, www→apex gateway.
+- [Nuevos CEDEARs](./nuevos-cedears.md) — `/nuevos-cedears` recent BYMA listings (inferred dates, FAQ, archive).
+- [Cómo comprar CEDEARs](./como-comprar-cedears.md) — `/como-comprar-cedears` beginner guide (TOC, steps, FAQ).
 - [Home list and search](./home-list.md) — top-100 table, A–Z index, `/api/cedears-live` interactive list, mobile row layout, search/filters, export buttons.
 - [Categorías](./categorias.md) — índice `/categorias`, listas temáticas `/categoria/{slug}`, redirects legacy.
 - [CEDEAR detail](./cedear-detail.md) — per-ticker page, breadcrumb, similares, chart, FAQs.

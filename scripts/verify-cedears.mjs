@@ -275,10 +275,23 @@ async function smokeCanonicals(baseUrl, sampleTicker, artifactDir) {
       path: `/cedear/${encodeURIComponent(sampleTicker)}`,
       expected: `${canonicalOrigin}/cedear/${encodeURIComponent(sampleTicker)}`,
     },
+    {
+      path: "/nuevos-cedears",
+      expected: `${canonicalOrigin}/nuevos-cedears`,
+    },
+    {
+      path: "/como-comprar-cedears",
+      expected: `${canonicalOrigin}/como-comprar-cedears`,
+    },
+    { path: "/mcp", expected: `${canonicalOrigin}/mcp` },
   ]
   const results = []
   for (const check of checks) {
-    const res = await fetchUrl(`${baseUrl}${check.path}`)
+    const headers =
+      check.path === "/mcp"
+        ? { Accept: "text/html,application/xhtml+xml" }
+        : {}
+    const res = await fetchUrl(`${baseUrl}${check.path}`, { headers })
     const html = res.body.toString("utf8")
     const href = extractCanonicalHref(html)
     const inHead = isCanonicalInHead(html)
@@ -431,9 +444,22 @@ async function smokeMcp(baseUrl) {
   assert.equal(rpc.status, 200, "POST /mcp tools/list")
   assert.equal(JSON.parse(rpc.body).result.tools.length, 3)
   const sitemap = await requestUrl(`${baseUrl}/sitemap.xml`)
-  for (const path of ["/ratios", "/dividendos", "/mcp"]) {
+  for (const path of [
+    "/ratios",
+    "/dividendos",
+    "/mcp",
+    "/nuevos-cedears",
+    "/como-comprar-cedears",
+  ]) {
     assert.ok(sitemap.body.includes(`${path}</loc>`), `sitemap includes ${path}`)
   }
+  const wellKnown = await requestUrl(`${baseUrl}/.well-known/mcp.json`)
+  assert.equal(wellKnown.status, 200, "GET /.well-known/mcp.json")
+  const discovery = JSON.parse(wellKnown.body)
+  assert.ok(
+    discovery.icons?.[0]?.src?.includes("mcp-icon-512.png"),
+    "well-known icons include mcp-icon-512.png",
+  )
   const cdn = (sitemap.headers["cdn-cache-control"] ?? "").toLowerCase()
   assert.ok(
     cdn.includes("max-age=3600") && cdn.includes("stale-while-revalidate=86400"),
@@ -827,6 +853,42 @@ async function captureMcpScreenshots(baseUrl, artifactDir, browser) {
     await page.screenshot({ path: join(artifactDir, `mcp-${width}.png`), fullPage: true })
     await page.close()
   }
+  const dark = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+    colorScheme: "dark",
+  })
+  await dark.goto(`${baseUrl}/mcp`, { waitUntil: "networkidle", timeout: 120_000 })
+  await dark.waitForSelector("h1")
+  await dark.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)))
+  await assertNoHorizontalOverflow(dark, "mcp 1440px dark")
+  await dark.screenshot({ path: join(artifactDir, "mcp-1440-dark.png"), fullPage: true })
+  await dark.close()
+}
+
+async function captureSeoGuideScreenshots(baseUrl, artifactDir, browser) {
+  const pages = [
+    { path: "/nuevos-cedears", prefix: "nuevos-cedears" },
+    { path: "/como-comprar-cedears", prefix: "como-comprar-cedears" },
+  ]
+  for (const { path, prefix } of pages) {
+    for (const { width, height, suffix } of [
+      { width: 390, height: 844, suffix: "390" },
+      { width: 1440, height: 900, suffix: "1440" },
+    ]) {
+      const page = await browser.newPage({ viewport: { width, height } })
+      await page.goto(`${baseUrl}${path}`, {
+        waitUntil: "networkidle",
+        timeout: 120_000,
+      })
+      await page.waitForSelector("h1")
+      await assertNoHorizontalOverflow(page, `${prefix} ${suffix}px`)
+      await page.screenshot({
+        path: join(artifactDir, `${prefix}-${suffix}.png`),
+        fullPage: false,
+      })
+      await page.close()
+    }
+  }
 }
 
 async function captureDividendosScreenshots(baseUrl, artifactDir, browser) {
@@ -1126,6 +1188,7 @@ async function captureScreenshots(baseUrl, artifactDir, setBrowser) {
     })
 
 
+    await captureSeoGuideScreenshots(baseUrl, artifactDir, browser)
     await captureMcpScreenshots(baseUrl, artifactDir, browser)
     await captureDividendosScreenshots(baseUrl, artifactDir, browser)
   } finally {

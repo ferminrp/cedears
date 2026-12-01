@@ -84,7 +84,7 @@ node scripts/verify-cedears.mjs --mode workers --port 8787 --artifact-dir /opt/c
 pnpm test
 ```
 
-Covers `lib/` tools plus registry, MCP, and Workers edge tests: `tests/server-json.test.ts` (root `server.json` vs MCP Registry schema), `tests/mcp.test.ts` (`prefersMcpDocsHtml`), `tests/dividends-cache.test.ts` (failed dividend loads are not cached), `tests/www-apex-cache.test.ts` and `tests/worker-gateway.test.ts` (www→apex redirect + Workers Cache host partitioning; merged #96).
+Covers `lib/` tools plus registry, MCP, and Workers edge tests: `tests/server-json.test.ts` (root `server.json` vs MCP Registry schema), `tests/mcp.test.ts` (`prefersMcpDocsHtml`), `tests/mcp-docs-metadata.test.ts` (well-known `icons`, Twitter metadata), `tests/middleware-redirect-origin.test.ts` (preview vs apex redirect origins), `tests/dividends-cache.test.ts` (failed dividend loads are not cached), `tests/www-apex-cache.test.ts` and `tests/worker-gateway.test.ts` (www→apex redirect + Workers Cache host partitioning).
 
 **Build check (no server):**
 
@@ -101,8 +101,8 @@ Default artifact directory: `.verify-artifacts/<run-id>/` or pass `--artifact-di
 | Artifact | Proves |
 | --- | --- |
 | `doctor.txt` | Instance healthy, JSON feed reachable |
-| `smoke.json` | Key routes return expected status (includes `GET /api/cedears-live`, unknown category 404, `/categoria/tecnologia` 200, `POST /mcp` `tools/list`, `smokeMcp` Accept negotiation, sitemap `CDN-Cache-Control`, filtered `/dividendos` robots) |
-| `canonical-smoke.json` | Absolute `rel=canonical` in initial `<head>` for home, categorías, sample CEDEAR, tecnología — expected URLs use production origin `https://cedears.com` (+ path), not the local `VERIFY_BASE_URL` |
+| `smoke.json` | Key routes return expected status (includes `GET /api/cedears-live`, unknown category 404, `/categoria/tecnologia` 200, `/nuevos-cedears`, `/como-comprar-cedears`, `POST /mcp` `tools/list`, `smokeMcp` Accept negotiation + `/.well-known/mcp.json` icons, sitemap `CDN-Cache-Control`, filtered `/dividendos` robots) |
+| `canonical-smoke.json` | Absolute `rel=canonical` in initial `<head>` for home, categorías, sample CEDEAR, tecnología, `/nuevos-cedears`, `/como-comprar-cedears`, and `/mcp` — expected URLs use production origin `https://cedears.com` (+ path), not the local `VERIFY_BASE_URL` |
 | `home-desktop.png` | Home renders on desktop |
 | `home-1440.png` | Home at 1440×900 without horizontal overflow |
 | `home-390.png` | Home at 390×844 without horizontal overflow |
@@ -128,6 +128,11 @@ Default artifact directory: `.verify-artifacts/<run-id>/` or pass `--artifact-di
 | `mcp-768.png` | MCP docs at 768px |
 | `mcp-1024.png` | MCP docs at 1024px |
 | `mcp-1440.png` | MCP docs at 1440px |
+| `mcp-1440-dark.png` | MCP docs at 1440px in dark color scheme |
+| `nuevos-cedears-390.png` | `/nuevos-cedears` mobile layout |
+| `nuevos-cedears-1440.png` | `/nuevos-cedears` desktop layout |
+| `como-comprar-cedears-390.png` | `/como-comprar-cedears` mobile layout |
+| `como-comprar-cedears-1440.png` | `/como-comprar-cedears` desktop layout |
 | `summary.json` | Run metadata and pass/fail |
 | `server.log` | Dev/workers stdout when the helper launched the server |
 

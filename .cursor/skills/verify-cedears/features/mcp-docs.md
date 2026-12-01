@@ -12,7 +12,9 @@ Spanish documentation for connecting assistants to the public CEDEARs MCP. Brows
 - `mcp-tools-section` — tool cards from `TOOL_DEFINITIONS` (Spanish copy in `lib/mcp-docs.ts`).
 - `mcp-setup-steps` — numbered steps for Claude, Claude Code, Cursor, ChatGPT with copyable snippets and official links.
 - `mcp-faq` — eight FAQs via `CedearFaqs` + FAQPage JSON-LD in the page HTML.
-- `mcp-discovery` — `/mcp` in sitemap; footer and home link to the guide.
+- `mcp-discovery` — `/mcp` in sitemap; footer and home link to the guide; `/.well-known/mcp.json` exposes registry metadata including `mcp-icon-512.png`.
+- `mcp-a11y-shell` — global **Saltar al contenido** skip link (`components/site-shell.tsx`) and touch-friendly **Copiar** on the MCP URL snippet (`components/copy-button.tsx`).
+- `mcp-theme` — JSON sample blocks use readable light/dark surfaces (`components/json-highlight.tsx`, `app/globals.css`); harness captures `mcp-1440-dark.png` in dark color scheme.
 
 ## How to get to it (user POV)
 
@@ -28,10 +30,10 @@ Preconditions:
 
 - **HTML negotiation.** `page.goto(\`${VERIFY_BASE_URL}/mcp\`)` (Playwright sends browser Accept). Expect H1 **Conectá cedears.com a tu asistente de IA**.
 - **Overflow and touch.** Harness opens all `<details>`, asserts no horizontal overflow, and touch targets ≥44px on main actions at 390, 768, 1024, 1440 (`mcp-{width}.png`).
-- **HTTP smoke (no browser).** Harness `smokeMcp` asserts HTML vs JSON vs SSE, `POST tools/list`, sitemap lists `/mcp`, and HTML responses are `no-store`.
+- **HTTP smoke (no browser).** Harness `smokeMcp` asserts HTML vs JSON vs SSE, `POST tools/list`, sitemap lists `/mcp`, HTML responses are `no-store`, and `GET /.well-known/mcp.json` returns registry `icons[0].src` for `mcp-icon-512.png`.
 
 ## Gotchas
 
 - Never cache HTML on `/mcp`: a shared URL serves both docs and the MCP descriptor.
-- Registry metadata (`server.json`) is validated in `pnpm test` (`tests/server-json.test.ts`), not in the browser harness.
+- Registry metadata (`server.json`) and well-known `icons` are validated in `pnpm test` (`tests/server-json.test.ts`, `tests/mcp-docs-metadata.test.ts`); the HTTP harness only spot-checks `/.well-known/mcp.json`.
 - FAQ copy includes **sin fecha propia** for update timing; do not expect legacy “Cada respuesta del servidor indica su fecha” wording.
