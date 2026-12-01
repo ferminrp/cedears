@@ -90,7 +90,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 function CategoryLead({ parts }: { parts: CategoryIntroPart[] }) {
   return (
-    <p className="max-w-[60ch] min-h-[3.25rem] text-pretty text-muted-foreground md:min-h-[3.75rem]">
+    <p className="max-w-[38em] min-h-[3.25rem] text-pretty text-muted-foreground md:min-h-[3.75rem]">
       {parts.map((part, index) => {
         if (part.type === "text") {
           return <span key={index}>{part.value}</span>

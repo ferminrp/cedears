@@ -154,7 +154,7 @@ export default function ComoComprarCedearsPage() {
         <h1 className="text-balance text-[length:var(--size-xl)] leading-[var(--line-xl)] font-semibold tracking-[var(--letter-spacing-xl)] md:text-[length:var(--size-xxl)] md:leading-[var(--line-xxl)]">
           {COMO_COMPRAR_PAGE_H1}
         </h1>
-        <p className="max-w-[65ch] text-pretty text-base leading-relaxed text-foreground">
+        <p className="max-w-[41.25em] text-pretty text-base leading-relaxed text-foreground">
           {COMO_COMPRAR_INTRO}
         </p>
       </header>

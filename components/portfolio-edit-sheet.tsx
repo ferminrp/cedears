@@ -132,7 +132,10 @@ function PortfolioSheetBody({
       data-portfolio-sheet=""
       className={cn(
         "max-h-[90dvh] gap-[var(--space-l)] rounded-t-[var(--radius-xl)] pt-[var(--space-l)] md:mx-auto md:max-w-lg",
-        !cedear && "h-[85dvh]",
+        // Fixed height while searching. The sheet's base `data-[side=bottom]:h-auto`
+        // out-specifies a plain `h-[85dvh]`, so the sheet sized to its results and
+        // its top edge (with the field being typed in) dropped on every keystroke.
+        !cedear && "data-[side=bottom]:h-[85dvh]",
       )}
     >
       {cedear ? (

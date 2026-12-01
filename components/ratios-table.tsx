@@ -298,7 +298,9 @@ export function RatiosTable({ cedears }: { cedears: Cedear[] }) {
                       />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate">{c.Cedears}</span>
-                        <span className="line-clamp-2 block font-sans text-xs leading-snug font-normal text-pretty text-muted-foreground md:hidden">
+                        {/* One line on phones: a 1-vs-2-line wrap depended on the exact
+                            glyph widths, so rows grew when Timeless replaced the fallback. */}
+                        <span className="block truncate font-sans text-xs leading-snug font-normal text-muted-foreground md:hidden" title={c.Name}>
                           {c.Name}
                         </span>
                       </span>

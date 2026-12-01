@@ -134,10 +134,10 @@ export default function NuevosCedearsPage() {
         <h1 className="text-balance text-[length:var(--size-xl)] leading-[var(--line-xl)] font-semibold tracking-[var(--letter-spacing-xl)] md:text-[length:var(--size-xxl)] md:leading-[var(--line-xxl)]">
           {NUEVOS_CEDEARS_PAGE_H1}
         </h1>
-        <p className="max-w-[60ch] text-pretty text-muted-foreground">
+        <p className="max-w-[38em] text-pretty text-muted-foreground">
           {NUEVOS_CEDEARS_LEAD}
         </p>
-        <p className="max-w-[60ch] text-pretty text-sm leading-relaxed text-muted-foreground">
+        <p className="max-w-[38em] text-pretty text-sm leading-relaxed text-muted-foreground">
           {NUEVOS_CEDEARS_ALTA_INTRO} Consultá{" "}
           <Link
             href="/como-comprar-cedears"
@@ -164,7 +164,7 @@ export default function NuevosCedearsPage() {
         </p>
       </header>
 
-      <p className="mt-4 max-w-[60ch] text-xs leading-relaxed text-foreground/70">
+      <p className="mt-4 max-w-[38em] text-xs leading-relaxed text-foreground/70">
         {NUEVOS_CEDEARS_INFERRED_NOTE}
       </p>
 

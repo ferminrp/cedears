@@ -28,6 +28,48 @@
   font-display: swap;
 }
 
+/*
+ * Metric-matched fallback for Timeless Grotesk. While the WOFF2 files are still
+ * downloading (font-display: swap), text renders in Arial / Liberation Sans /
+ * Roboto scaled to Timeless' advance widths and vertical metrics, so the swap
+ * no longer re-wraps lines or moves the nav, buttons and table columns.
+ * Values measured against the real WOFF2s over ~11 KB of site copy (company
+ * descriptions + guide text); size-adjust = width ratio;
+ * ascent/descent = Timeless hhea 930/240 per 966 UPM, divided by size-adjust).
+ */
+@font-face {
+  font-family: "Timeless Grotesk Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Roboto");
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 102.59%;
+  ascent-override: 93.84%;
+  descent-override: 24.22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Timeless Grotesk Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Roboto");
+  font-weight: 500;
+  font-style: normal;
+  size-adjust: 103.76%;
+  ascent-override: 92.79%;
+  descent-override: 23.94%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Timeless Grotesk Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600;
+  font-style: normal;
+  size-adjust: 98.09%;
+  ascent-override: 98.15%;
+  descent-override: 25.33%;
+  line-gap-override: 0%;
+}
+
 @custom-variant dark {
   &:where(.dark, .dark *) {
     @slot;
@@ -233,19 +275,19 @@
   --border-shadow-s: 0 0 0 0 transparent;
   --border-shadow-m: 0 0 0 0 transparent;
   --border-shadow-l: 0 0 0 0 transparent;
-  --font-ui: "Timeless Grotesk", sans-serif;
+  --font-ui: "Timeless Grotesk", "Timeless Grotesk Fallback", sans-serif;
   --weight-ui-regular: 400;
   --weight-ui-medium: 500;
   --weight-ui-heavy: 600;
-  --font-brand: "Timeless Grotesk", sans-serif;
+  --font-brand: "Timeless Grotesk", "Timeless Grotesk Fallback", sans-serif;
   --weight-brand-regular: 400;
   --weight-brand-medium: 500;
   --weight-brand-heavy: 600;
-  --font-editorial: "Timeless Grotesk", sans-serif;
+  --font-editorial: "Timeless Grotesk", "Timeless Grotesk Fallback", sans-serif;
   --weight-editorial-regular: 400;
   --weight-editorial-medium: 500;
   --weight-editorial-heavy: 600;
-  --font-data: "Timeless Grotesk", sans-serif;
+  --font-data: "Timeless Grotesk", "Timeless Grotesk Fallback", sans-serif;
   --weight-data-regular: 400;
   --weight-data-medium: 500;
   --weight-data-heavy: 600;
@@ -300,7 +342,7 @@
   --cte-accent-text: #fbfbfc;
   --cte-danger: #fc032d;
   --cte-focus: #fc032d;
-  --cte-font: "Timeless Grotesk", sans-serif;
+  --cte-font: "Timeless Grotesk", "Timeless Grotesk Fallback", sans-serif;
   --cte-font-size: 12px;
   --cte-font-weight: 400;
   --cte-line-height: 18px;
@@ -577,7 +619,11 @@
   .ch-table {
     @apply min-w-[44rem] w-full caption-bottom font-[family-name:var(--font-ui)] text-[length:var(--size-s)] leading-[var(--line-s)];
   }
-  .ch-thead tr {
+  /* Targeted by structure (the SSR markup has no thead/tbody classes): before,
+     these rules matched nothing, so the static table had no header fill or row
+     borders and its rows were 1px shorter than the interactive table's, which
+     moved everything below by ~100px when one replaced the other. */
+  .ch-table > thead > tr {
     @apply border-b border-border bg-muted;
   }
   .ch-th {
@@ -589,7 +635,7 @@
   .ch-th-pin {
     @apply w-10 px-1;
   }
-  .ch-tbody tr {
+  .ch-table > tbody > tr {
     @apply border-b border-border bg-card;
   }
   .ch-td {
@@ -954,16 +1000,6 @@ input.portfolio-qty-input {
   }
 
   /* Filter chips: one horizontally scrollable row. */
-  .cl-chips {
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .cl-chips::-webkit-scrollbar {
-    display: none;
-  }
-
   /* Category tables (/categoria/[label]): the ticker link covers the whole row. */
   [data-category-theme-table] > tbody > tr {
     position: relative;

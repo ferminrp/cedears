@@ -24,7 +24,7 @@ export const MCP_DOCS_LEAD =
 /** Same tokens as the /como-comprar-cedears guide (kept local so this PR does not stack on #76). */
 export const MCP_SECTION_HEADING_CLASS =
   "text-[length:var(--size-l)] leading-[var(--line-l)] font-semibold tracking-[var(--letter-spacing-l)]"
-export const MCP_BODY_CLASS = "max-w-[65ch] text-base leading-relaxed text-foreground"
+export const MCP_BODY_CLASS = "max-w-[41.25em] text-base leading-relaxed text-foreground"
 export const MCP_STEP_NUMBER_CLASS =
   "w-8 shrink-0 font-[family-name:var(--font-brand)] text-[length:var(--size-xxl)] font-semibold leading-none tabular-nums text-foreground"
 export const MCP_CARD_CLASS =
