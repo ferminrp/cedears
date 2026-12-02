@@ -55,6 +55,7 @@ const slug = (s) => s.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLower
 
 // Runs in the page before any of its scripts.
 function observeShifts({ outline, sessionKey }) {
+  if (window !== window.top) return;
   const dataKey = `__shifts_data:${sessionKey}`;
   const phaseKey = `__shifts_phase:${sessionKey}`;
   const stored = sessionStorage.getItem(dataKey);
@@ -130,7 +131,7 @@ function observeShifts({ outline, sessionKey }) {
 function cls(shifts) {
   let best = 0, sum = 0, start = -Infinity, last = -Infinity;
   for (const s of shifts.filter((s) => !s.afterInput)) {
-    if (s.t - last > 1000 || s.t - start > 5000) { sum = 0; start = s.t; }
+    if (s.t < last || s.t - last > 1000 || s.t - start > 5000) { sum = 0; start = s.t; }
     sum += s.value; last = s.t;
     best = Math.max(best, sum);
   }
