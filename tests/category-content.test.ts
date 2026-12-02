@@ -1,7 +1,10 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 import {
+  buildCategoryFaqs,
+  buildCategoryIntro,
   buildCategoryIntroParts,
+  CATEGORY_GUIDE_LINK,
   getSiblingCategorySlugs,
   SIBLING_CHIP_MAX,
   SIBLING_CHIP_MIN,
@@ -56,6 +59,34 @@ describe("category content top 10", () => {
       assert.ok(tickers.includes("SPY"))
       assert.ok(tickers.includes("QQQ"))
     }
+  })
+
+  it("guide link points to cómo comprar CEDEARs", () => {
+    assert.equal(CATEGORY_GUIDE_LINK.href, "/como-comprar-cedears")
+    assert.equal(CATEGORY_GUIDE_LINK.linkText, "cómo comprar CEDEARs")
+
+    const ctx = {
+      count: 10,
+      sampleTickers: ["AAPL"],
+      slug: "tecnologia",
+    }
+    const techIntro = buildCategoryIntro("tecnologia", ctx)
+    assert.ok(techIntro.includes("o leé cómo comprar CEDEARs"))
+    assert.equal(techIntro.includes("/alycs"), false)
+    assert.equal(techIntro.includes("en qué ALyC"), false)
+
+    const genericIntro = buildCategoryIntro("bancos", {
+      count: 5,
+      sampleTickers: ["JPM"],
+      slug: "bancos",
+    })
+    assert.ok(genericIntro.includes("Mirá cómo comprar CEDEARs"))
+
+    const faqs = buildCategoryFaqs("tecnologia", ctx)
+    const comprar = faqs.find((f) => f.question.includes("¿Cómo compro"))
+    assert.ok(comprar)
+    assert.ok(comprar!.answer.includes("cómo comprar CEDEARs"))
+    assert.equal(comprar!.answer.includes("guía de ALyCs"), false)
   })
 
   it("sibling chips use canonical slugs, count > 0, and fill 6–8 when data allows", async () => {
