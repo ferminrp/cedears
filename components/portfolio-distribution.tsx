@@ -71,13 +71,16 @@ export function PortfolioDistribution({
       </button>
 
       {segments.length === 0 ? (
-        <p className="mt-3 text-xs text-muted-foreground text-pretty">
+        // Same 16px row as the bar below, so the first nominal swaps one for
+        // the other without resizing the card (and moving the table under it).
+        <p className="mt-3 h-4 truncate text-xs leading-4 text-muted-foreground">
           Agregá nominales para ver la composición.
         </p>
       ) : (
         <>
+          <div className="mt-3 flex h-4 items-center">
           <div
-            className="mt-3 flex h-2.5 overflow-hidden rounded-md bg-muted"
+            className="flex h-2.5 w-full overflow-hidden rounded-md bg-muted"
             role="img"
             aria-label="Composición del portfolio"
           >
@@ -92,6 +95,7 @@ export function PortfolioDistribution({
                 title={`${segment.ticker}: ${formatPercent(segment.pct)}`}
               />
             ))}
+          </div>
           </div>
 
           <div

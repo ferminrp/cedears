@@ -166,6 +166,13 @@ export function PortfolioView({
   const [holdings, setHoldings] = useState<PortfolioHoldings>({})
   const [query, setQuery] = useState("")
   const [onlyHoldings, setOnlyHoldings] = useState(false)
+  // While a "Nominales" field has focus, the table keeps the row order and the
+  // "Solo en cartera" filter from before the edit. Otherwise the row being typed
+  // in jumped to the top (holdings sort first) after the first digit, or vanished
+  // when cleared with the filter on. It re-sorts when focus leaves the table.
+  const [frozenLayoutHoldings, setFrozenLayoutHoldings] =
+    useState<PortfolioHoldings | null>(null)
+  const layoutHoldings = frozenLayoutHoldings ?? holdings
   const holdingsHydratedRef = useRef(false)
   const [hydrated, setHydrated] = useState(false)
   const [sheetOpen, setSheetOpen] = useState(false)
@@ -286,7 +293,7 @@ export function PortfolioView({
     const q = query.trim().toLowerCase()
 
     return cedears.filter((cedear) => {
-      const quantity = holdings[cedear.Cedears] ?? 0
+      const quantity = layoutHoldings[cedear.Cedears] ?? 0
       if (onlyHoldings && quantity <= 0) return false
 
       if (q === "") return true
@@ -296,21 +303,21 @@ export function PortfolioView({
         cedear.Name.toLowerCase().includes(q)
       )
     })
-  }, [cedears, holdings, onlyHoldings, query])
+  }, [cedears, layoutHoldings, onlyHoldings, query])
 
   const displayed = useMemo(() => {
     const withHoldings: Cedear[] = []
     const withoutHoldings: Cedear[] = []
 
     for (const cedear of filtered) {
-      const quantity = holdings[cedear.Cedears] ?? 0
+      const quantity = layoutHoldings[cedear.Cedears] ?? 0
       if (quantity > 0) withHoldings.push(cedear)
       else withoutHoldings.push(cedear)
     }
 
     withHoldings.sort((a, b) => {
-      const valueA = holdingValueArs(a, holdings[a.Cedears] ?? 0) ?? 0
-      const valueB = holdingValueArs(b, holdings[b.Cedears] ?? 0) ?? 0
+      const valueA = holdingValueArs(a, layoutHoldings[a.Cedears] ?? 0) ?? 0
+      const valueB = holdingValueArs(b, layoutHoldings[b.Cedears] ?? 0) ?? 0
       return valueB - valueA
     })
 
@@ -319,7 +326,7 @@ export function PortfolioView({
     )
 
     return [...withHoldings, ...withoutHoldings]
-  }, [filtered, holdings])
+  }, [filtered, layoutHoldings])
 
   function updateQuantity(ticker: string, rawValue: string) {
     if (rawValue === "") {
@@ -395,7 +402,7 @@ export function PortfolioView({
               absolute={summary.variacionArs}
               percent={summary.variacionPct}
               formatAbsolute={formatArs}
-              showEmpty={summary.titulos > 0}
+              showEmpty
             />
           </div>
           <div className="rounded-[var(--radius-m)] border border-border bg-card p-4">
@@ -407,7 +414,7 @@ export function PortfolioView({
               absolute={summary.variacionMep}
               percent={summary.variacionPct}
               formatAbsolute={formatUsd}
-              showEmpty={summary.titulos > 0}
+              showEmpty
             />
           </div>
           <div className="rounded-[var(--radius-m)] border border-border bg-card p-4">
@@ -419,7 +426,7 @@ export function PortfolioView({
               absolute={summary.variacionCable}
               percent={summary.variacionPct}
               formatAbsolute={formatUsd}
-              showEmpty={summary.titulos > 0}
+              showEmpty
             />
           </div>
         </div>
@@ -445,7 +452,9 @@ export function PortfolioView({
         <Button
           type="button"
           variant={onlyHoldings ? "secondary" : "outline"}
-          className="rounded-md text-sm"
+          // Fits both labels ("Solo en cartera" / "Mostrar todos"), so the
+          // right-aligned button doesn't change width and slide when toggled.
+          className="min-w-[7.5rem] rounded-md text-sm"
           onClick={() => setOnlyHoldings((current) => !current)}
           aria-pressed={onlyHoldings}
         >
@@ -472,13 +481,15 @@ export function PortfolioView({
           <Table className="min-w-[54rem]">
             <TableHeader>
               <TableRow className="bg-muted hover:bg-muted">
-                <TableHead className="min-w-24">Ticker</TableHead>
+                {/* Fixed widths: with auto layout the columns resized every time the
+                    visible rows changed ("Solo en cartera", search, a new value). */}
+                <TableHead className="w-28">Ticker</TableHead>
                 <TableHead className="min-w-40">Empresa</TableHead>
-                <TableHead className="min-w-24 text-right">Precio ARS</TableHead>
-                <TableHead className="min-w-20 text-right">Var. %</TableHead>
-                <TableHead className="min-w-28 text-right">Nominales</TableHead>
-                <TableHead className="min-w-24 text-right">Valor ARS</TableHead>
-                <TableHead className="min-w-16 text-right">%</TableHead>
+                <TableHead className="w-32 text-right">Precio ARS</TableHead>
+                <TableHead className="w-24 text-right">Var. %</TableHead>
+                <TableHead className="w-32 text-right">Nominales</TableHead>
+                <TableHead className="w-36 text-right">Valor ARS</TableHead>
+                <TableHead className="w-20 text-right">%</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -535,6 +546,21 @@ export function PortfolioView({
                         onChange={(e) =>
                           updateQuantity(cedear.Cedears, e.target.value)
                         }
+                        data-nominales-input=""
+                        onFocus={() =>
+                          setFrozenLayoutHoldings((frozen) => frozen ?? holdings)
+                        }
+                        onBlur={(e) => {
+                          // Tabbing to another row's field keeps the frozen order.
+                          const next = e.relatedTarget
+                          if (
+                            next instanceof HTMLElement &&
+                            next.hasAttribute("data-nominales-input")
+                          ) {
+                            return
+                          }
+                          setFrozenLayoutHoldings(null)
+                        }}
                         className="ml-auto w-24 text-right font-mono"
                         aria-label={`Nominales de ${cedear.Cedears}`}
                       />

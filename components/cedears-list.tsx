@@ -59,6 +59,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty"
+import { CEDEAR_TABLE_COL } from "@/lib/cedear-table-columns"
 import { CedearDetailSheet } from "@/components/cedear-detail-sheet"
 
 const ALL_MARKETS = "all"
@@ -140,9 +141,15 @@ function pctChangeClassName(value: number | null | undefined): string {
 
 const numericCellClassName = "text-right font-mono tabular-nums"
 
-/** Phones (< md): filter selects render as a scrollable row of pill chips. */
+/**
+ * Phones (< md): filter selects render as pill chips in three equal columns.
+ * They used to size to their label in a scrolling row, so picking a value
+ * ("Agro", "Inteligencia Artificial") resized the chip and slid the chips to its
+ * right out from under the next tap. Long values now truncate with "…"; the
+ * open list shows them in full.
+ */
 const CHIP_CLASS_NAME =
-  "max-md:min-h-11 max-md:shrink-0 max-md:snap-start max-md:rounded-full max-md:px-[var(--space-l)] max-md:text-[length:var(--size-m)] max-md:leading-[var(--line-m)]"
+  "max-md:min-h-11 max-md:w-full max-md:min-w-0 max-md:rounded-full max-md:px-3 max-md:text-[length:var(--size-m)] max-md:leading-[var(--line-m)] max-md:*:data-[slot=select-value]:block max-md:*:data-[slot=select-value]:min-w-0 max-md:*:data-[slot=select-value]:truncate"
 const CHIP_ACTIVE_CLASS_NAME =
   "max-md:bg-foreground max-md:text-background max-md:[&_svg]:text-background"
 
@@ -168,13 +175,12 @@ type CedearsListProps = {
 }
 
 export function CedearsList({
-  cedears: initialCedears,
+  cedears,
   tableCaption,
   loadJsonOnInteraction,
   toolbarOnlyUntilData = false,
   previewRowLimit,
 }: CedearsListProps) {
-  const [cedears, setCedears] = useState(initialCedears)
   const [query, setQuery] = useState("")
   const [market, setMarket] = useState(ALL_MARKETS)
   const [tag, setTag] = useState(ALL_TAGS)
@@ -186,9 +192,10 @@ export function CedearsList({
   const pinsHydratedRef = useRef(false)
   const recentRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    setCedears(initialCedears)
-  }, [initialCedears])
+  // `cedears` is read straight from props. It used to be copied into state and
+  // synced in an effect, so the render where the data arrived still had an
+  // empty list: "Sin resultados" flashed for a frame and the page collapsed
+  // before the table appeared.
 
   const selected = useMemo(() => {
     if (!selectedTicker) return null
@@ -411,7 +418,7 @@ export function CedearsList({
         ) : null}
 
         <div
-          className="cl-chips flex flex-row gap-[var(--space-s)] max-md:-mx-[var(--space-l)] max-md:snap-x max-md:overflow-x-auto max-md:scroll-px-[var(--space-l)] max-md:px-[var(--space-l)] md:items-center md:gap-3"
+          className="flex flex-row gap-[var(--space-s)] max-md:grid max-md:grid-cols-3 md:items-center md:gap-3"
           role="group"
           aria-label="Filtros"
         >
@@ -495,10 +502,10 @@ export function CedearsList({
               <SelectValue placeholder="Ordenar">
                 {(value: string) => {
                   if (value === PCT_SORT_DESC) {
-                    return <ChipLabel mobile="Mayor var. %" desktop="Var. % mayor a menor" />
+                    return <ChipLabel mobile="Var. % ↓" desktop="Var. % mayor a menor" />
                   }
                   if (value === PCT_SORT_ASC) {
-                    return <ChipLabel mobile="Menor var. %" desktop="Var. % menor a mayor" />
+                    return <ChipLabel mobile="Var. % ↑" desktop="Var. % menor a mayor" />
                   }
                   return <ChipLabel mobile="Ordenar" desktop="Sin ordenar" />
                 }}
@@ -576,13 +583,13 @@ export function CedearsList({
                 <TableHead className="w-10 px-1">
                   <span className="sr-only">Fijar</span>
                 </TableHead>
-                <TableHead className="min-w-24">Ticker</TableHead>
+                <TableHead className={CEDEAR_TABLE_COL.ticker}>Ticker</TableHead>
                 <TableHead className="min-w-40">Empresa</TableHead>
-                <TableHead className="min-w-24">Mercado</TableHead>
-                <TableHead className="min-w-24 text-right">Precio</TableHead>
-                <TableHead className="min-w-20 text-right">Var. %</TableHead>
-                <TableHead className="min-w-16 text-right">Ratio</TableHead>
-                <TableHead className="min-w-28 text-right">Ticker original</TableHead>
+                <TableHead className={CEDEAR_TABLE_COL.market}>Mercado</TableHead>
+                <TableHead className={`${CEDEAR_TABLE_COL.price} text-right`}>Precio</TableHead>
+                <TableHead className={`${CEDEAR_TABLE_COL.pct} text-right`}>Var. %</TableHead>
+                <TableHead className={`${CEDEAR_TABLE_COL.ratio} text-right`}>Ratio</TableHead>
+                <TableHead className={`${CEDEAR_TABLE_COL.original} text-right`}>Ticker original</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

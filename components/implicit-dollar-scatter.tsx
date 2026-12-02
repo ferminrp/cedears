@@ -109,13 +109,25 @@ export function ImplicitDollarScatter({
     )
   }
 
+  // Static text: rendered in the skeleton too so the figure keeps its height.
+  const caption = (
+    <figcaption className="mt-2 text-xs text-muted-foreground">
+      Puntos y línea punteada excluyen outliers. Eje Y en escala logarítmica
+      (promedio: {formatAxisFx(average)}).
+    </figcaption>
+  )
+
   if (!mounted) {
     return (
       <figure className="w-full">
+        {/* Same box as the SVG below (viewBox 640×280, h-auto w-full): a fixed
+            280px height was 130px too tall on phones and 130px too short on
+            desktop, so the table below jumped when the chart mounted. */}
         <Skeleton
-          className="h-[280px] w-full rounded-md"
+          className="aspect-[640/280] h-auto w-full rounded-md"
           aria-label="Cargando gráfico de dispersión"
         />
+        {caption}
       </figure>
     )
   }
@@ -243,10 +255,7 @@ export function ImplicitDollarScatter({
           Volumen × precio
         </text>
       </svg>
-      <figcaption className="mt-2 text-xs text-muted-foreground">
-        Puntos y línea punteada excluyen outliers. Eje Y en escala logarítmica
-        (promedio: {formatAxisFx(average)}).
-      </figcaption>
+      {caption}
     </figure>
   )
 }

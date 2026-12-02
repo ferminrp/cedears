@@ -295,9 +295,11 @@ export function DcaCalculator({ cedears }: { cedears: Cedear[] }) {
             </Table>
           </div>
 
+          {/* Phones: the "normaliza" message wraps to two lines and "completa"
+              fits in one; reserve two so typing a percentage doesn't move what's below. */}
           <p
             className={cn(
-              "text-sm",
+              "text-sm max-sm:min-h-10",
               targetSumOk ? "text-muted-foreground" : "text-destructive",
             )}
           >

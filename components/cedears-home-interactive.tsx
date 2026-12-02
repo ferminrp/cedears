@@ -1,9 +1,11 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { CedearsList } from '@/components/cedears-list'
 import type { Cedear } from '@/lib/cedears'
 import { HOME_TABLE_LIMIT } from '@/lib/home-page'
+
+const NO_CEDEARS: Cedear[] = []
 
 type CedearsHomeInteractiveProps = {
   tableCaption?: ReactNode
@@ -29,8 +31,11 @@ export function CedearsHomeInteractive({ tableCaption }: CedearsHomeInteractiveP
       })
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) {
+          // The static table is hidden in the layout effect below, in the same
+          // commit that renders the interactive one. Hiding it here, before
+          // React rendered, left one frame with neither table and the page
+          // below jumped up and back down.
           setCedears(data)
-          hideStaticHomeBlock()
         } else {
           setLoadError(true)
         }
@@ -40,7 +45,9 @@ export function CedearsHomeInteractive({ tableCaption }: CedearsHomeInteractiveP
       })
   }, [])
 
-  useEffect(() => {
+  // Layout effect: runs after the interactive table is in the DOM but before
+  // paint, so the swap static → interactive happens in a single frame.
+  useLayoutEffect(() => {
     if (cedears !== null) hideStaticHomeBlock()
   }, [cedears])
 
@@ -50,7 +57,7 @@ export function CedearsHomeInteractive({ tableCaption }: CedearsHomeInteractiveP
 
   return (
     <CedearsList
-      cedears={cedears ?? []}
+      cedears={cedears ?? NO_CEDEARS}
       tableCaption={cedears ? tableCaption : undefined}
       loadJsonOnInteraction={cedears === null ? loadCedears : undefined}
       toolbarOnlyUntilData={cedears === null}

@@ -7,6 +7,7 @@ import {
   formatCedearPrice,
 } from '@/lib/cedear-table-format'
 import { logoUrl } from '@/lib/logo'
+import { CEDEAR_TABLE_COL } from '@/lib/cedear-table-columns'
 
 export function CedearsHomeStaticTable({
   rows,
@@ -24,13 +25,13 @@ export function CedearsHomeStaticTable({
             <th className="ch-th ch-th-pin">
               <span className="sr-only">Fijar</span>
             </th>
-            <th className="ch-th">Ticker</th>
+            <th className={`ch-th ${CEDEAR_TABLE_COL.ticker}`}>Ticker</th>
             <th className="ch-th">Empresa</th>
-            <th className="ch-th">Mercado</th>
-            <th className="ch-th ch-th-r">Precio</th>
-            <th className="ch-th ch-th-r">Var. %</th>
-            <th className="ch-th ch-th-r">Ratio</th>
-            <th className="ch-th ch-th-r">Ticker original</th>
+            <th className={`ch-th ${CEDEAR_TABLE_COL.market}`}>Mercado</th>
+            <th className={`ch-th ch-th-r ${CEDEAR_TABLE_COL.price}`}>Precio</th>
+            <th className={`ch-th ch-th-r ${CEDEAR_TABLE_COL.pct}`}>Var. %</th>
+            <th className={`ch-th ch-th-r ${CEDEAR_TABLE_COL.ratio}`}>Ratio</th>
+            <th className={`ch-th ch-th-r ${CEDEAR_TABLE_COL.original}`}>Ticker original</th>
           </tr>
         </thead>
         <tbody>

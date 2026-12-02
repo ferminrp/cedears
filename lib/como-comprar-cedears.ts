@@ -149,7 +149,7 @@ export const GUIDE_RESUMEN_ROWS = [
 ] as const
 
 export const GUIDE_BODY_CLASS =
-  "max-w-[65ch] text-base leading-relaxed text-foreground"
+  "max-w-[41.25em] text-base leading-relaxed text-foreground"
 
 export const GUIDE_STEP_NUMBER_CLASS =
   "w-8 shrink-0 font-[family-name:var(--font-brand)] text-[length:var(--size-xxl)] font-semibold leading-none tabular-nums text-foreground"

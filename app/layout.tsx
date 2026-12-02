@@ -66,6 +66,12 @@ export const viewport: Viewport = {
   ],
 }
 
+const TIMELESS_PRELOADS = [
+  '/fonts/timeless/TimelessSans-GroteskRegular.woff2',
+  '/fonts/timeless/TimelessSans-GroteskMedium.woff2',
+  '/fonts/timeless/TimelessSans-GroteskSemibold.woff2',
+] as const
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -73,6 +79,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es-AR" className={cn("font-sans")}>
+      <head>
+        {/* Fetch the Timeless weights in parallel with the stylesheet instead of
+            after it is parsed, so text swaps to the final font sooner. The
+            metric-matched fallback in globals.css keeps the swap shift-free. */}
+        {TIMELESS_PRELOADS.map((href) => (
+          <link
+            key={href}
+            rel="preload"
+            href={href}
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        ))}
+      </head>
       <body className="antialiased">
         {children}
         {/* Mobile toasts sit above the bottom tab bar (0px on md+). */}
