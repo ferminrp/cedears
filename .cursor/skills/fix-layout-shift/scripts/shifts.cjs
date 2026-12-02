@@ -54,9 +54,21 @@ const DEFAULT_WIDTHS = { mobile: [390, 844], desktop: [1440, 900] };
 const slug = (s) => s.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase() || "home";
 
 // Runs in the page before any of its scripts.
-function observeShifts(outline) {
-  window.__shifts = [];
-  window.__phase = "load";
+function observeShifts({ outline, sessionKey }) {
+  const dataKey = `__shifts_data:${sessionKey}`;
+  const phaseKey = `__shifts_phase:${sessionKey}`;
+  const stored = sessionStorage.getItem(dataKey);
+  if (stored) {
+    window.__shifts = JSON.parse(stored);
+    window.__phase = sessionStorage.getItem(phaseKey) || "load";
+  } else {
+    window.__shifts = [];
+    window.__phase = "load";
+  }
+  const persist = () => {
+    sessionStorage.setItem(dataKey, JSON.stringify(window.__shifts));
+    sessionStorage.setItem(phaseKey, window.__phase);
+  };
   const selector = (el) => {
     let s = el.tagName.toLowerCase();
     if (el.id) s += "#" + el.id;
@@ -108,6 +120,7 @@ function observeShifts(outline) {
           };
         }),
       });
+      persist();
     }
   }).observe({ type: "layout-shift", buffered: true });
 }
@@ -126,15 +139,17 @@ function cls(shifts) {
 
 async function measure(browser, config, { name, route, steps }, [widthName, [width, height]], dir) {
   const mobile = widthName === "mobile";
+  const authFile = path.resolve(config.storageState || "auth.json");
+  const sessionKey = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const ctx = await browser.newContext({
     viewport: { width, height },
     isMobile: mobile,
     hasTouch: mobile,
-    storageState: config.storageState || undefined,
+    storageState: fs.existsSync(authFile) ? authFile : undefined,
     recordVideo: { dir: path.join(dir, ".tmp"), size: { width, height } },
   });
   const page = await ctx.newPage();
-  await page.addInitScript(observeShifts, process.env.NO_OUTLINES !== "1");
+  await page.addInitScript(observeShifts, { outline: process.env.NO_OUTLINES !== "1", sessionKey });
 
   const cdp = await ctx.newCDPSession(page);
   await cdp.send("Network.enable");
@@ -150,7 +165,10 @@ async function measure(browser, config, { name, route, steps }, [widthName, [wid
     await page.waitForLoadState("networkidle", { timeout: 30000 }).catch(() => {});
     await page.waitForTimeout(settle);
     if (steps) {
-      await page.evaluate(() => (window.__phase = "flow"));
+      await page.evaluate((key) => {
+        window.__phase = "flow";
+        sessionStorage.setItem(`__shifts_phase:${key}`, "flow");
+      }, sessionKey);
       await steps(page);
       await page.waitForLoadState("networkidle", { timeout: 30000 }).catch(() => {});
       await page.waitForTimeout(settle);
@@ -158,7 +176,11 @@ async function measure(browser, config, { name, route, steps }, [widthName, [wid
   } catch (e) {
     error = e.message.split("\n")[0];
   }
-  const shifts = await page.evaluate(() => window.__shifts || []).catch(() => []);
+  const shifts = await page.evaluate((key) => {
+    sessionStorage.removeItem(`__shifts_data:${key}`);
+    sessionStorage.removeItem(`__shifts_phase:${key}`);
+    return window.__shifts || [];
+  }, sessionKey).catch(() => []);
   const video = page.video();
   await ctx.close();
   const file = `${slug(name)}-${widthName}.webm`;
