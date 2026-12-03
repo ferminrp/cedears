@@ -7,9 +7,9 @@ The home page shows the top 100 CEDEARs by volume in the SSR table, an A–Z tic
 - `home-top100` — static SSR table capped at 100 rows (highest volume), with caption pointing to categorías for the full universe.
 - `home-az-index` — **Índice A–Z de CEDEARs** section with per-letter links to `/cedear/[ticker]`.
 - `home-load` — table and index render when upstream data succeeds.
-- `home-live-json` — first search/filter focus triggers `fetch('/api/cedears-live')`; hides the static SSR block when the array is non-empty (`components/cedears-home-interactive.tsx`).
+- `home-live-json` — first search/filter focus triggers `fetch('/api/cedears-live')`; once data arrives, `useLayoutEffect` hides `#cedears-home-static-block` in the same frame as the interactive table paints (no empty gap between SSR and client table).
 - `home-search` — text filter narrows visible tickers; shows **vistos hace poco** chips when the searchbox is focused and empty (`lib/recent-cedears.ts`, localStorage).
-- `home-filters` — on mobile, market/category/sort appear as horizontal scroll chips; on desktop, comboboxes (**Filtrar por mercado**, **Filtrar por categoría**, **Ordenar por variación**).
+- `home-filters` — on mobile, market/category/sort are three equal-width pill chips in a `grid-cols-3` row (`components/cedears-list.tsx`); on `md+`, comboboxes (**Filtrar por mercado**, **Filtrar por categoría**, **Ordenar por variación**).
 - `home-export` — Markdown and CSV export actions for the displayed rows once data is loaded.
 - `home-mobile-rows` — sub-`md`, each row is tappable end-to-end (link wraps logo, ticker, price, daily change).
 
