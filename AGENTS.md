@@ -2,7 +2,7 @@
 
 ## Skills de UI y motion
 
-Skills de UI y motion (emilkowalski/skills, en `.cursor/skills/`): usá emil-design-eng y animate/choreograph/gestures cuando construyas o cambies UI o animaciones; break-ui y review-animations antes de abrir un PR con cambios visuales.
+Skills de UI y motion (emilkowalski/skills, en `.cursor/skills/`): usá emil-design-eng y animate/choreograph/gestures cuando construyas o cambies UI o animaciones; break-ui, fix-layout-shift y review-animations antes de abrir un PR con cambios visuales.
 
 ## Cursor Cloud specific instructions
 
