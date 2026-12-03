@@ -7,7 +7,7 @@ The portfolio page tracks nominal holdings in browser storage. **Desktop (`md+`)
 - `portfolio-load` — `/portfolio` renders the portfolio shell (`PortfolioView`).
 - `portfolio-search-desktop` — `searchbox` **Buscar en cartera** filters the desktop table when holdings exist.
 - `portfolio-mobile-list` — sub-`md`, holdings render as rows with **Editar {ticker}** buttons; empty state CTA **Agregar CEDEAR** (`data-portfolio-add`).
-- `portfolio-edit-sheet` — bottom sheet: pick step (**Agregar CEDEAR**, search **Buscar CEDEAR por ticker o nombre**) or quantity step (stepper, ARS/MEP preview, **Guardar**, **Quitar**). Deep link param `agregar` cleared from the URL after open (`replaceState`).
+- `portfolio-edit-sheet` — bottom sheet: pick step (**Agregar CEDEAR**, search **Buscar CEDEAR por ticker o nombre**) or quantity step (stepper, ARS/MEP preview, **Guardar**, **Quitar**). Search step uses fixed `85dvh` height on bottom sheets so the picker list does not resize while filtering. Deep link param `agregar` cleared from the URL after open (`replaceState`).
 - `portfolio-deep-link` — `/portfolio?agregar=SPY` (example) opens the sheet on that ticker after hydration.
 
 ## How to get to it (user POV)
@@ -34,3 +34,4 @@ Preconditions:
 - Portfolio data is per-browser profile; automated runs start empty unless you seed via the sheet or desktop inputs.
 - Mobile never renders the full ~400-row table; do not expect per-ticker inputs for every CEDEAR on narrow viewports.
 - Storage format is unchanged across the mobile redesign; existing profiles load after upgrade.
+- **Desktop:** while a **Nominales** input has focus, row order and the **Solo en cartera** filter stay frozen so the active row does not jump or disappear mid-edit; order refreshes when focus leaves the table.

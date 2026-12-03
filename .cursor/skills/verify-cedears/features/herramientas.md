@@ -28,3 +28,4 @@ Preconditions:
 
 - Calculators depend on selected CEDEAR rows; add at least one ticker via the picker before expecting allocation output.
 - Logic-heavy paths are also covered by `pnpm test` (`tests/tools.test.ts`); UI proof still matters for labels and layout.
+- On phones, DCA and rebalance reserve two lines of height for the **Suma de …** / allocation hint so typing a percentage does not shift controls below.
