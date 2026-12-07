@@ -47,7 +47,7 @@ export function CedearFaqs({
       >
         {faqs.map((faq) => (
           <details key={faq.question} className="group px-4 py-1">
-            <summary className="cursor-pointer list-none py-3 text-sm font-medium marker:content-none [&::-webkit-details-marker]:hidden">
+            <summary className="min-h-[52px] cursor-pointer list-none py-3 text-sm font-medium marker:content-none [&::-webkit-details-marker]:hidden">
               <span className="flex items-start justify-between gap-3">
                 {faq.question}
                 <span

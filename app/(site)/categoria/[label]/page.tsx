@@ -10,6 +10,7 @@ import { canonicalCategorySlug } from "@/lib/category-redirects"
 import {
   buildCategoryFaqs,
   buildCategoryIntroParts,
+  categoryHeroPricesUpdatedLabel,
   categoryPageH1,
   categorySeoDescription,
   categorySeoTitle,
@@ -32,7 +33,6 @@ import {
 import type { CedearFaq } from "@/lib/cedear-faqs"
 import { getCedearBases, tryGetCedearsLivePricesFetchedAt } from "@/lib/get-cedears"
 import { isKnownCategorySlug } from "@/lib/category-slug-guard"
-import { formatRatiosDataDate } from "@/lib/ratios"
 import { buildPageOpenGraph, getSiteUrl } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -259,7 +259,8 @@ export default async function CategoryPage({ params }: PageProps) {
     categoryIndex.map((c) => ({ slug: c.slug, count: c.count })),
   )
 
-  const dateLabel = formatRatiosDataDate(new Date())
+  const fetchedAt = await tryGetCedearsLivePricesFetchedAt()
+  const dateLabel = categoryHeroPricesUpdatedLabel(fetchedAt)
 
   const displayTag = tag
   const h1 = categoryPageH1(canonicalSlug, displayTag)
