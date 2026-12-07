@@ -1,4 +1,3 @@
-/** Whether a nav href (or optional match prefixes) should show as the current page. */
 export function isNavLinkActive(
   currentPath: string,
   href: string,
@@ -19,5 +18,4 @@ export function matchesAnyNavHref(
   return hrefs.some((href) => isNavLinkActive(currentPath, href))
 }
 
-/** Prefixes that light the Categorías desktop/Más link. */
 export const CATEGORIAS_NAV_MATCH = ["/categorias", "/categoria"] as const
