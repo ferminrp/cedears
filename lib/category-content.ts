@@ -109,6 +109,14 @@ export function categorySeoDescription(
   return `${count} CEDEARs de ${themeLower} con precio en pesos y ratio de conversión, actualizados al ${dateLabel}. Datos de cedears.com.`
 }
 
+/** Visible "Precios actualizados el …" in the category hero; uses price fetch time. */
+export function categoryHeroPricesUpdatedLabel(
+  fetchedAt: Date | null,
+  now: Date = new Date(),
+): string {
+  return formatRatiosDataDate(fetchedAt ?? now)
+}
+
 /** Listing pages with zero matching CEDEARs are noindex but follow links. */
 export function categoryListingRobots(
   count: number,

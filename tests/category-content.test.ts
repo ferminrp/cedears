@@ -2,11 +2,13 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 import {
   buildCategoryIntroParts,
+  categoryHeroPricesUpdatedLabel,
   getSiblingCategorySlugs,
   SIBLING_CHIP_MAX,
   SIBLING_CHIP_MIN,
   TOP_CATEGORY_SLUGS,
 } from "../lib/category-content.ts"
+import { formatRatiosDataDate } from "../lib/ratios.ts"
 import { getCategoryIndex } from "../lib/cedear-tags.ts"
 
 type CedearJsonRow = {
@@ -111,5 +113,20 @@ describe("category content top 10", () => {
     assert.ok(withLegacyCurated.length >= 6)
     const fromLegacy = getSiblingCategorySlugs("tech", all)
     assert.deepEqual(fromLegacy, withLegacyCurated)
+  })
+})
+
+describe("categoryHeroPricesUpdatedLabel", () => {
+  it("formats the live price fetch date when present", () => {
+    const fetchedAt = new Date("2026-09-16T15:03:44Z")
+    assert.equal(
+      categoryHeroPricesUpdatedLabel(fetchedAt, new Date("2026-12-07T12:00:00Z")),
+      formatRatiosDataDate(fetchedAt),
+    )
+  })
+
+  it("falls back to now when fetch date is missing", () => {
+    const now = new Date("2026-12-07T12:00:00Z")
+    assert.equal(categoryHeroPricesUpdatedLabel(null, now), formatRatiosDataDate(now))
   })
 })
