@@ -715,6 +715,12 @@
   .skip-link:focus-visible {
     transform: translateY(0);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skip-link {
+      transition: none;
+    }
+  }
 }
 
 /* Mobile platform layer. Unlayered on purpose so it wins over component utilities. */

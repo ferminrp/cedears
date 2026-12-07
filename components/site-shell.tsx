@@ -69,10 +69,10 @@ export function SiteShell({
         <NavigationProgress />
         <OfflineBanner />
         <SiteNav />
-        <div
+        <main
           id="main"
           tabIndex={-1}
-          className="min-w-0 outline-none"
+          className="min-w-0 focus-visible:outline focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gui-color-1)]"
           aria-busy={pendingHref ? true : undefined}
         >
           {/* No Suspense here on purpose. vinext commits navigations in a transition,
@@ -82,7 +82,7 @@ export function SiteShell({
               new page mount fresh DOM instead of reusing the old page's nodes,
               which counted as layout shift. */}
           <Fragment key={pathname}>{children}</Fragment>
-        </div>
+        </main>
       </InstallProvider>
     </NavPendingProvider>
   )
