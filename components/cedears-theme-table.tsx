@@ -16,7 +16,7 @@ import {
   pctClassName,
 } from "@/lib/cedears"
 import { filterRatiosCedears } from "@/lib/ratios"
-import { logoUrl } from "@/lib/logo"
+import { TickerLogo } from "@/components/ticker-logo"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -350,13 +350,9 @@ export function CedearsThemeTable({
                       href={`/cedear/${c.Cedears}`}
                       className="flex min-h-11 max-w-full items-center gap-1.5 px-[var(--space-s)] py-2 font-mono text-sm font-medium underline-offset-4 hover:underline md:px-[var(--space-m)]"
                     >
-                      <img
-                        src={logoUrl(c.TickerOriginal)}
-                        alt=""
-                        width={18}
-                        height={18}
-                        className="size-[18px] shrink-0 rounded-sm bg-muted object-contain"
-                        loading="lazy"
+                      <TickerLogo
+                        ticker={c.TickerOriginal}
+                        className="size-[18px] rounded-sm text-[10px]"
                       />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate">{c.Cedears}</span>

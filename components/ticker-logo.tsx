@@ -16,34 +16,44 @@ export function TickerLogo({
   ticker: string
   className?: string
 }) {
-  const [failed, setFailed] = useState(false)
+  const [imageVisible, setImageVisible] = useState(false)
+  const src = logoUrl(ticker)
 
-  if (failed) {
-    return (
-      <span
-        aria-hidden
-        className={cn(
-          "flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-sm font-medium text-muted-foreground",
-          className,
-        )}
-      >
-        {tickerInitial(ticker)}
-      </span>
-    )
+  const syncImageState = (img: HTMLImageElement) => {
+    setImageVisible(img.naturalWidth > 0)
   }
 
   return (
-    <img
-      src={logoUrl(ticker)}
-      alt=""
-      width={32}
-      height={32}
+    <span
       className={cn(
-        "size-8 shrink-0 rounded-md bg-muted object-contain",
+        "relative inline-flex size-8 shrink-0 rounded-md text-sm font-medium",
         className,
       )}
-      loading="lazy"
-      onError={() => setFailed(true)}
-    />
+    >
+      <span
+        aria-hidden
+        className="flex size-full items-center justify-center rounded-[inherit] bg-muted text-muted-foreground"
+      >
+        {tickerInitial(ticker)}
+      </span>
+      <img
+        ref={(node) => {
+          if (!node) return
+          if (node.complete) syncImageState(node)
+        }}
+        src={src}
+        alt=""
+        width={32}
+        height={32}
+        className={cn(
+          "absolute inset-0 size-full rounded-[inherit] bg-muted object-contain",
+          imageVisible ? "opacity-100" : "opacity-0",
+        )}
+        loading="lazy"
+        decoding="async"
+        onLoad={(event) => syncImageState(event.currentTarget)}
+        onError={() => setImageVisible(false)}
+      />
+    </span>
   )
 }
