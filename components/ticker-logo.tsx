@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { logoUrl } from "@/lib/logo"
 import { cn } from "@/lib/utils"
 
@@ -18,6 +18,10 @@ export function TickerLogo({
 }) {
   const [imageVisible, setImageVisible] = useState(false)
   const src = logoUrl(ticker)
+
+  useEffect(() => {
+    setImageVisible(false)
+  }, [ticker, src])
 
   const syncImageState = (img: HTMLImageElement) => {
     setImageVisible(img.naturalWidth > 0)
