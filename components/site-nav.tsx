@@ -14,6 +14,11 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import {
+  CATEGORIAS_NAV_MATCH,
+  isNavLinkActive,
+  matchesAnyNavHref,
+} from "@/lib/site-nav-active"
 import { useNavPending } from "@/components/nav-pending"
 import { useInstall } from "@/components/pwa/install-provider"
 import {
@@ -27,7 +32,7 @@ const links = [
   { href: "/", label: "Listado" },
   { href: "/nuevos-cedears", label: "Nuevos" },
   { href: "/portfolio", label: "Portfolio" },
-  { href: "/categorias", label: "Categorías" },
+  { href: "/categorias", label: "Categorías", match: CATEGORIAS_NAV_MATCH },
   { href: "/ratios", label: "Ratios" },
   { href: "/herramientas", label: "Herramientas" },
   { href: "/alycs", label: "ALyCs" },
@@ -36,14 +41,6 @@ const links = [
   { href: "/earnings", label: "Earnings" },
   { href: "/dividendos", label: "Dividendos" },
 ] as const
-
-const isLinkActive = (currentPath: string, href: string) =>
-  href === "/"
-    ? currentPath === "/"
-    : currentPath === href || currentPath.startsWith(`${href}/`)
-
-const matchesAny = (currentPath: string, hrefs: readonly string[]) =>
-  hrefs.some((href) => isLinkActive(currentPath, href))
 
 /** Mobile tab bar (< md). `match` lists every section that lights the tab up. */
 const tabs: readonly {
@@ -62,13 +59,23 @@ const tabs: readonly {
 /** Sections that live behind "Más" (grouped as in the approved mockup). */
 const moreGroups: readonly {
   title: string
-  items: readonly { href: string; label: string; hint: string }[]
+  items: readonly {
+    href: string
+    label: string
+    hint: string
+    match?: readonly string[]
+  }[]
 }[] = [
   {
     title: "Explorar",
     items: [
       { href: "/nuevos-cedears", label: "Nuevos", hint: "Últimos CEDEARs listados en BYMA" },
-      { href: "/categorias", label: "Categorías", hint: "CEDEARs agrupados por temática" },
+      {
+        href: "/categorias",
+        label: "Categorías",
+        hint: "CEDEARs agrupados por temática",
+        match: CATEGORIAS_NAV_MATCH,
+      },
       { href: "/earnings", label: "Earnings", hint: "Calendario de balances" },
       { href: "/dividendos", label: "Dividendos", hint: "Próximos pagos y frecuencia" },
       { href: "/ratios", label: "Ratios", hint: "Ratios de conversión de cada CEDEAR" },
@@ -122,16 +129,18 @@ function usePendingNav(href: string) {
 function NavLink({
   href,
   label,
+  match,
   className,
   onNavigate,
 }: {
   href: string
   label: string
+  match?: readonly string[]
   className?: string
   onNavigate?: () => void
 }) {
   const { pathname, isPendingTarget, markPending } = usePendingNav(href)
-  const isActive = isLinkActive(pathname, href)
+  const isActive = isNavLinkActive(pathname, href, match)
 
   return (
     <Link
@@ -162,7 +171,7 @@ const tabItemClassName =
 
 function TabLink({ tab }: { tab: (typeof tabs)[number] }) {
   const { pathname, isPendingTarget, markPending } = usePendingNav(tab.href)
-  const isActive = matchesAny(pathname, tab.match)
+  const isActive = matchesAnyNavHref(pathname, tab.match)
   const Icon = tab.icon
   const highlighted = isActive || isPendingTarget
 
@@ -189,15 +198,17 @@ function MoreLink({
   href,
   label,
   hint,
+  match,
   onNavigate,
 }: {
   href: string
   label: string
   hint: string
+  match?: readonly string[]
   onNavigate: () => void
 }) {
   const { pathname, isPendingTarget, markPending } = usePendingNav(href)
-  const isActive = isLinkActive(pathname, href)
+  const isActive = isNavLinkActive(pathname, href, match)
 
   return (
     <Link
@@ -268,8 +279,8 @@ function MobileTabBar() {
 
   const moreActive =
     moreOpen ||
-    matchesAny(pathname, moreMatch) ||
-    (pendingHref !== null && matchesAny(pendingHref, moreMatch))
+    matchesAnyNavHref(pathname, moreMatch) ||
+    (pendingHref !== null && matchesAnyNavHref(pendingHref, moreMatch))
 
   return (
     <>
@@ -317,6 +328,7 @@ function MobileTabBar() {
                         href={item.href}
                         label={item.label}
                         hint={item.hint}
+                        match={item.match}
                         onNavigate={() => setMoreOpen(false)}
                       />
                     ))}
@@ -348,7 +360,12 @@ export function SiteNav() {
           crawlers follow on every viewport (hidden with CSS below md). */}
       <nav aria-label="Secciones" className="hidden flex-wrap gap-2 md:flex">
         {links.map((link) => (
-          <NavLink key={link.href} href={link.href} label={link.label} />
+          <NavLink
+            key={link.href}
+            href={link.href}
+            label={link.label}
+            match={"match" in link ? link.match : undefined}
+          />
         ))}
       </nav>
 
