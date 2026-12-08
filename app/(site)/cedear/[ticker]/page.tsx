@@ -43,7 +43,7 @@ import {
 } from "@/lib/underlying-dividends"
 import { getCedearHistorical } from "@/lib/historical"
 import { getUnderlyingProfile } from "@/lib/underlying-profile"
-import { logoUrl } from "@/lib/logo"
+import { TickerLogo } from "@/components/ticker-logo"
 import { absoluteCanonical } from "@/lib/canonical"
 import { getSiteUrl, buildPageOpenGraph } from "@/lib/site"
 
@@ -268,12 +268,9 @@ export default async function CedearPage({ params }: PageProps) {
           </ol>
         </nav>
         <div className="flex items-start gap-4 max-md:-mt-[var(--space-s)] max-md:items-center max-md:gap-[var(--space-m)]">
-          <img
-            src={logoUrl(cedear.TickerOriginal)}
-            alt=""
-            width={48}
-            height={48}
-            className="size-12 shrink-0 rounded-md bg-muted object-contain max-md:size-10"
+          <TickerLogo
+            ticker={cedear.TickerOriginal}
+            className="size-12 max-md:size-10"
           />
           <div className="min-w-0">
             <h1 className="text-balance break-words text-[length:var(--size-l)] leading-[var(--line-l)] font-semibold tracking-[var(--letter-spacing-l)] md:text-[length:var(--size-xxl)] md:leading-[var(--line-xxl)] md:tracking-[var(--letter-spacing-xl)]">
