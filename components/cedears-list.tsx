@@ -246,7 +246,7 @@ export function CedearsList({
     if (trimmedQuery.length < SEARCH_TICKER_MIN_QUERY_LEN) return
 
     const timeoutId = window.setTimeout(() => {
-      trackSearchTicker({ query_len: trimmedQuery.length })
+      trackSearchTicker({ query: trimmedQuery })
     }, SEARCH_TICKER_DEBOUNCE_MS)
 
     return () => window.clearTimeout(timeoutId)
