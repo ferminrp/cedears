@@ -2,10 +2,9 @@ import type { CedearFaq } from "@/lib/cedear-faqs"
 import { resolveCategorySlug } from "@/lib/cedear-tags"
 import { formatRatiosDataDate } from "@/lib/ratios"
 
-/** Switch to /como-comprar-cedears when #76 merges (SPEC). */
 export const CATEGORY_GUIDE_LINK = {
-  href: "/alycs",
-  linkText: "en qué ALyC comprarlos",
+  href: "/como-comprar-cedears",
+  linkText: "cómo comprar CEDEARs",
 } as const
 
 /** PM/SEO top 10 (GSC 28d); canonical slugs (`farma-y-biotecnologia` → `salud`). */
@@ -139,7 +138,7 @@ function tickerSamplePhrase(tickers: string[]): string {
 }
 
 function comprarFaqAnswer(themeLower: string): string {
-  return `Elegí un ALyC, abrí una cuenta comitente y buscá el ticker en la plataforma. En esta web tenés el listado de ${themeLower} con ratio y precio; podés ver ${CATEGORY_GUIDE_LINK.linkText} en la guía de ALyCs.`
+  return `Elegí un ALyC, abrí una cuenta comitente y buscá el ticker en la plataforma. En esta web tenés el listado de ${themeLower} con ratio y precio; leé ${CATEGORY_GUIDE_LINK.linkText}.`
 }
 
 function introWithGuide(leadParts: CategoryIntroPart[]): CategoryIntroPart[] {
@@ -187,7 +186,7 @@ const CUSTOM_INTRO_PARTS: Partial<
     {
       type: "text",
       value:
-        "Las empresas tech que podés comprar en pesos desde Argentina: Apple, Microsoft, Nvidia y más. Mirá el ratio y el precio de cada una, o mirá ",
+        "Las empresas tech que podés comprar en pesos desde Argentina: Apple, Microsoft, Nvidia y más. Mirá el ratio y el precio de cada una, o leé ",
     },
     { type: "guide-link" },
     { type: "text", value: "." },
