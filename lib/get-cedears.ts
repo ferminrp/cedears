@@ -1,6 +1,9 @@
 import { cache } from "react"
 import { unstable_cache } from "next/cache"
+import additionsBundle from "@/data/cedears-additions.json" with { type: "json" }
 import { type Cedear } from "@/lib/cedears"
+import { mergeCedearBases } from "@/lib/merge-cedear-bases"
+import { cedearYahooSymbol } from "@/lib/cedear-yahoo"
 import { tryLoad } from "@/lib/try-load"
 
 export type CedearBase = {
@@ -213,7 +216,7 @@ async function fillMissingUsPrices(cedears: Cedear[]): Promise<Cedear[]> {
     ...new Set(
       cedears
         .filter((c) => c.usPrice === null)
-        .map((c) => normalizeSymbol(c.TickerOriginal)),
+        .map((c) => normalizeSymbol(cedearYahooSymbol(c))),
     ),
   ]
   if (missing.length === 0) return cedears
@@ -223,7 +226,7 @@ async function fillMissingUsPrices(cedears: Cedear[]): Promise<Cedear[]> {
 
   return cedears.map((c) => {
     if (c.usPrice !== null) return c
-    const price = yahooPrices.get(normalizeSymbol(c.TickerOriginal))
+    const price = yahooPrices.get(normalizeSymbol(cedearYahooSymbol(c)))
     if (price === undefined) return c
     return { ...c, usPrice: price }
   })
@@ -248,7 +251,12 @@ async function loadCedearBasesPayload(): Promise<CedearBase[]> {
     throw new Error("Lista de CEDEARs inválida")
   }
 
-  return bases
+  const localAdditions = additionsBundle.map(parseCedearBase)
+  if (!localAdditions.every((base): base is CedearBase => base !== null)) {
+    throw new Error("cedears-additions.json inválido")
+  }
+
+  return mergeCedearBases(bases, localAdditions)
 }
 
 const getCedearBasesCached = unstable_cache(
@@ -316,7 +324,7 @@ async function loadCedearsPayload(): Promise<CedearsPayload> {
 
 const getCedearsPayloadCached = unstable_cache(
   loadCedearsPayload,
-  ["cedears-live-v3"],
+  ["cedears-live-v4"],
   { revalidate: 300 },
 )
 

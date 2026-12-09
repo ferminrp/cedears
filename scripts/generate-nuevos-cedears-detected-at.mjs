@@ -8,7 +8,7 @@
  */
 
 import { execSync } from "node:child_process"
-import { mkdir, writeFile } from "node:fs/promises"
+import { mkdir, readFile, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url"
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, "..")
 const OUT_PATH = join(REPO_ROOT, "data/nuevos-cedears-detected-at.json")
+const ADDITIONS_PATH = join(REPO_ROOT, "data/cedears-additions.json")
 const DATA_URL =
   "https://raw.githubusercontent.com/ferminrp/google-sheets-argento/refs/heads/main/data/cedears.json?v=2"
 const SOURCE_REPO = "https://github.com/ferminrp/google-sheets-argento"
@@ -73,6 +74,16 @@ function firstAppearanceDates(argentoRepo) {
   return seen
 }
 
+async function readLocalAdditions() {
+  try {
+    const raw = await readFile(ADDITIONS_PATH, "utf8")
+    const rows = JSON.parse(raw)
+    return Array.isArray(rows) ? rows : []
+  } catch {
+    return []
+  }
+}
+
 async function fetchLiveBases() {
   const res = await fetch(DATA_URL)
   if (!res.ok) {
@@ -82,8 +93,9 @@ async function fetchLiveBases() {
   if (!Array.isArray(rows)) {
     throw new Error("Live cedears.json is not an array")
   }
+  const additions = await readLocalAdditions()
   const byTicker = new Map()
-  for (const row of rows) {
+  for (const row of [...rows, ...additions]) {
     const ticker = String(row?.Cedears ?? "")
       .trim()
       .toUpperCase()
