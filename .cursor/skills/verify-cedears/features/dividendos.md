@@ -6,7 +6,7 @@ Calendario de CEDEARs que pagan dividendos en `/dividendos`, con yield, frecuenc
 
 - `dividendos-table` — tabla ordenable con datos Yahoo del subyacente (`getDividendsTableData`). Página ISR `revalidate = 86400` (sin `searchParams` en el server component).
 - `dividendos-search` — `#dividendos-search` con label **Buscar CEDEAR** (componente `CedearTableSearch`, sticky en mobile).
-- `dividendos-frequency` — filtros de frecuencia (ToggleGroup) leen `?frecuencia=` en el cliente (`DividendsTable` + `useSearchParams`). Middleware pone `X-Robots-Tag: noindex, follow` cuando `frecuencia` no está vacío (canonical sigue en `/dividendos` sin query).
+- `dividendos-frequency` — filtros de frecuencia (ToggleGroup) leen `?frecuencia=` en el cliente. La sincronización con la URL vive en `FrequencyFromUrl` dentro de `<Suspense>` para que solo ese fragmento opte a client rendering; el cuerpo de la tabla sigue en el HTML del servidor bajo las reglas de `useSearchParams` de vinext 1.x. Middleware pone `X-Robots-Tag: noindex, follow` cuando `frecuencia` no está vacío (canonical sigue en `/dividendos` sin query).
 - `dividendos-csv` — `/dividendos.csv` descargable; enlace en la página es `<a download>` (no `Link`) para no prefetch RSC del CSV. Si Yahoo falla por completo → HTTP 503 con `Cache-Control: no-store` (no se cachea el fallo en KV).
 - `dividendos-load-failed` — estado vacío **No pudimos cargar los dividendos** cuando `loadFailed`; el loader no persiste fallos en caché (`lib/dividends-cache.ts` v2).
 - `dividendos-layout` — sin overflow horizontal; encabezado de tabla sticky debajo del buscador en mobile (regresión cubierta en #75).

@@ -12,6 +12,7 @@ Each CEDEAR has a detail page with breadcrumb navigation, SEO title and JSON-LD 
 - `detail-similares` — **CEDEARs similares** block when the ticker has a primary category tag.
 - `detail-nav` — user can return to the list via breadcrumb, mobile **Listado** tab, or footer link.
 - `detail-mobile-action-bar` — `< md`: fixed bar with link **Agregar al portfolio** → `/portfolio?agregar={ticker}` (`components/cedear-detail-action-bar.tsx`); records ticker in **vistos hace poco**.
+- `detail-ticker-logo` — `TickerLogo` muestra la inicial del ticker en un recuadro fijo y hace fade-in del logo desde `/api/logo`; si la imagen falla (p. ej. 401 de logo.dev en preview), la inicial permanece visible sin ícono roto ni layout shift.
 
 ## How to get to it (user POV)
 
@@ -39,4 +40,4 @@ Preconditions:
 - **CEDEARs similares** is omitted when there is no primary category tag on the CEDEAR.
 - Mobile visual reorder uses CSS `order`; screen-reader reading order follows the HTML sequence.
 - News and profile blocks may be empty when upstream APIs fail; do not fail the run unless the page errors entirely.
-- Logo images load from `/api/logo/[ticker]`; a broken image is a regression but may be intermittent.
+- Logo images load from `/api/logo/[ticker]` via `TickerLogo`; off-domain previews may 401 — assert the ticker initial placeholder, not a broken `<img>` icon.

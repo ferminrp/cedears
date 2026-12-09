@@ -5,9 +5,11 @@ El sitio agrupa CEDEARs por etiquetas en `/categorias` y en fichas `/categoria/{
 ## Sub-features
 
 - `categorias-index` — `/categorias` lista todas las categorías con preview de tickers (`CategoryCompanyStack`).
-- `categoria-listing` — `/categoria/{slug}` muestra H1 temático, migas, tabla `CedearsThemeTable`, bloque **Otras categorías**, y FAQs.
+- `categoria-listing` — `/categoria/{slug}` muestra H1 temático, migas, tabla `CedearsThemeTable`, bloque **Otras categorías**, y FAQs. El texto de “precios actualizados” en el hero usa la fecha del fetch de cotizaciones en vivo (`categoryHeroPricesUpdatedLabel` / `tryGetCedearsLivePricesFetchedAt`), no la hora del servidor al renderizar.
+- `categoria-guide-link` — copy de intro y FAQ de compra enlaza a `/como-comprar-cedears` vía `CATEGORY_GUIDE_LINK` (`linkText`: “cómo comprar CEDEARs”), no `/alycs`.
+- `categoria-faq-touch` — filas `<summary>` en `CedearFaqs` tienen `min-h-[52px]` para target táctil.
 - `categoria-search` — buscador **Buscar en esta categoría** (`#category-theme-search`, sticky en mobile).
-- `categoria-mobile-rows` — sub-`md`, la tabla temática usa el mismo patrón de filas de dos líneas que el listado principal (`.ch-table` / `.ch-list`).
+- `categoria-mobile-rows` — sub-`md`, la tabla temática usa el mismo patrón de filas de dos líneas que el listado principal (`.ch-table` / `.ch-list`). Logos en la tabla usan `TickerLogo` (inicial + fade-in; sin ícono roto si `/api/logo` falla).
 - `categoria-redirects` — slugs legacy (`/categoria/tech`, `/categoria/cripto`, `/categoria/farma-y-biotecnologia`) redirigen 301 al slug canónico (`tecnologia`, `cripto-y-bitcoin`, `salud`).
 - `categoria-seo` — `rel=canonical` usa slug canónico (`/categoria/tecnologia`, no `/categoria/tech`).
 
@@ -28,6 +30,7 @@ Preconditions:
 - **Ficha temática.** `page.goto(\`${VERIFY_BASE_URL}/categoria/tecnologia\`)`. `getByRole('navigation', { name: 'Migas de pan' })` incluye **Inicio**, **Categorías**, y la categoría actual.
 - **Tabla.** Esperar `#category-theme-search`. `getByRole('searchbox')` con label accesible **Buscar en esta categoría**. Tabla en `[data-category-theme-table]` con encabezados sticky bajo el buscador en viewports angostos (harness `assertCategoryThemeTableGeometry`).
 - **Hermana.** `getByRole('heading', { name: 'Otras categorías' })` visible cuando hay slugs hermanos.
+- **Guía de compra.** En el hero o FAQ de compra, un `link` con texto **cómo comprar CEDEARs** apunta a `/como-comprar-cedears`.
 - **Redirect (HTTP).** `GET /categoria/tech` → 301/308 hacia URL que contiene `/categoria/tecnologia` (middleware `CATEGORY_SLUG_REDIRECTS`).
 - **Desconocida.** `GET /categoria/no-existe-xyz` → **HTTP 404** con copy **Página no encontrada**, sin alerta de carga de datos (smoke del harness; no soft 200).
 

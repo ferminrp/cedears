@@ -13,7 +13,7 @@ CEDEARs Argentina is a vinext (Vite + React 19) site on **http://localhost:3000*
 
 ```bash
 pnpm install
-pnpm dev -p "${VERIFY_PORT:-3010}" -H 127.0.0.1
+pnpm dev --port "${VERIFY_PORT:-3010}" --host 127.0.0.1
 ```
 
 Ready when `curl -sf "http://127.0.0.1:${VERIFY_PORT:-3010}/"` returns HTTP 200 and HTML containing `Listado de CEDEARs en Argentina`.
@@ -84,7 +84,7 @@ node scripts/verify-cedears.mjs --mode workers --port 8787 --artifact-dir /opt/c
 pnpm test
 ```
 
-Covers `lib/` tools plus registry, MCP, and Workers edge tests: `tests/server-json.test.ts` (root `server.json` vs MCP Registry schema), `tests/mcp.test.ts` (`prefersMcpDocsHtml`), `tests/mcp-docs-metadata.test.ts` (well-known `icons`, Twitter metadata), `tests/middleware-redirect-origin.test.ts` (preview vs apex redirect origins), `tests/dividends-cache.test.ts` (failed dividend loads are not cached), `tests/www-apex-cache.test.ts` and `tests/worker-gateway.test.ts` (www→apex redirect + Workers Cache host partitioning).
+Covers `lib/` tools plus registry, MCP, Workers edge, nav, category copy, and analytics tests: `tests/server-json.test.ts` (root `server.json` vs MCP Registry schema), `tests/mcp.test.ts` (`prefersMcpDocsHtml`), `tests/mcp-docs-metadata.test.ts` (well-known `icons`, Twitter metadata), `tests/middleware-redirect-origin.test.ts` (preview vs apex redirect origins), `tests/dividends-cache.test.ts` (failed dividend loads are not cached), `tests/www-apex-cache.test.ts` and `tests/worker-gateway.test.ts` (www→apex redirect + Workers Cache host partitioning), `tests/site-nav-active.test.ts` and `tests/site-nav-categorias-wiring.test.ts` (**Categorías** active on `/categoria/*`), `tests/category-content.test.ts` and `tests/categoria-page-hero-date.test.ts` (guide link + hero “actualizado” label from live fetch time), `tests/cedear-faqs-summary.test.ts` (FAQ row touch targets), `tests/analytics.test.ts` (`search_ticker` normalization/dedupe). E2E Playwright lives in `tests/*.playwright.mjs` (not run by default `pnpm test`).
 
 **Build check (no server):**
 
@@ -101,7 +101,7 @@ Default artifact directory: `.verify-artifacts/<run-id>/` or pass `--artifact-di
 | Artifact | Proves |
 | --- | --- |
 | `doctor.txt` | Instance healthy, JSON feed reachable |
-| `smoke.json` | Key routes return expected status (includes `GET /api/cedears-live`, unknown category 404, `/categoria/tecnologia` 200, `/nuevos-cedears`, `/como-comprar-cedears`, `POST /mcp` `tools/list`, `smokeMcp` Accept negotiation + `/.well-known/mcp.json` icons, sitemap `CDN-Cache-Control`, filtered `/dividendos` robots) |
+| `smoke.json` | Key routes return expected status (includes `GET /api/cedears-live`, unknown category 404, `/categoria/tecnologia` 200, `/nuevos-cedears`, `/como-comprar-cedears`, `POST /mcp` `tools/list`, `smokeMcp` Accept negotiation + `/.well-known/mcp.json` icons, sitemap `CDN-Cache-Control` declared in `next.config.mjs` `headers()` (vinext 1.x may omit it on the live response), filtered `/dividendos` robots) |
 | `canonical-smoke.json` | Absolute `rel=canonical` in initial `<head>` for home, categorías, sample CEDEAR, tecnología, `/nuevos-cedears`, `/como-comprar-cedears`, and `/mcp` — expected URLs use production origin `https://cedears.com` (+ path), not the local `VERIFY_BASE_URL` |
 | `home-desktop.png` | Home renders on desktop |
 | `home-1440.png` | Home at 1440×900 without horizontal overflow |
