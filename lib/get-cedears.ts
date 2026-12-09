@@ -261,7 +261,7 @@ async function loadCedearBasesPayload(): Promise<CedearBase[]> {
 
 const getCedearBasesCached = unstable_cache(
   loadCedearBasesPayload,
-  ["cedear-bases"],
+  ["cedear-bases-v2"],
   { revalidate: 86400 },
 )
 
