@@ -17,6 +17,7 @@ function cedear(ticker: string, price: number | null): Cedear {
     Ratio: "1:1",
     TickerOriginal: ticker,
     yahooSymbol: null,
+    underlyingCurrency: null,
     tags: [],
     price,
     pctChange: null,

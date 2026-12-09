@@ -18,6 +18,8 @@ const sample: Cedear = {
   Market: "NASDAQ",
   Ratio: "10",
   TickerOriginal: "AAPL",
+  yahooSymbol: "AAPL",
+  underlyingCurrency: "USD",
   tags: [],
   price: 15000,
   pctChange: 1,
@@ -36,6 +38,16 @@ describe("ratios helpers", () => {
   it("computes theoretical ARS at CCL", () => {
     const ars = theoreticalArsAtCcl(sample, 1500)
     assert.equal(ars, 30000)
+  })
+
+  it("skips theoretical ARS at CCL when underlying is not USD", () => {
+    const brl: Cedear = {
+      ...sample,
+      Cedears: "ITUB3",
+      Market: "B3",
+      underlyingCurrency: "BRL",
+    }
+    assert.equal(theoreticalArsAtCcl(brl, 1500), null)
   })
 
   it("exports ratios csv including rows without price", () => {

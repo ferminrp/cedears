@@ -14,6 +14,7 @@ function cedear(partial: Partial<Cedear> & Pick<Cedear, "Cedears">): Cedear {
     Ratio: "1",
     TickerOriginal: partial.Cedears,
     yahooSymbol: null,
+    underlyingCurrency: null,
     tags: [],
     price: null,
     pctChange: null,

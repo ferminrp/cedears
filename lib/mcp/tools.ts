@@ -1,4 +1,4 @@
-import { CSV_COLUMNS, type Cedear, toMcpRow } from "../cedears"
+import { MCP_ROW_COLUMNS, type Cedear, toMcpRow } from "../cedears"
 import {
   INTERNAL_ERROR,
   INVALID_PARAMS,
@@ -224,7 +224,7 @@ async function listCedears(args: unknown, deps: McpDeps): Promise<ToolResult> {
     payload: {
       count: Math.min(filtered.length, limit),
       total: filtered.length,
-      columns: CSV_COLUMNS.map((c) => c.label),
+      columns: [...MCP_ROW_COLUMNS],
       rows: filtered.slice(0, limit).map(toMcpRow),
       ui: "https://cedears.com",
     },

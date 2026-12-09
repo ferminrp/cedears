@@ -13,6 +13,7 @@ export type CedearBase = {
   Ratio: string
   TickerOriginal: string
   yahooSymbol: string | null
+  underlyingCurrency: string | null
   tags: string[]
   yfinanceFetchedAt?: string
 }
@@ -44,13 +45,29 @@ function parseTags(value: unknown): string[] {
   return value.filter((tag): tag is string => typeof tag === "string")
 }
 
-function parseYahooSymbol(value: unknown): string | null {
+function readYfinanceMetadata(
+  value: unknown,
+): Record<string, unknown> | null {
   if (!isRecord(value)) return null
   const meta = value["yfinance-metadata"]
-  if (!isRecord(meta)) return null
+  return isRecord(meta) ? meta : null
+}
+
+function parseYahooSymbol(value: unknown): string | null {
+  const meta = readYfinanceMetadata(value)
+  if (!meta) return null
   const symbol = meta.yahoo_symbol
   if (typeof symbol !== "string") return null
   const trimmed = symbol.trim()
+  return trimmed ? trimmed : null
+}
+
+function parseUnderlyingCurrency(value: unknown): string | null {
+  const meta = readYfinanceMetadata(value)
+  if (!meta) return null
+  const currency = meta.currency
+  if (typeof currency !== "string") return null
+  const trimmed = currency.trim()
   return trimmed ? trimmed : null
 }
 
@@ -66,9 +83,9 @@ function parseCedearBase(value: unknown): CedearBase | null {
     return null
   }
 
-  const yfinanceMeta = value["yfinance-metadata"]
+  const yfinanceMeta = readYfinanceMetadata(value)
   const fetchedAt =
-    isRecord(yfinanceMeta) && typeof yfinanceMeta.fetched_at === "string"
+    yfinanceMeta && typeof yfinanceMeta.fetched_at === "string"
       ? yfinanceMeta.fetched_at
       : undefined
 
@@ -79,6 +96,7 @@ function parseCedearBase(value: unknown): CedearBase | null {
     Ratio: value.Ratio,
     TickerOriginal: value.TickerOriginal,
     yahooSymbol: parseYahooSymbol(value),
+    underlyingCurrency: parseUnderlyingCurrency(value),
     tags: parseTags(value.tags),
     yfinanceFetchedAt: fetchedAt,
   }

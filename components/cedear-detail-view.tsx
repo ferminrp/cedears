@@ -1,8 +1,13 @@
 import {
+  supportsUsdFairValueMetrics,
+  underlyingSectionTitle,
+} from "@/lib/cedear-underlying"
+import {
   type Cedear,
   fairUsdPrice,
   formatArs,
   formatPct,
+  formatUnderlyingPrice,
   formatUsd,
   formatVolume,
   implicitFxRate,
@@ -38,6 +43,7 @@ function DetailRow({
 }
 
 export function CedearDetailView({ cedear }: { cedear: Cedear }) {
+  const usdFairValue = supportsUsdFairValueMetrics(cedear)
   const fairUsd = fairUsdPrice(cedear)
   const premMep = premiumPct(cedear.priceMep, fairUsd)
   const premCcl = premiumPct(cedear.priceCcl, fairUsd)
@@ -77,17 +83,19 @@ export function CedearDetailView({ cedear }: { cedear: Cedear }) {
           id="underlying-heading"
           className="text-xs font-semibold tracking-wide text-foreground uppercase"
         >
-          Subyacente (USD)
+          {underlyingSectionTitle(cedear)}
         </h3>
         <DetailRow
           label={`Precio ${cedear.TickerOriginal}`}
-          value={formatUsd(cedear.usPrice)}
+          value={formatUnderlyingPrice(cedear)}
         />
-        <DetailRow
-          label="Teórico (precio / ratio)"
-          value={formatUsd(fairUsd)}
-          hint={`${cedear.TickerOriginal} ÷ ${cedear.Ratio}`}
-        />
+        {usdFairValue ? (
+          <DetailRow
+            label="Teórico (precio / ratio)"
+            value={formatUsd(fairUsd)}
+            hint={`${cedear.TickerOriginal} ÷ ${cedear.Ratio}`}
+          />
+        ) : null}
       </section>
 
       <section aria-labelledby="mep-heading" className="mt-4">
@@ -98,15 +106,19 @@ export function CedearDetailView({ cedear }: { cedear: Cedear }) {
           Dólar MEP ({cedear.Cedears}D)
         </h3>
         <DetailRow label="Cotización" value={formatUsd(cedear.priceMep)} />
-        <DetailRow
-          label="vs teórico"
-          value={formatPct(premMep)}
-          valueClassName={pctClassName(premMep)}
-        />
-        <DetailRow
-          label="Cotización MEP implícita"
-          value={formatArs(mepImplicit)}
-        />
+        {usdFairValue ? (
+          <>
+            <DetailRow
+              label="vs teórico"
+              value={formatPct(premMep)}
+              valueClassName={pctClassName(premMep)}
+            />
+            <DetailRow
+              label="Cotización MEP implícita"
+              value={formatArs(mepImplicit)}
+            />
+          </>
+        ) : null}
       </section>
 
       <section aria-labelledby="ccl-heading" className="mt-4">
@@ -117,15 +129,19 @@ export function CedearDetailView({ cedear }: { cedear: Cedear }) {
           Dólar cable ({cedear.Cedears}C)
         </h3>
         <DetailRow label="Cotización" value={formatUsd(cedear.priceCcl)} />
-        <DetailRow
-          label="vs teórico"
-          value={formatPct(premCcl)}
-          valueClassName={pctClassName(premCcl)}
-        />
-        <DetailRow
-          label="Cotización Cable implícita"
-          value={formatArs(cclImplicit)}
-        />
+        {usdFairValue ? (
+          <>
+            <DetailRow
+              label="vs teórico"
+              value={formatPct(premCcl)}
+              valueClassName={pctClassName(premCcl)}
+            />
+            <DetailRow
+              label="Cotización Cable implícita"
+              value={formatArs(cclImplicit)}
+            />
+          </>
+        ) : null}
       </section>
     </div>
   )

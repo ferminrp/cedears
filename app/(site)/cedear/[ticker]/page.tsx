@@ -21,7 +21,7 @@ import { categoryPath } from "@/lib/cedear-tags"
 import {
   formatArs,
   formatPct,
-  formatUsd,
+  formatUnderlyingPrice,
   formatVolume,
   pctClassName,
 } from "@/lib/cedears"
@@ -352,7 +352,7 @@ export default async function CedearPage({ params }: PageProps) {
           { label: "Mercado", value: cedear.Market, sans: true },
           {
             label: `Precio ${cedear.TickerOriginal}`,
-            value: formatUsd(cedear.usPrice),
+            value: formatUnderlyingPrice(cedear),
           },
           { label: "Volumen operado", value: formatVolume(cedear.volume) },
         ].map((item) => (

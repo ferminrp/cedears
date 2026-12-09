@@ -11,6 +11,7 @@ const sampleBase = (ticker: string): CedearBase => ({
   Ratio: "10",
   TickerOriginal: ticker,
   yahooSymbol: ticker,
+  underlyingCurrency: null,
   tags: [],
 })
 
@@ -29,6 +30,16 @@ describe("cedear-additions", () => {
       merged.filter((row) => row.Cedears === "AAPL").length,
       1,
     )
+  })
+
+  it("ships BRL currency in yfinance metadata for B3 listings", () => {
+    const eqtl = (additions as Record<string, unknown>[]).find(
+      (row) => row.Cedears === "EQTL3",
+    )
+    assert.ok(eqtl)
+    const meta = eqtl["yfinance-metadata"] as { currency?: string }
+    assert.equal(meta.currency, "BRL")
+    assert.equal(eqtl.Market, "B3")
   })
 
   it("ships the five December 2026 listings", () => {
