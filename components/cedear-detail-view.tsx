@@ -107,16 +107,18 @@ export function CedearDetailView({ cedear }: { cedear: Cedear }) {
         </h3>
         <DetailRow label="Cotización" value={formatUsd(cedear.priceMep)} />
         {usdFairValue ? (
-          <DetailRow
-            label="vs teórico"
-            value={formatPct(premMep)}
-            valueClassName={pctClassName(premMep)}
-          />
+          <>
+            <DetailRow
+              label="vs teórico"
+              value={formatPct(premMep)}
+              valueClassName={pctClassName(premMep)}
+            />
+            <DetailRow
+              label="Cotización MEP implícita"
+              value={formatArs(mepImplicit)}
+            />
+          </>
         ) : null}
-        <DetailRow
-          label="Cotización MEP implícita"
-          value={formatArs(mepImplicit)}
-        />
       </section>
 
       <section aria-labelledby="ccl-heading" className="mt-4">
@@ -128,16 +130,18 @@ export function CedearDetailView({ cedear }: { cedear: Cedear }) {
         </h3>
         <DetailRow label="Cotización" value={formatUsd(cedear.priceCcl)} />
         {usdFairValue ? (
-          <DetailRow
-            label="vs teórico"
-            value={formatPct(premCcl)}
-            valueClassName={pctClassName(premCcl)}
-          />
+          <>
+            <DetailRow
+              label="vs teórico"
+              value={formatPct(premCcl)}
+              valueClassName={pctClassName(premCcl)}
+            />
+            <DetailRow
+              label="Cotización Cable implícita"
+              value={formatArs(cclImplicit)}
+            />
+          </>
         ) : null}
-        <DetailRow
-          label="Cotización Cable implícita"
-          value={formatArs(cclImplicit)}
-        />
       </section>
     </div>
   )
