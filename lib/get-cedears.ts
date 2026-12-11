@@ -1,6 +1,9 @@
 import { cache } from "react"
 import { unstable_cache } from "next/cache"
+import additionsBundle from "@/data/cedears-additions.json" with { type: "json" }
 import { type Cedear } from "@/lib/cedears"
+import { mergeCedearBases } from "@/lib/merge-cedear-bases"
+import { cedearYahooSymbol } from "@/lib/cedear-yahoo"
 import { tryLoad } from "@/lib/try-load"
 
 export type CedearBase = {
@@ -10,6 +13,7 @@ export type CedearBase = {
   Ratio: string
   TickerOriginal: string
   yahooSymbol: string | null
+  underlyingCurrency: string | null
   tags: string[]
   yfinanceFetchedAt?: string
 }
@@ -41,13 +45,29 @@ function parseTags(value: unknown): string[] {
   return value.filter((tag): tag is string => typeof tag === "string")
 }
 
-function parseYahooSymbol(value: unknown): string | null {
+function readYfinanceMetadata(
+  value: unknown,
+): Record<string, unknown> | null {
   if (!isRecord(value)) return null
   const meta = value["yfinance-metadata"]
-  if (!isRecord(meta)) return null
+  return isRecord(meta) ? meta : null
+}
+
+function parseYahooSymbol(value: unknown): string | null {
+  const meta = readYfinanceMetadata(value)
+  if (!meta) return null
   const symbol = meta.yahoo_symbol
   if (typeof symbol !== "string") return null
   const trimmed = symbol.trim()
+  return trimmed ? trimmed : null
+}
+
+function parseUnderlyingCurrency(value: unknown): string | null {
+  const meta = readYfinanceMetadata(value)
+  if (!meta) return null
+  const currency = meta.currency
+  if (typeof currency !== "string") return null
+  const trimmed = currency.trim()
   return trimmed ? trimmed : null
 }
 
@@ -63,9 +83,9 @@ function parseCedearBase(value: unknown): CedearBase | null {
     return null
   }
 
-  const yfinanceMeta = value["yfinance-metadata"]
+  const yfinanceMeta = readYfinanceMetadata(value)
   const fetchedAt =
-    isRecord(yfinanceMeta) && typeof yfinanceMeta.fetched_at === "string"
+    yfinanceMeta && typeof yfinanceMeta.fetched_at === "string"
       ? yfinanceMeta.fetched_at
       : undefined
 
@@ -76,6 +96,7 @@ function parseCedearBase(value: unknown): CedearBase | null {
     Ratio: value.Ratio,
     TickerOriginal: value.TickerOriginal,
     yahooSymbol: parseYahooSymbol(value),
+    underlyingCurrency: parseUnderlyingCurrency(value),
     tags: parseTags(value.tags),
     yfinanceFetchedAt: fetchedAt,
   }
@@ -213,7 +234,7 @@ async function fillMissingUsPrices(cedears: Cedear[]): Promise<Cedear[]> {
     ...new Set(
       cedears
         .filter((c) => c.usPrice === null)
-        .map((c) => normalizeSymbol(c.TickerOriginal)),
+        .map((c) => normalizeSymbol(cedearYahooSymbol(c))),
     ),
   ]
   if (missing.length === 0) return cedears
@@ -223,7 +244,7 @@ async function fillMissingUsPrices(cedears: Cedear[]): Promise<Cedear[]> {
 
   return cedears.map((c) => {
     if (c.usPrice !== null) return c
-    const price = yahooPrices.get(normalizeSymbol(c.TickerOriginal))
+    const price = yahooPrices.get(normalizeSymbol(cedearYahooSymbol(c)))
     if (price === undefined) return c
     return { ...c, usPrice: price }
   })
@@ -248,12 +269,17 @@ async function loadCedearBasesPayload(): Promise<CedearBase[]> {
     throw new Error("Lista de CEDEARs inválida")
   }
 
-  return bases
+  const localAdditions = additionsBundle.map(parseCedearBase)
+  if (!localAdditions.every((base): base is CedearBase => base !== null)) {
+    throw new Error("cedears-additions.json inválido")
+  }
+
+  return mergeCedearBases(bases, localAdditions)
 }
 
 const getCedearBasesCached = unstable_cache(
   loadCedearBasesPayload,
-  ["cedear-bases"],
+  ["cedear-bases-v2"],
   { revalidate: 86400 },
 )
 
@@ -316,7 +342,7 @@ async function loadCedearsPayload(): Promise<CedearsPayload> {
 
 const getCedearsPayloadCached = unstable_cache(
   loadCedearsPayload,
-  ["cedears-live-v3"],
+  ["cedears-live-v4"],
   { revalidate: 300 },
 )
 

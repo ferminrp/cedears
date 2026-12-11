@@ -1,9 +1,11 @@
 import type { ReactNode } from "react"
+import { supportsUsdFairValueMetrics } from "@/lib/cedear-underlying"
 import {
   type Cedear,
   fairUsdPrice,
   formatArs,
   formatPct,
+  formatUnderlyingPrice,
   formatUsd,
 } from "@/lib/cedears"
 
@@ -16,19 +18,20 @@ export type CedearFaq = {
 }
 
 export function buildCedearFaqs(cedear: Cedear): CedearFaq[] {
+  const usdFairValue = supportsUsdFairValueMetrics(cedear)
   const fairUsd = fairUsdPrice(cedear)
   const priceText =
     cedear.price !== null ? formatArs(cedear.price) : "sin cotización disponible"
-  const usPriceText =
+  const underlyingPriceText =
     cedear.usPrice !== null
-      ? formatUsd(cedear.usPrice)
+      ? formatUnderlyingPrice(cedear)
       : "sin cotización disponible"
   const fairUsdText =
     fairUsd !== null ? formatUsd(fairUsd) : "sin datos suficientes"
   const pctText =
     cedear.pctChange !== null ? formatPct(cedear.pctChange) : "sin variación disponible"
 
-  return [
+  const faqs: CedearFaq[] = [
     {
       question: `¿Existe CEDEAR de ${cedear.TickerOriginal} en Argentina?`,
       answer: `Sí, existe el CEDEAR de ${cedear.TickerOriginal} (${cedear.Name}) en la Bolsa de Comercio de Buenos Aires (BYMA). Su ticker local es ${cedear.Cedears}.`,
@@ -46,12 +49,12 @@ export function buildCedearFaqs(cedear: Cedear): CedearFaq[] {
       answer: `El CEDEAR ${cedear.Cedears} cotiza hoy a ${priceText} en pesos argentinos, con una variación diaria de ${pctText}.`,
     },
     {
-      question: `¿Cuánto vale la acción ${cedear.TickerOriginal} en dólares?`,
-      answer: `La acción subyacente ${cedear.TickerOriginal} (${cedear.Name}) cotiza a ${usPriceText} en su mercado de origen (${cedear.Market}).`,
-    },
-    {
-      question: `¿Cuál es el precio teórico del CEDEAR ${cedear.Cedears} en dólares?`,
-      answer: `El precio teórico del CEDEAR ${cedear.Cedears} se calcula dividiendo el precio de ${cedear.TickerOriginal} por el ratio (${cedear.Ratio}). Hoy resulta en ${fairUsdText}.`,
+      question: usdFairValue
+        ? `¿Cuánto vale la acción ${cedear.TickerOriginal} en dólares?`
+        : `¿Cuánto vale la acción ${cedear.TickerOriginal} en su moneda local?`,
+      answer: usdFairValue
+        ? `La acción subyacente ${cedear.TickerOriginal} (${cedear.Name}) cotiza a ${underlyingPriceText} en su mercado de origen (${cedear.Market}).`
+        : `La acción subyacente ${cedear.TickerOriginal} (${cedear.Name}) cotiza a ${underlyingPriceText} en su mercado de origen (${cedear.Market}). No mostramos precio teórico en USD ni primas MEP/CCL porque el subyacente no cotiza en dólares.`,
     },
     {
       question: `¿Cómo se opera el CEDEAR ${cedear.Cedears} en dólares?`,
@@ -62,4 +65,13 @@ export function buildCedearFaqs(cedear: Cedear): CedearFaq[] {
       answer: `En esta página encontrás un gráfico con el precio histórico del CEDEAR ${cedear.Cedears} en pesos argentinos, con datos de data912.`,
     },
   ]
+
+  if (usdFairValue) {
+    faqs.splice(5, 0, {
+      question: `¿Cuál es el precio teórico del CEDEAR ${cedear.Cedears} en dólares?`,
+      answer: `El precio teórico del CEDEAR ${cedear.Cedears} se calcula dividiendo el precio de ${cedear.TickerOriginal} por el ratio (${cedear.Ratio}). Hoy resulta en ${fairUsdText}.`,
+    })
+  }
+
+  return faqs
 }

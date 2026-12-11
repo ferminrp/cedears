@@ -1,0 +1,101 @@
+[
+  {
+    "Cedears": "QLD",
+    "Name": "ProShares Ultra QQQ",
+    "Market": "NYSE Arca",
+    "Ratio": "15",
+    "TickerOriginal": "QLD",
+    "yfinance-metadata": {
+      "yahoo_symbol": "QLD",
+      "fetched_at": "2026-12-09T18:30:00.000Z",
+      "long_description": "The fund invests in financial instruments that ProShares Advisors believes, in combination, should produce daily returns consistent with two times (2x) the daily performance of the Nasdaq-100 Index. The index includes 100 of the largest domestic and international nonfinancial companies listed on the Nasdaq Stock Market based on market capitalization.",
+      "long_name": "ProShares Ultra QQQ",
+      "short_name": "ProShares Ultra QQQ",
+      "exchange": "PCX",
+      "quote_type": "ETF",
+      "currency": "USD"
+    },
+    "tags": ["Apalancados", "ETFs"]
+  },
+  {
+    "Cedears": "SSO",
+    "Name": "ProShares Ultra S&P500",
+    "Market": "NYSE Arca",
+    "Ratio": "15",
+    "TickerOriginal": "SSO",
+    "yfinance-metadata": {
+      "yahoo_symbol": "SSO",
+      "fetched_at": "2026-12-09T18:30:00.000Z",
+      "long_description": "The fund invests in financial instruments that ProShares Advisors believes, in combination, should produce daily returns consistent with two times (2x) the daily performance of the S&P 500 Index for a single day.",
+      "long_name": "ProShares Ultra S&P500",
+      "short_name": "ProShares Ultra S&P500",
+      "exchange": "PCX",
+      "quote_type": "ETF",
+      "currency": "USD"
+    },
+    "tags": ["Apalancados", "ETFs"]
+  },
+  {
+    "Cedears": "B3SA3",
+    "Name": "B3 S.A. - Brasil, Bolsa, Balcão",
+    "Market": "B3",
+    "Ratio": "1",
+    "TickerOriginal": "B3SA3",
+    "yfinance-metadata": {
+      "yahoo_symbol": "B3SA3.SA",
+      "fetched_at": "2026-12-09T18:30:00.000Z",
+      "long_description": "B3 S.A. - Brasil, Bolsa, Balcão provides market infrastructure for trading, clearing, and other post-trade services for equities, derivatives, fixed income, foreign exchange, and commodities in Brazil.",
+      "sector": "Financial Services",
+      "industry": "Financial Data & Stock Exchanges",
+      "country": "Brazil",
+      "long_name": "B3 S.A. - Brasil, Bolsa, Balcão",
+      "short_name": "B3SA3",
+      "exchange": "SAO",
+      "quote_type": "EQUITY",
+      "currency": "BRL"
+    },
+    "tags": ["Bancos"]
+  },
+  {
+    "Cedears": "RDOR3",
+    "Name": "Rede D'Or São Luiz S.A.",
+    "Market": "B3",
+    "Ratio": "1",
+    "TickerOriginal": "RDOR3",
+    "yfinance-metadata": {
+      "yahoo_symbol": "RDOR3.SA",
+      "fetched_at": "2026-12-09T18:30:00.000Z",
+      "long_description": "Rede D'Or São Luiz S.A. operates private hospitals and provides health care services in Brazil.",
+      "sector": "Healthcare",
+      "industry": "Medical Care Facilities",
+      "country": "Brazil",
+      "long_name": "Rede D'Or São Luiz S.A.",
+      "short_name": "RDOR3",
+      "exchange": "SAO",
+      "quote_type": "EQUITY",
+      "currency": "BRL"
+    },
+    "tags": ["Salud"]
+  },
+  {
+    "Cedears": "EQTL3",
+    "Name": "Equatorial S.A.",
+    "Market": "B3",
+    "Ratio": "1",
+    "TickerOriginal": "EQTL3",
+    "yfinance-metadata": {
+      "yahoo_symbol": "EQTL3.SA",
+      "fetched_at": "2026-12-09T18:30:00.000Z",
+      "long_description": "Equatorial S.A. generates and distributes electric energy in Brazil.",
+      "sector": "Utilities",
+      "industry": "Utilities - Regulated Electric",
+      "country": "Brazil",
+      "long_name": "Equatorial S.A.",
+      "short_name": "EQTL3",
+      "exchange": "SAO",
+      "quote_type": "EQUITY",
+      "currency": "BRL"
+    },
+    "tags": ["Industriales"]
+  }
+]

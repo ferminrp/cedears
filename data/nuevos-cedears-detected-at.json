@@ -2,9 +2,44 @@
   "method": "git-first-appearance",
   "sourceRepository": "https://github.com/ferminrp/google-sheets-argento",
   "sourcePath": "data/cedears.json",
-  "generatedAt": "2026-11-04T13:21:50.457Z",
+  "generatedAt": "2026-12-09T18:35:00.000Z",
   "note": "Fechas aproximadas: primera aparición del ticker en el historial git del listado público google-sheets-argento. No reemplaza una fecha oficial de alta en BYMA o CNV.",
   "entries": [
+    {
+      "ticker": "QLD",
+      "name": "ProShares Ultra QQQ",
+      "ratio": "15",
+      "tickerOriginal": "QLD",
+      "detectedSince": "2026-12-09"
+    },
+    {
+      "ticker": "SSO",
+      "name": "ProShares Ultra S&P500",
+      "ratio": "15",
+      "tickerOriginal": "SSO",
+      "detectedSince": "2026-12-09"
+    },
+    {
+      "ticker": "B3SA3",
+      "name": "B3 S.A. - Brasil, Bolsa, Balcão",
+      "ratio": "1",
+      "tickerOriginal": "B3SA3",
+      "detectedSince": "2026-12-09"
+    },
+    {
+      "ticker": "RDOR3",
+      "name": "Rede D'Or São Luiz S.A.",
+      "ratio": "1",
+      "tickerOriginal": "RDOR3",
+      "detectedSince": "2026-12-09"
+    },
+    {
+      "ticker": "EQTL3",
+      "name": "Equatorial S.A.",
+      "ratio": "1",
+      "tickerOriginal": "EQTL3",
+      "detectedSince": "2026-12-09"
+    },
     {
       "ticker": "BBAX",
       "name": "JPMorgan BetaBuilders Developed Asia Pacific ex-Japan ETF",

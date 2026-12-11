@@ -1,3 +1,7 @@
+import {
+  supportsUsdFairValueMetrics,
+  underlyingQuoteCurrency,
+} from "@/lib/cedear-underlying"
 import { getSiteUrl } from "./site"
 
 export type Cedear = {
@@ -7,6 +11,8 @@ export type Cedear = {
   Ratio: string
   TickerOriginal: string
   yahooSymbol: string | null
+  /** Yahoo `currency` for the underlying quote; null if unknown. */
+  underlyingCurrency: string | null
   tags: string[]
   price: number | null
   pctChange: number | null
@@ -23,6 +29,7 @@ export function parseRatio(ratio: string): number | null {
 }
 
 export function fairUsdPrice(cedear: Cedear): number | null {
+  if (!supportsUsdFairValueMetrics(cedear)) return null
   const ratio = parseRatio(cedear.Ratio)
   if (cedear.usPrice === null || ratio === null) return null
   return cedear.usPrice / ratio
@@ -58,6 +65,13 @@ const usdFormatter = new Intl.NumberFormat("es-AR", {
   maximumFractionDigits: 2,
 })
 
+const brlFormatter = new Intl.NumberFormat("es-AR", {
+  style: "currency",
+  currency: "BRL",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+})
+
 const pctFormatter = new Intl.NumberFormat("es-AR", {
   minimumFractionDigits: 0,
   maximumFractionDigits: 2,
@@ -76,6 +90,18 @@ export function formatArs(value: number | null): string {
 export function formatUsd(value: number | null): string {
   if (value === null) return "—"
   return usdFormatter.format(value)
+}
+
+export function formatBrl(value: number | null): string {
+  if (value === null) return "—"
+  return brlFormatter.format(value)
+}
+
+export function formatUnderlyingPrice(cedear: Cedear): string {
+  if (cedear.usPrice === null) return "—"
+  return supportsUsdFairValueMetrics(cedear)
+    ? formatUsd(cedear.usPrice)
+    : formatBrl(cedear.usPrice)
 }
 
 export function formatPct(value: number | null): string {
@@ -108,7 +134,7 @@ export const CSV_COLUMNS: { key: ColumnKey; label: string }[] = [
   { key: "price", label: "Precio ARS" },
   { key: "pctChange", label: "Var. %" },
   { key: "volume", label: "Volumen" },
-  { key: "usPrice", label: "Precio US" },
+  { key: "usPrice", label: "Precio suby." },
   { key: "priceMep", label: "Precio MEP" },
   { key: "priceCcl", label: "Precio CCL" },
   { key: "fairUsd", label: "Precio justo USD" },
@@ -125,7 +151,7 @@ function cellValue(cedear: Cedear, key: ColumnKey): string {
     case "volume":
       return formatVolume(cedear.volume)
     case "usPrice":
-      return formatUsd(cedear.usPrice)
+      return formatUnderlyingPrice(cedear)
     case "priceMep":
       return formatUsd(cedear.priceMep)
     case "priceCcl":
@@ -161,7 +187,7 @@ export function toMarkdownDocument(cedears: Cedear[]): string {
     `Generado: ${generatedAt}`,
     `Cantidad: ${cedears.length}`,
     "",
-    "Precio ARS = cotización BYMA en pesos. Precio US = subyacente en USD. Precio MEP/CCL = cotización del CEDEAR en dólar MEP (tickerD) y cable (tickerC). Precio justo USD = Precio US ÷ Ratio. Prima % = (Precio MEP − Precio justo) / Precio justo.",
+    "Precio ARS = cotización BYMA en pesos. Precio suby. = cotización del activo subyacente en su moneda (USD o BRL en B3). Precio MEP/CCL = cotización del CEDEAR en dólar MEP (tickerD) y cable (tickerC). Precio justo USD y Prima % solo aplican si el subyacente cotiza en USD.",
     "",
     "",
   ].join("\n")
@@ -193,7 +219,10 @@ export type CedearMcpRow = {
   "Precio ARS": number | null
   "Var. %": number | null
   Volumen: number | null
+  /** Underlying quote in USD; null when the underlying is not USD-denominated. */
   "Precio US": number | null
+  "Precio subyacente": number | null
+  "Moneda subyacente": string
   "Precio MEP": number | null
   "Precio CCL": number | null
   "Precio justo USD": number | null
@@ -201,8 +230,28 @@ export type CedearMcpRow = {
   Tags: string[]
 }
 
+export const MCP_ROW_COLUMNS: (keyof CedearMcpRow)[] = [
+  "Ticker",
+  "Empresa",
+  "Mercado",
+  "Ratio",
+  "Ticker original",
+  "Precio ARS",
+  "Var. %",
+  "Volumen",
+  "Precio US",
+  "Precio subyacente",
+  "Moneda subyacente",
+  "Precio MEP",
+  "Precio CCL",
+  "Precio justo USD",
+  "Prima %",
+  "Tags",
+]
+
 export function toMcpRow(cedear: Cedear): CedearMcpRow {
   const fairUsd = fairUsdPrice(cedear)
+  const usdUnderlying = supportsUsdFairValueMetrics(cedear)
   return {
     Ticker: cedear.Cedears,
     Empresa: cedear.Name,
@@ -212,7 +261,9 @@ export function toMcpRow(cedear: Cedear): CedearMcpRow {
     "Precio ARS": cedear.price,
     "Var. %": cedear.pctChange,
     Volumen: cedear.volume,
-    "Precio US": cedear.usPrice,
+    "Precio US": usdUnderlying ? cedear.usPrice : null,
+    "Precio subyacente": cedear.usPrice,
+    "Moneda subyacente": underlyingQuoteCurrency(cedear),
     "Precio MEP": cedear.priceMep,
     "Precio CCL": cedear.priceCcl,
     "Precio justo USD": fairUsd,

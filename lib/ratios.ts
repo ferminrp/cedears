@@ -1,3 +1,4 @@
+import { supportsUsdFairValueMetrics } from "@/lib/cedear-underlying"
 import { type Cedear, parseRatio } from "@/lib/cedears"
 
 const AR_TIMEZONE = "America/Argentina/Buenos_Aires"
@@ -98,6 +99,7 @@ export function theoreticalArsAtCcl(
 ): number | null {
   const ratio = parseRatio(cedear.Ratio)
   if (cedear.usPrice === null || ratio === null || cclAverage <= 0) return null
+  if (!supportsUsdFairValueMetrics(cedear)) return null
   const fairUsd = cedear.usPrice / ratio
   return fairUsd * cclAverage
 }
