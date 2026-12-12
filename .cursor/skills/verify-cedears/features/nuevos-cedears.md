@@ -1,6 +1,6 @@
 # Nuevos CEDEARs (`/nuevos-cedears`)
 
-Indexable page for recent BYMA listings: ticker, company, inferred listing date, ratio, and links to each ficha. Data comes from `data/nuevos-cedears-detected-at.json` (regenerated via `pnpm run generate:nuevos-cedears`); dates are approximate, not official BYMA comunicados.
+Indexable page for recent BYMA listings: ticker, company, inferred listing date, ratio, and links to each ficha. Data comes from `data/nuevos-cedears-detected-at.json` (regenerated via `pnpm run generate:nuevos-cedears`); dates are approximate, not official BYMA comunicados. New rows also land in `data/cedears-additions.json` until `google-sheets-argento` carries them (Dec 2026 batch includes `QLD`, `SSO`, `B3SA3`, `RDOR3`, `EQTL3` with `detectedSince` 2026-12-09).
 
 ## Sub-features
 

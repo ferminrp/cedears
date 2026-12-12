@@ -41,6 +41,7 @@ Preconditions:
 - Failed GitHub fetch shows a destructive alert instead of the table; search/filter features cannot run until data loads.
 - Before first interaction, only the SSR top-100 table and A–Z index are guaranteed in HTML; full-list search depends on `/api/cedears-live`.
 - Public `/cedears.json` remains export-shaped (no live quotes); do not point interactive tests at that URL.
+- `getCedears()` merges `data/cedears-additions.json` over the GitHub sheet until upstream lists the same BYMA tickers (local rows win on ticker collision).
 - Prices may still be `null` for illiquid names; UI must not render `$ NaN`.
 - Sorting and filters are client-side; assert on visible row text, not network order.
 - On mobile, pinning from the list UI is not exposed; pinned tickers still sort first when set elsewhere.

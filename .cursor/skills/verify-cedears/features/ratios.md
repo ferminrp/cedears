@@ -21,5 +21,6 @@ Tabla de ratios, calculadora CEDEARs ↔ acciones y export CSV en `/ratios`.
 ## Gotchas
 
 - CCL teórico depende de `summarizeImplicitDollar(..., "cable")`; sin datos cable, la calculadora ARS teórica muestra “—”.
+- Precio teórico en USD / prima vs CCL se omite para subyacentes que no cotizan en USD (`supportsUsdFairValueMetrics`); p. ej. CEDEARs B3 en BRL.
 - H1 fijo sin fecha; la fecha de precios va en `<time>` en la intro. El `<title>` es fijo sin fecha de actualización.
 - Tabla con buscador sticky en mobile, columna Subyacente, y todos los CEDEARs (precio «—» si falta). En mobile, el nombre de empresa va en una sola línea (`truncate`) bajo el ticker para evitar que la fila crezca al cargar la webfont.

@@ -1,6 +1,6 @@
 # CEDEAR detail
 
-Each CEDEAR has a detail page with breadcrumb navigation, SEO title and JSON-LD (WebPage, BreadcrumbList, FAQ), ARS/US/MEP/CCL pricing sections, historical chart, company profile, optional underlying dividend summary with link to `/dividendos`, similar CEDEARs in the same category, news, and FAQs. On viewports below `md`, content order is adjusted with CSS (`order`): price and daily change appear high on screen, company description collapses with **Ver más**, and a fixed **Agregar al portfolio** bar sits above the bottom tab bar.
+Each CEDEAR has a detail page with breadcrumb navigation, SEO title and JSON-LD (WebPage, BreadcrumbList, FAQ), BYMA ARS pricing, underlying quote, Dólar MEP/CCL legs, historical chart, company profile, optional underlying dividend summary with link to `/dividendos`, similar CEDEARs in the same category, news, and FAQs. When the underlying quotes in USD (most tickers), **Subyacente (USD)** includes **Teórico (precio / ratio)** and the MEP/CCL blocks show **vs teórico** plus implicit FX rows. B3 listings whose underlying is BRL (e.g. `B3SA3`, `RDOR3`, `EQTL3`) use **Subyacente (BRL)** with the local-currency price only; **Teórico**, **vs teórico**, and implicit MEP/CCL FX rows are omitted so fair-USD math is not shown. On viewports below `md`, content order is adjusted with CSS (`order`): price and daily change appear high on screen, company description collapses with **Ver más**, and a fixed **Agregar al portfolio** bar sits above the bottom tab bar.
 
 ## Sub-features
 
@@ -9,6 +9,7 @@ Each CEDEAR has a detail page with breadcrumb navigation, SEO title and JSON-LD 
 - `detail-seo` — document `<title>` from `buildCedearDetailTitle(cedear, paysDividends)`; `rel=canonical` to production `/cedear/{ticker}`.
 - `detail-dividendos` — sección **Dividendos del subyacente** cuando Yahoo reporta pagos; enlace **Ver próximos dividendos** a `/dividendos`.
 - `detail-sections` — price sections and chart render for a liquid ticker.
+- `detail-brl-underlying` — B3/BRL tickers show **Subyacente (BRL)** and MEP/CCL **Cotización** only (no **vs teórico** / implicit FX); harness smoke uses `GET /cedear/B3SA3`.
 - `detail-similares` — **CEDEARs similares** block when the ticker has a primary category tag.
 - `detail-nav` — user can return to the list via breadcrumb, mobile **Listado** tab, or footer link.
 - `detail-mobile-action-bar` — `< md`: fixed bar with link **Agregar al portfolio** → `/portfolio?agregar={ticker}` (`components/cedear-detail-action-bar.tsx`); records ticker in **vistos hace poco**.
@@ -29,7 +30,8 @@ Preconditions:
 
 - **Open detail.** `page.goto(\`${VERIFY_BASE_URL}/cedear/${SAMPLE_TICKER}\`)`. Status 200; H1 shows the company label, with ticker in monospace below.
 - **Breadcrumb.** `getByRole('navigation', { name: 'Breadcrumb' })` contains a link **Listado** to `/`.
-- **Sections.** Section headings include **Precio histórico** and **Cotización y datos**; chart has `role="img"` with label containing the ticker.
+- **Sections.** Section headings include **Precio histórico** and **Cotización y datos**; chart has `role="img"` with label containing the ticker. For USD underlyings, **Teórico (precio / ratio)** and **vs teórico** are visible when quotes load.
+- **BRL sample.** `page.goto(\`${VERIFY_BASE_URL}/cedear/B3SA3\`)` → 200; page text includes **Subyacente (BRL)** and must not include **vs teórico** (HTTP smoke in `scripts/verify-cedears.mjs` asserts the same).
 - **Mobile action bar (390px).** `getByRole('link', { name: 'Agregar al portfolio' })` visible; clicking it navigates to `/portfolio` with `agregar=` query matching the ticker.
 - **Similares (optional).** When the sample ticker has a category tag, `getByRole('heading', { name: 'CEDEARs similares' })` is visible.
 - **Proof.** Screenshot `cedear-detail-desktop.png`. Harness `canonical-smoke.json` includes this ticker’s canonical URL.
@@ -41,3 +43,4 @@ Preconditions:
 - Mobile visual reorder uses CSS `order`; screen-reader reading order follows the HTML sequence.
 - News and profile blocks may be empty when upstream APIs fail; do not fail the run unless the page errors entirely.
 - Logo images load from `/api/logo/[ticker]` via `TickerLogo`; off-domain previews may 401 — assert the ticker initial placeholder, not a broken `<img>` icon.
+- BRL underlyings resolve Yahoo quotes with `.SA` symbols (`cedearYahooSymbol`); missing upstream quotes still render layout with dashes, not `$ NaN`.

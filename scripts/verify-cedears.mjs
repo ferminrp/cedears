@@ -370,6 +370,21 @@ async function assertValidCategoryOk(baseUrl) {
   assert.equal(res.status, 200, `GET ${path}`)
 }
 
+async function assertBrlDetailSkipsUsdFairValue(baseUrl) {
+  const path = "/cedear/B3SA3"
+  const res = await fetchUrl(`${baseUrl}${path}`)
+  assert.equal(res.status, 200, `GET ${path}`)
+  const body = res.body.toString("utf8")
+  assert.ok(
+    body.includes("Subyacente (BRL)"),
+    "B3 CEDEAR detail must label underlying section as BRL",
+  )
+  assert.ok(
+    !body.includes("vs teórico"),
+    "BRL underlying detail must omit vs teórico premium rows",
+  )
+}
+
 async function assertMcpToolsList(baseUrl) {
   const payload = JSON.stringify({
     jsonrpc: "2.0",
@@ -501,6 +516,14 @@ async function smoke(baseUrl, sampleTicker, artifactDir) {
   const detail = await fetchUrl(`${baseUrl}${detailPath}`)
   assert.equal(detail.status, 200, `GET ${detailPath}`)
   results.push({ path: detailPath, status: detail.status, ok: true })
+
+  await assertBrlDetailSkipsUsdFairValue(baseUrl)
+  results.push({
+    path: "/cedear/B3SA3",
+    status: 200,
+    ok: true,
+    note: "BRL underlying omits vs teórico / USD fair-value rows",
+  })
 
   await writeFile(
     join(artifactDir, "smoke.json"),
