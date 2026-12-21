@@ -118,12 +118,22 @@ export function categoryDescription(tag: string, count: number): string {
   return `Consultá ${count} CEDEARs de ${tag} con precios, ratios y datos actualizados en Argentina.`
 }
 
+/** Document `<title>` segment (layout appends `| CEDEARs Argentina`). */
 export function categoriesIndexTitle(): string {
+  return "Categorías de CEDEARs: qué son y en qué invertir"
+}
+
+/** Visible H1 — keep shorter than the SEO title. */
+export function categoriesIndexHeading(): string {
   return "Categorías de CEDEARs"
 }
 
+/**
+ * Meta description for `/categorias`. Keeps ~140–155 characters for typical
+ * category counts (1–3 digits).
+ */
 export function categoriesIndexDescription(categoryCount: number): string {
-  return `Explorá ${categoryCount} categorías de empresas con CEDEAR en Argentina. Accedé a precios, ratios y datos actualizados por sector.`
+  return `Los CEDEARs cotizan en pesos/dólares en Argentina y representan acciones o ETFs del exterior. Explorá ${categoryCount} categorías con precios y ratios en vivo.`
 }
 
 const CATEGORY_PREVIEW_LOGO_LIMIT = 3

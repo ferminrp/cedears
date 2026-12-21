@@ -2,6 +2,9 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 import {
   canonicalTagSlugFromTag,
+  categoriesIndexDescription,
+  categoriesIndexHeading,
+  categoriesIndexTitle,
   countCedearsForCategorySlug,
   findTagBySlug,
   findTagsBySlug,
@@ -22,6 +25,28 @@ const FIXTURE = [
   { tags: ["Farma & Biotecnología"], TickerOriginal: "PFE" },
   { tags: ["Salud"], TickerOriginal: "JNJ" },
 ]
+
+describe("categorias index SEO copy", () => {
+  it("uses an intent-aware title segment without the site suffix", () => {
+    assert.equal(
+      categoriesIndexTitle(),
+      "Categorías de CEDEARs: qué son y en qué invertir",
+    )
+    assert.equal(categoriesIndexHeading(), "Categorías de CEDEARs")
+  })
+
+  it("keeps the meta description within ~140–155 characters", () => {
+    for (const count of [9, 32, 100]) {
+      const description = categoriesIndexDescription(count)
+      assert.ok(
+        description.length >= 140 && description.length <= 155,
+        `expected 140–155 chars for count=${count}, got ${description.length}: ${description}`,
+      )
+      assert.match(description, new RegExp(String(count)))
+      assert.match(description, /precios y ratios/)
+    }
+  })
+})
 
 describe("cedear-tags slug aliases", () => {
   it("slugifyTag distinguishes Tech vs Tecnología raw slugs", () => {

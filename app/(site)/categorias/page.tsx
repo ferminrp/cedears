@@ -3,14 +3,16 @@ import Link from "next/link"
 import { CategoryCompanyStack } from "@/components/category-company-stack"
 import { SiteFooter, footerLinkClassName } from "@/components/site-footer"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { CATEGORY_GUIDE_LINK } from "@/lib/category-content"
 import {
   categoriesIndexDescription,
+  categoriesIndexHeading,
   categoriesIndexTitle,
   getCategoryIndex,
 } from "@/lib/cedear-tags"
 import { getCedearBases } from "@/lib/get-cedears"
 import { absoluteCanonical } from "@/lib/canonical"
-import { buildPageOpenGraph } from "@/lib/site"
+import { buildPageOpenGraph, siteConfig } from "@/lib/site"
 
 export const revalidate = 86400
 
@@ -25,6 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   const title = categoriesIndexTitle()
+  const fullTitle = `${title} | ${siteConfig.name}`
   const description = categoriesIndexDescription(categoryCount)
 
   return {
@@ -33,12 +36,22 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: {
       canonical: absoluteCanonical("/categorias"),
     },
-    openGraph: buildPageOpenGraph({ title, description, url: "/categorias" }),
+    openGraph: buildPageOpenGraph({
+      title: fullTitle,
+      description,
+      url: "/categorias",
+    }),
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: [siteConfig.ogImage.url],
+    },
   }
 }
 
 export default async function CategoriasPage() {
-  const title = categoriesIndexTitle()
+  const heading = categoriesIndexHeading()
   let content
   let categoryCount = 0
 
@@ -79,16 +92,29 @@ export default async function CategoriasPage() {
 
   return (
     <>
-      <header className="flex flex-col gap-4">
+      <header className="flex flex-col gap-3">
         <h1 className="text-balance text-[length:var(--size-xl)] leading-[var(--line-xl)] font-semibold tracking-[var(--letter-spacing-xl)] md:text-[length:var(--size-xxl)] md:leading-[var(--line-xxl)]">
-          {title}
+          {heading}
         </h1>
-        {categoryCount > 0 ? (
-          <p className="text-muted-foreground">
-            Hay {categoryCount} categorías para explorar empresas con CEDEAR en
-            Argentina.
-          </p>
-        ) : null}
+        <p className="max-w-[38em] text-pretty text-muted-foreground">
+          Los CEDEARs son certificados que cotizan en pesos o dólares en Argentina
+          y representan acciones o ETFs del exterior.
+          {categoryCount > 0 ? (
+            <>
+              {" "}
+              Explorá {categoryCount} categorías con precios y ratios, o leé{" "}
+            </>
+          ) : (
+            <> Para empezar, leé </>
+          )}
+          <Link
+            href={CATEGORY_GUIDE_LINK.href}
+            className="text-foreground underline underline-offset-4"
+          >
+            {CATEGORY_GUIDE_LINK.linkText}
+          </Link>
+          .
+        </p>
       </header>
 
       {content}
