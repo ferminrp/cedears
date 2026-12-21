@@ -127,6 +127,30 @@ describe("yahoo underlying prices", () => {
     assert.equal(isYahooUnderlyingRefreshIncomplete(result), true)
   })
 
+  it("marks partial success with unresolved gaps as incomplete (no stale)", async () => {
+    const quote = quoteFrom([
+      {
+        "PETR3.SA": { regularMarketPrice: 31 },
+        // VALE3.SA missing from the response and no last-good for it
+      },
+    ])
+
+    const result = await getYahooUnderlyingPrices(["PETR3.SA", "VALE3.SA"], {
+      quote,
+      retryAttempts: 1,
+    })
+
+    assert.equal(result.freshCount, 1)
+    assert.equal(result.unresolvedCount, 1)
+    assert.equal(result.prices.get("PETR3.SA"), 31)
+    assert.equal(result.prices.has("VALE3.SA"), false)
+    assert.equal(
+      isYahooUnderlyingRefreshIncomplete(result),
+      true,
+      "partial fill must not be written over a prior good live snapshot",
+    )
+  })
+
   it("recovers and updates last-good when Yahoo responds again", async () => {
     seedYahooUnderlyingPriceStaleForTests({ "ITUB3.SA": 20 })
 

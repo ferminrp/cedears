@@ -212,15 +212,13 @@ export async function getYahooUnderlyingPrices(
 }
 
 /**
- * True when Yahoo was required and neither a fresh response nor stale fallback
- * produced prices — the live CEDEARs payload must not be written to cache.
+ * True when Yahoo was required and at least one requested symbol still has no
+ * price after merging fresh + last-good stale. Partial batch successes must not
+ * write a live snapshot that would replace previously good `usPrice` values
+ * with null in KV.
  */
 export function isYahooUnderlyingRefreshIncomplete(
   result: YahooUnderlyingPricesResult,
 ): boolean {
-  return (
-    result.attempted &&
-    result.freshCount === 0 &&
-    result.unresolvedCount > 0
-  )
+  return result.attempted && result.unresolvedCount > 0
 }

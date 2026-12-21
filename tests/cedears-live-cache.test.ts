@@ -84,4 +84,31 @@ describe("cacheCedearsLivePayload", () => {
     assert.equal(cachedAgain.cedears[0]?.usPrice, 33)
     assert.equal(source.calls(), 2)
   })
+
+  it("does not let a partial incomplete refresh replace a good snapshot", async () => {
+    const partial: CedearsLivePayload = {
+      cedears: [
+        { ...row, Cedears: "PETR3", usPrice: 31 },
+        { ...row, Cedears: "VALE3", usPrice: null },
+      ],
+      livePricesFetchedAtIso: "2026-03-21T12:00:00.000Z",
+      yahooUnderlyingIncomplete: true,
+    }
+    const full = ok(30)
+    full.cedears = [
+      { ...row, Cedears: "PETR3", usPrice: 30 },
+      { ...row, Cedears: "VALE3", usPrice: 60 },
+    ]
+
+    const source = sequence([full, partial, partial])
+    const get = cacheCedearsLivePayload(source.load, [`t-${Math.random()}`], 0.01)
+
+    assert.equal((await get()).cedears[1]?.usPrice, 60)
+    await sleep(30)
+    await get()
+    await sleep(5)
+    const kept = await get()
+    assert.equal(kept.cedears[1]?.usPrice, 60)
+    assert.equal(kept.yahooUnderlyingIncomplete, false)
+  })
 })
