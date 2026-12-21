@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { InfoIcon } from "lucide-react"
 import { notFound } from "next/navigation"
+import { connection } from "next/server"
 import { CedearCompanyProfile } from "@/components/cedear-company-profile"
 import { CedearDetailActionBar } from "@/components/cedear-detail-action-bar"
 import { CedearDetailView } from "@/components/cedear-detail-view"
@@ -26,6 +27,7 @@ import {
   pctClassName,
 } from "@/lib/cedears"
 import { getCompanyNews } from "@/lib/company-news"
+import { shouldBypassCedearPriceIsr } from "@/lib/cedear-price-isr"
 import {
   getCedearBases,
   getCedearByTicker,
@@ -209,6 +211,11 @@ export default async function CedearPage({ params }: PageProps) {
 
   if (!cedear) {
     notFound()
+  }
+
+  // Transient Yahoo misses must not poison this page's 1h ISR with "—".
+  if (shouldBypassCedearPriceIsr(cedear)) {
+    await connection()
   }
 
   const primaryTag = getPrimaryCedearTag(cedear)
