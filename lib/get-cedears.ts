@@ -2,9 +2,17 @@ import { cache } from "react"
 import { unstable_cache } from "next/cache"
 import additionsBundle from "@/data/cedears-additions.json" with { type: "json" }
 import { type Cedear } from "@/lib/cedears"
+import {
+  cacheCedearsLivePayload,
+  type CedearsLivePayload,
+} from "@/lib/cedears-live-cache"
 import { mergeCedearBases } from "@/lib/merge-cedear-bases"
 import { cedearYahooSymbol } from "@/lib/cedear-yahoo"
 import { tryLoad } from "@/lib/try-load"
+import {
+  getYahooUnderlyingPrices,
+  isYahooUnderlyingRefreshIncomplete,
+} from "@/lib/yahoo-underlying-prices"
 
 export type CedearBase = {
   Cedears: string
@@ -30,7 +38,6 @@ const DATA_URL =
 
 const LIVE_QUOTES_URL = "https://data912.com/live/arg_cedears"
 const USA_QUOTES_URL = "https://data912.com/live/usa_stocks"
-const YAHOO_QUOTE_CHUNK_SIZE = 80
 
 function normalizeSymbol(symbol: string): string {
   return symbol.trim().toUpperCase()
@@ -188,48 +195,10 @@ function mergeQuotes(
   })
 }
 
-function chunkSymbols(symbols: string[], size: number): string[][] {
-  const chunks: string[][] = []
-  for (let i = 0; i < symbols.length; i += size) {
-    chunks.push(symbols.slice(i, i + size))
-  }
-  return chunks
-}
-
-async function getYahooUnderlyingPrices(
-  symbols: string[],
-): Promise<Map<string, number>> {
-  const prices = new Map<string, number>()
-  if (symbols.length === 0) return prices
-
-  const { yahooFinance } = await import("@/lib/yahoo-finance")
-
-  for (const chunk of chunkSymbols(symbols, YAHOO_QUOTE_CHUNK_SIZE)) {
-    try {
-      const quotes = await yahooFinance.quote(chunk, {
-        fields: ["symbol", "regularMarketPrice"],
-        return: "object",
-      })
-
-      for (const symbol of chunk) {
-        const quote = quotes[symbol]
-        const price = quote?.regularMarketPrice
-        if (typeof price === "number" && Number.isFinite(price)) {
-          prices.set(normalizeSymbol(symbol), price)
-        }
-      }
-    } catch (error) {
-      console.error("No se pudieron obtener precios de Yahoo Finance", {
-        symbols: chunk,
-        error,
-      })
-    }
-  }
-
-  return prices
-}
-
-async function fillMissingUsPrices(cedears: Cedear[]): Promise<Cedear[]> {
+async function fillMissingUsPrices(cedears: Cedear[]): Promise<{
+  cedears: Cedear[]
+  yahooUnderlyingIncomplete: boolean
+}> {
   const missing = [
     ...new Set(
       cedears
@@ -237,17 +206,29 @@ async function fillMissingUsPrices(cedears: Cedear[]): Promise<Cedear[]> {
         .map((c) => normalizeSymbol(cedearYahooSymbol(c))),
     ),
   ]
-  if (missing.length === 0) return cedears
+  if (missing.length === 0) {
+    return { cedears, yahooUnderlyingIncomplete: false }
+  }
 
-  const yahooPrices = await getYahooUnderlyingPrices(missing)
-  if (yahooPrices.size === 0) return cedears
+  const yahoo = await getYahooUnderlyingPrices(missing)
+  if (yahoo.prices.size === 0) {
+    return {
+      cedears,
+      yahooUnderlyingIncomplete: isYahooUnderlyingRefreshIncomplete(yahoo),
+    }
+  }
 
-  return cedears.map((c) => {
+  const filled = cedears.map((c) => {
     if (c.usPrice !== null) return c
-    const price = yahooPrices.get(normalizeSymbol(cedearYahooSymbol(c)))
+    const price = yahoo.prices.get(normalizeSymbol(cedearYahooSymbol(c)))
     if (price === undefined) return c
     return { ...c, usPrice: price }
   })
+
+  return {
+    cedears: filled,
+    yahooUnderlyingIncomplete: isYahooUnderlyingRefreshIncomplete(yahoo),
+  }
 }
 
 async function loadCedearBasesPayload(): Promise<CedearBase[]> {
@@ -297,12 +278,7 @@ export async function getCedearByTicker(ticker: string): Promise<Cedear | null> 
   return cedears.find((c) => normalizeTicker(c.Cedears) === normalized) ?? null
 }
 
-type CedearsPayload = {
-  cedears: Cedear[]
-  livePricesFetchedAtIso: string
-}
-
-async function loadCedearsPayload(): Promise<CedearsPayload> {
+async function loadCedearsPayload(): Promise<CedearsLivePayload> {
   const livePricesFetchedAtIso = new Date().toISOString()
 
   const [data, liveResults] = await Promise.all([
@@ -336,14 +312,19 @@ async function loadCedearsPayload(): Promise<CedearsPayload> {
       ? withEmptyQuotes(data)
       : mergeQuotes(data, argQuotes, usaQuotes)
 
-  const cedears = await fillMissingUsPrices(merged)
-  return { cedears, livePricesFetchedAtIso }
+  const filled = await fillMissingUsPrices(merged)
+  return {
+    cedears: filled.cedears,
+    livePricesFetchedAtIso,
+    yahooUnderlyingIncomplete: filled.yahooUnderlyingIncomplete,
+  }
 }
 
-const getCedearsPayloadCached = unstable_cache(
+// v5: Yahoo failures no longer overwrite a good live snapshot (see cacheCedearsLivePayload).
+const getCedearsPayloadCached = cacheCedearsLivePayload(
   loadCedearsPayload,
-  ["cedears-live-v4"],
-  { revalidate: 300 },
+  ["cedears-live-v5"],
+  300,
 )
 
 export async function getCedearsLivePricesFetchedAt(): Promise<Date | null> {
