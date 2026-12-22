@@ -101,7 +101,7 @@ Default artifact directory: `.verify-artifacts/<run-id>/` or pass `--artifact-di
 | Artifact | Proves |
 | --- | --- |
 | `doctor.txt` | Instance healthy, JSON feed reachable |
-| `smoke.json` | Key routes return expected status (includes `GET /api/cedears-live`, unknown category 404, `/categoria/tecnologia` 200, `/nuevos-cedears`, `/como-comprar-cedears`, `GET /cedear/B3SA3` omits USD fair-value rows, `POST /mcp` `tools/list`, `smokeMcp` Accept negotiation + `/.well-known/mcp.json` icons, sitemap `CDN-Cache-Control` declared in `next.config.mjs` `headers()` (vinext 1.x may omit it on the live response), filtered `/dividendos` robots) |
+| `smoke.json` | Key routes return expected status (includes `GET /api/cedears-live`, unknown category 404, `/categoria/tecnologia` 200, `/nuevos-cedears`, `/como-comprar-cedears`, `GET /cedear/B3SA3` labels BRL underlying and omits **vs teórico** (implicit MEP/CCL rows may still render), `POST /mcp` `tools/list`, `smokeMcp` Accept negotiation + `/.well-known/mcp.json` icons, sitemap `CDN-Cache-Control` declared in `next.config.mjs` `headers()` (vinext 1.4.9 patch / 1.x may omit it on the live response), filtered `/dividendos` robots) |
 | `canonical-smoke.json` | Absolute `rel=canonical` in initial `<head>` for home, categorías, sample CEDEAR, tecnología, `/nuevos-cedears`, `/como-comprar-cedears`, and `/mcp` — expected URLs use production origin `https://cedears.com` (+ path), not the local `VERIFY_BASE_URL` |
 | `home-desktop.png` | Home renders on desktop |
 | `home-1440.png` | Home at 1440×900 without horizontal overflow |
