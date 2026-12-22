@@ -35,7 +35,7 @@ Each feature file uses H1, one intro paragraph, then these H2 sections in order:
 - [Cómo comprar CEDEARs](./como-comprar-cedears.md) — `/como-comprar-cedears` beginner guide (TOC, steps, FAQ).
 - [Home list and search](./home-list.md) — top-100 table, A–Z index, `/api/cedears-live` interactive list, mobile row layout, search/filters, export buttons.
 - [Categorías](./categorias.md) — índice `/categorias`, listas temáticas `/categoria/{slug}`, redirects legacy.
-- [CEDEAR detail](./cedear-detail.md) — per-ticker page, breadcrumb, similares, chart, FAQs.
+- [CEDEAR detail](./cedear-detail.md) — per-ticker page, breadcrumb, MEP/CCL implicit FX (incl. BRL/B3), similares, chart, FAQs.
 - [Dividendos](./dividendos.md) — calendario `/dividendos`, filtros, CSV, sticky mobile table.
 - [Data exports and feeds](./data-exports.md) — CSV, Markdown, JSON, sitemap.
 - [MCP connection guide](./mcp-docs.md) — `/mcp` HTML docs vs JSON-RPC on the same URL.
