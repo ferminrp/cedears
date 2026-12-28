@@ -25,7 +25,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cn": "^0.5.2",
-    "lucide-react": "^1.94.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-server-dom-webpack": "^19.3.1",
@@ -34,25 +34,25 @@
     "tailwind-merge": "^3.7.3",
     "tw-animate-css": "^1.5.0",
     "vinext": "1.4.9",
-    "yahoo-finance2": "^4.0.6"
+    "yahoo-finance2": "^4.1.0"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.72.2",
+    "@cloudflare/vite-plugin": "^1.72.4",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "@vitejs/plugin-rsc": "^0.5.41",
-    "ajv": "^8.20.0",
+    "ajv": "^8.21.0",
     "ajv-formats": "^3.0.1",
     "playwright": "1.66.1",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
     "typescript": "7.1.2",
-    "vite": "^8.4.5",
-    "webpack": "^5.114.1",
-    "wrangler": "^4.176.1"
+    "vite": "^8.4.6",
+    "webpack": "^5.114.4",
+    "wrangler": "^4.177.0"
   },
   "pnpm": {
     "overrides": {
