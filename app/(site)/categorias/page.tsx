@@ -94,6 +94,10 @@ export default async function CategoriasPage() {
       {content}
 
       <SiteFooter>
+        <Link href="/dividendos" className={footerLinkClassName}>
+          Dividendos de CEDEARs
+        </Link>
+        {" · "}
         <Link href="/nuevos-cedears" className={footerLinkClassName}>
           Nuevos CEDEARs
         </Link>
