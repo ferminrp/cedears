@@ -20,6 +20,7 @@ import {
   DIVIDENDOS_META_DESCRIPTION,
   DIVIDENDOS_PAGE_H1,
   DIVIDENDOS_PAGE_TITLE,
+  DIVIDENDOS_TABLE_H2,
   getDividendsTableData,
 } from "@/lib/dividends"
 import { buildPageOpenGraph, getSiteUrl } from "@/lib/site"
@@ -31,9 +32,13 @@ export const metadata: Metadata = {
   title: DIVIDENDOS_PAGE_TITLE,
   description: DIVIDENDOS_META_DESCRIPTION,
   keywords: [
-    "dividendos cedears",
     "cedears que pagan dividendos",
+    "dividendos en dólares",
+    "cedears que pagan dividendos todos los meses",
+    "calendario de dividendos",
     "calendario dividendos cedears",
+    "qué cedears pagan dividendos",
+    "cedears que pagan dividendos 2026",
   ],
   alternates: {
     canonical: absoluteCanonical("/dividendos"),
@@ -60,7 +65,19 @@ function DividendosJsonLd({
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: DIVIDENDOS_PAGE_TITLE,
+        description: DIVIDENDOS_META_DESCRIPTION,
+        inLanguage: "es-AR",
+        dateModified: asOfDate,
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        mainEntity: { "@id": `${pageUrl}#dataset` },
+      },
+      {
         "@type": "Dataset",
+        "@id": `${pageUrl}#dataset`,
         name: DIVIDENDOS_PAGE_H1,
         description: DIVIDENDOS_META_DESCRIPTION,
         inLanguage: "es-AR",
@@ -74,6 +91,7 @@ function DividendosJsonLd({
       },
       {
         "@type": "ItemList",
+        "@id": `${pageUrl}#list`,
         name: DIVIDENDOS_PAGE_H1,
         numberOfItems: rows.length,
         itemListElement: rows.slice(0, 50).map((row, index) => ({
@@ -85,6 +103,7 @@ function DividendosJsonLd({
       },
       {
         "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
         mainEntity: DIVIDENDOS_FAQ.map((item) => ({
           "@type": "Question",
           name: item.question,
@@ -168,7 +187,7 @@ export default async function DividendosPage() {
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <h2 id="dividendos-table-heading" className="text-base font-medium">
-              Próximos dividendos
+              {DIVIDENDOS_TABLE_H2}
             </h2>
             <a
               href="/dividendos.csv"
@@ -183,7 +202,7 @@ export default async function DividendosPage() {
 
         <section aria-labelledby="dividendos-how-heading" className="flex flex-col gap-3">
           <h2 id="dividendos-how-heading" className="text-base font-medium">
-            Cómo se cobran en Argentina
+            Cómo se cobran los dividendos en dólares
           </h2>
           <div className="flex flex-col gap-3 text-sm text-muted-foreground">
             {DIVIDENDOS_HOW_IT_WORKS.map((paragraph) => (
@@ -197,8 +216,16 @@ export default async function DividendosPage() {
 
       <p className="mt-10 text-sm text-muted-foreground">
         Ver también:{" "}
+        <Link href="/categorias" className="underline underline-offset-4">
+          Categorías
+        </Link>
+        {" · "}
+        <Link href="/como-comprar-cedears" className="underline underline-offset-4">
+          Cómo comprar CEDEARs
+        </Link>
+        {" · "}
         <Link href="/ratios" prefetch={true} className="underline underline-offset-4">
-          Ratios de CEDEARs
+          Ratios
         </Link>
         .
       </p>

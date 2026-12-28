@@ -18,6 +18,7 @@ export {
   DIVIDENDOS_META_DESCRIPTION,
   DIVIDENDOS_PAGE_H1,
   DIVIDENDOS_PAGE_TITLE,
+  DIVIDENDOS_TABLE_H2,
   filterDividendRows,
   filterDividendRowsByFrequency,
   estimatedAnnualUsdPerCedear,

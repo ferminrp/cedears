@@ -414,6 +414,14 @@ export default async function CedearPage({ params }: PageProps) {
         <Link href="/" className={footerLinkClassName}>
           Volver al listado completo
         </Link>
+        {!paysDividends ? (
+          <>
+            {" · "}
+            <Link href="/dividendos" className={footerLinkClassName}>
+              Calendario de dividendos
+            </Link>
+          </>
+        ) : null}
         {" · "}
         Datos de{" "}
         <a
