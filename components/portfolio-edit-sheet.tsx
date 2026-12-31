@@ -6,6 +6,7 @@ import { MinusIcon, PlusIcon, SearchIcon, XIcon } from "lucide-react"
 import { type Cedear, formatArs, formatUsd } from "@/lib/cedears"
 import { cedearSearchFields } from "@/lib/cedear-search"
 import { compareCedearsByTradedValueDesc, tradedValueArs } from "@/lib/home-page"
+import { isUsuallyLiquid } from "@/lib/liquid-cedears"
 import { rankPickerResults } from "@/lib/picker-search"
 import {
   parseQuantityInput,
@@ -206,7 +207,7 @@ function PickStep({
   const popular = useMemo(
     () =>
       cedears
-        .filter((c) => tradedValueArs(c) > 0)
+        .filter((c) => tradedValueArs(c) > 0 || isUsuallyLiquid(c.Cedears))
         .sort(compareCedearsByTradedValueDesc)
         .slice(0, POPULAR_LIMIT),
     [cedears],
@@ -261,7 +262,7 @@ function PickStep({
           aria-live="polite"
         >
           {trimmed === ""
-            ? "Más operados hoy"
+            ? "Más operados"
             : results.length === 0
               ? `No encontramos CEDEARs para “${trimmed}”.`
               : `${results.length}${results.length === RESULTS_LIMIT ? "+" : ""} resultado${results.length === 1 ? "" : "s"}`}

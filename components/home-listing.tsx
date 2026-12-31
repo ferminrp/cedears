@@ -24,12 +24,12 @@ import {
 } from "@/lib/cedears"
 import { compareCedearsByTradedValueDesc, tradedValueArs } from "@/lib/home-page"
 import {
-  MOVERS_MIN_TRADED_ARS,
   formatGap,
   formatMillions,
   formatRate,
   gapVsReference,
   impliedCcl,
+  rankableMovers,
 } from "@/lib/market"
 import { useLiveCedears } from "@/lib/use-live-cedears"
 import { cn } from "@/lib/utils"
@@ -81,12 +81,12 @@ function viewRows(
   const byTraded = [...all].sort(compareCedearsByTradedValueDesc)
   switch (view) {
     case "suben":
-      return byTraded
-        .filter((c) => (c.pctChange ?? 0) > 0 && tradedValueArs(c) >= MOVERS_MIN_TRADED_ARS)
+      return rankableMovers(byTraded)
+        .filter((c) => c.pctChange! > 0)
         .sort((a, b) => b.pctChange! - a.pctChange!)
     case "bajan":
-      return byTraded
-        .filter((c) => (c.pctChange ?? 0) < 0 && tradedValueArs(c) >= MOVERS_MIN_TRADED_ARS)
+      return rankableMovers(byTraded)
+        .filter((c) => c.pctChange! < 0)
         .sort((a, b) => a.pctChange! - b.pctChange!)
     case "etfs":
       return byTraded.filter((c) => c.tags.includes("ETFs"))

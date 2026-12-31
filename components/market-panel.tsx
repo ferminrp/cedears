@@ -108,10 +108,10 @@ export function MarketPanel({
           />
           <Figure
             label="Operado en pesos"
-            value={`${formatMillions(summary.tradedArs)} M`}
+            value={summary.tradedArs > 0 ? `${formatMillions(summary.tradedArs)} M` : "—"}
             note={
               summary.top20SharePct === null
-                ? "Sin operaciones"
+                ? "Todavía no operó"
                 : `20 CEDEARs concentran el ${Math.round(summary.top20SharePct)}%`
             }
           />
@@ -123,7 +123,13 @@ export function MarketPanel({
           </div>
         ) : null}
       </div>
-      <p className="text-xs text-muted-foreground">* Entre los que operaron más de $ 200 M.</p>
+      {summary.gainers.length + summary.losers.length > 0 ? (
+        <p className="text-xs text-muted-foreground">
+          {summary.tradedArs > 0
+            ? "* Entre los que más operan."
+            : "* Entre los que más operan. Variación del último cierre."}
+        </p>
+      ) : null}
     </section>
   )
 }

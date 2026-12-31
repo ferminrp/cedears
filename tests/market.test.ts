@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 import type { Cedear } from "@/lib/cedears"
+import { compareCedearsByTradedValueDesc } from "@/lib/home-page"
 import { marketStatus, quoteSessionDay } from "@/lib/byma-hours"
 import { shortCedearName } from "@/lib/cedear-names"
 import {
@@ -55,6 +56,15 @@ describe("implied dollar", () => {
     assert.equal(referenceCcl(good.slice(0, 4)), null)
   })
 
+  it("drops last-close quotes once enough CEDEARs traded today", () => {
+    const today = Array.from({ length: 5 }, (_, i) => cedear({ Cedears: `T${i}`, price: 1800 }))
+    const stale = ["SPY", "IBIT", "NVDA", "MU", "GOOGL", "META"].map((t) =>
+      cedear({ Cedears: t, volume: 0 }),
+    )
+    assert.equal(referenceCcl([...today, ...stale]), 1800)
+    assert.equal(referenceCcl([...today.slice(0, 1), ...stale]), 1700)
+  })
+
   it("doesn't call cheap what is a stale quote or a wrong ratio", () => {
     assert.equal(gapVsReference(33, 1744), null)
     assert.equal(gapVsReference(null, 1744), null)
@@ -83,6 +93,20 @@ describe("market summary", () => {
     assert.deepEqual(summary.gainers.map((m) => m.ticker), ["BIG"])
     assert.deepEqual(summary.losers.map((m) => m.ticker), ["DOWN"])
     assert.deepEqual([summary.up, summary.flat, summary.down], [2, 0, 1])
+  })
+
+  it("before the open, with every volume at 0, shows the last close", () => {
+    const usual = ["SPY", "IBIT", "NVDA", "MU", "GOOGL", "META"]
+    const all = [
+      cedear({ Cedears: "AAL", pctChange: 9, volume: 0, usPrice: 5 }),
+      ...usual.map((t, i) => cedear({ Cedears: t, volume: 0, pctChange: i % 2 ? 1 : -1 })),
+    ]
+    const summary = summarizeMarket(all)
+    assert.equal(summary.referenceCcl, 1700)
+    assert.equal(summary.tradedArs, 0)
+    assert.deepEqual([summary.up, summary.down], [4, 3])
+    assert.deepEqual(summary.gainers.map((m) => m.ticker), ["IBIT", "MU", "META"])
+    assert.equal([...all].sort(compareCedearsByTradedValueDesc)[0].Cedears, "SPY")
   })
 
   it("formats millions", () => {
