@@ -7,7 +7,7 @@ import {
   type DividendFrequencyLabel,
   yahooDateToIsoDate,
 } from "@/lib/dividend-display"
-import { yahooFinance } from "@/lib/yahoo-finance"
+import { getYahooClient, type YahooClient } from "@/lib/yahoo-finance"
 
 function normalizeTicker(ticker: string): string {
   return ticker.trim().toUpperCase()
@@ -21,8 +21,10 @@ export type UnderlyingDividends = {
   frequency: DividendFrequencyLabel
 }
 
-async function fetchUnderlyingDividends(
+/** Bulk jobs pass their own client so they share one Yahoo session. */
+export async function fetchUnderlyingDividends(
   ticker: string,
+  yahooFinance: YahooClient = getYahooClient(),
 ): Promise<UnderlyingDividends | null> {
   const normalized = normalizeTicker(ticker)
   if (!normalized) return null
@@ -102,7 +104,7 @@ async function fetchUnderlyingDividends(
   }
 }
 
-export const getUnderlyingDividends = cache(fetchUnderlyingDividends)
+export const getUnderlyingDividends = cache((ticker: string) => fetchUnderlyingDividends(ticker))
 
 export const getUnderlyingPaysDividends = cache(async function getUnderlyingPaysDividends(
   ticker: string,

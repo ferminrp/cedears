@@ -8,7 +8,8 @@ import {
   estimatedAnnualUsdPerCedear,
 } from "@/lib/dividends-shared"
 import { getCedears } from "@/lib/get-cedears"
-import { getUnderlyingDividends } from "@/lib/underlying-dividends"
+import { fetchUnderlyingDividends } from "@/lib/underlying-dividends"
+import { createYahooClient } from "@/lib/yahoo-finance"
 
 export type { CedearDividendRow, DividendsTableData } from "@/lib/dividends-shared"
 export {
@@ -78,11 +79,12 @@ export async function getDividendsTableDataUncached(): Promise<DividendsTableDat
 
   const symbols = uniqueYahooSymbols(cedears)
   let loadFailed = false
+  const yahoo = createYahooClient()
   const snapshots = await mapWithConcurrency(
     symbols,
     YAHOO_FETCH_CONCURRENCY,
     async (symbol) => {
-      const data = await getUnderlyingDividends(symbol)
+      const data = await fetchUnderlyingDividends(symbol, yahoo)
       if (data === null) loadFailed = true
       return data
     },
@@ -90,7 +92,7 @@ export async function getDividendsTableDataUncached(): Promise<DividendsTableDat
 
   const snapshotBySymbol = new Map<
     string,
-    NonNullable<Awaited<ReturnType<typeof getUnderlyingDividends>>>
+    NonNullable<Awaited<ReturnType<typeof fetchUnderlyingDividends>>>
   >()
   symbols.forEach((symbol, i) => {
     const snap = snapshots[i]

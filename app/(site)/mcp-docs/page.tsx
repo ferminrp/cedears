@@ -90,7 +90,7 @@ export default async function McpDocsPage() {
         </h1>
         <p className={`${MCP_BODY_CLASS} text-pretty`}>{MCP_DOCS_LEAD}</p>
         <div className="flex min-w-0 items-stretch gap-2">
-          <div className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap rounded-[var(--radius-m)] bg-muted px-4 py-3 font-mono text-[15px]" translate="no">
+          <div className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap rounded-[var(--radius-m)] bg-muted px-4 py-3 [font-family:ui-monospace,Menlo,Consolas,monospace] text-[15px]" translate="no">
             {endpoint}
           </div>
           <CopyButton value={endpoint} label="Copiar URL del MCP" />
@@ -127,7 +127,7 @@ export default async function McpDocsPage() {
                 <dl className="divide-y border-y border-border text-sm">
                   {Object.entries(props).map(([name, p]) => (
                     <div key={name} className="grid min-w-0 grid-cols-[7rem_1fr] gap-3 py-2 md:grid-cols-[9rem_1fr]">
-                      <dt className="min-w-0 break-words font-mono" translate="no">{name}</dt>
+                      <dt className="min-w-0 break-words [font-family:ui-monospace,Menlo,Consolas,monospace]" translate="no">{name}</dt>
                       <dd className="min-w-0">
                         <span className="block text-[13px] text-muted-foreground">
                           {p.type}{required.has(name) ? " · obligatorio" : " · opcional"}

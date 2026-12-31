@@ -4,7 +4,7 @@ import { Fragment, useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
 
 import { NavigationProgress } from "@/components/navigation-progress"
-import { SiteNav } from "@/components/site-nav"
+import { MobileTabBar, SectionPages, SiteHeader } from "@/components/site-nav"
 import { NavPendingProvider } from "@/components/nav-pending"
 import { InstallProvider } from "@/components/pwa/install-provider"
 import { OfflineBanner } from "@/components/pwa/offline-banner"
@@ -67,12 +67,14 @@ export function SiteShell({
           Saltar al contenido
         </a>
         <NavigationProgress />
+        <SiteHeader />
+        <div className="site-container site-body">
         <OfflineBanner />
-        <SiteNav />
+        <SectionPages />
         <main
           id="main"
           tabIndex={-1}
-          className="min-w-0 focus-visible:outline focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gui-color-1)]"
+          className="flex min-w-0 flex-1 flex-col gap-[var(--space-xxl)] focus-visible:outline focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gui-color-1)]"
           aria-busy={pendingHref ? true : undefined}
         >
           {/* No Suspense here on purpose. vinext commits navigations in a transition,
@@ -83,6 +85,8 @@ export function SiteShell({
               which counted as layout shift. */}
           <Fragment key={pathname}>{children}</Fragment>
         </main>
+        </div>
+        <MobileTabBar />
       </InstallProvider>
     </NavPendingProvider>
   )

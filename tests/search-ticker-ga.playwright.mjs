@@ -55,10 +55,10 @@ await page.addInitScript(() => {
 })
 
 await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 60000 })
-const box = page.getByRole("searchbox", { name: "Buscar CEDEARs" })
+const box = page.getByRole("combobox", { name: "Buscar CEDEARs" })
 await box.click()
 await page
-  .waitForResponse((r) => r.url().includes("/components/cedears-list.tsx"), {
+  .waitForResponse((r) => r.url().includes("/components/site-search.tsx"), {
     timeout: 60000,
   })
   .catch(() => null)

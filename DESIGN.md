@@ -1,89 +1,89 @@
 ---
 version: alpha
 name: CEDEARs Argentina
-description: Sistema visual del listado y herramientas de CEDEARs — tema Untitled (Graphical), Timeless Grotesk (referencia; el usuario aporta los archivos), neutros cool y acento #fc032d.
+description: Sistema visual de cedears.com. Timeless Grotesk, tinta azulada sobre blanco y un azul para lo interactivo. Verde y rojo solo para variaciones.
 colors:
-  primary: "#000000"
-  on-primary: "#fbfbfc"
-  secondary: "#f3f4f6"
-  on-secondary: "#000000"
-  tertiary: "#787e84"
-  on-tertiary: "#fbfbfc"
-  neutral: "#f3f4f6"
+  primary: "#0c1424"
+  on-primary: "#ffffff"
+  secondary: "#f3f5f9"
+  on-secondary: "#0c1424"
+  tertiary: "#566072"
+  on-tertiary: "#ffffff"
+  neutral: "#f3f5f9"
   background: "#ffffff"
-  on-background: "#000000"
-  surface: "#fbfbfc"
-  on-surface: "#000000"
-  surface-muted: "#f3f4f6"
-  on-surface-muted: "#787e84"
-  callout: "#f3f4f6"
-  on-callout: "#000000"
-  border: "#e5e7eb"
-  input: "#e5e7eb"
-  ring: "#fc032d"
-  destructive: "#fc032d"
+  on-background: "#0c1424"
+  surface: "#ffffff"
+  on-surface: "#0c1424"
+  surface-muted: "#f3f5f9"
+  on-surface-muted: "#566072"
+  callout: "#f3f5f9"
+  on-callout: "#0c1424"
+  border: "#dfe3ea"
+  input: "#dfe3ea"
+  ring: "#1746d1"
+  destructive: "#c22a34"
   on-destructive: "#ffffff"
-  positive: "#00906c"
-  negative: "#fc032d"
-  accent: "#fc032d"
-  dark-background: "#000000"
+  positive: "#0a7a55"
+  negative: "#c22a34"
+  accent: "#1746d1"
+  dark-background: "#0b0f17"
   dark-on-background: "#ffffff"
   dark-surface: "#1c2026"
   dark-on-surface: "#ffffff"
   dark-callout: "#272b31"
   dark-on-callout: "#ffffff"
   dark-border: "#393e43"
-  dark-positive: "#00906c"
-  dark-negative: "#fc032d"
+  dark-positive: "#3fbf8f"
+  dark-negative: "#ff7b82"
 typography:
   headline-lg:
     fontFamily: "Timeless Grotesk"
-    fontSize: 42px
+    fontSize: 48px
     fontWeight: 600
-    lineHeight: 46px
+    lineHeight: 52px
     letterSpacing: 0
   headline-md:
     fontFamily: "Timeless Grotesk"
-    fontSize: 32px
+    fontSize: 34px
     fontWeight: 600
-    lineHeight: 35px
+    lineHeight: 40px
     letterSpacing: 0
   headline-sm:
     fontFamily: "Timeless Grotesk"
-    fontSize: 21px
+    fontSize: 22px
     fontWeight: 600
     lineHeight: 28px
     letterSpacing: 0
   title-md:
     fontFamily: "Timeless Grotesk"
-    fontSize: 14px
+    fontSize: 16px
     fontWeight: 500
-    lineHeight: 21px
+    lineHeight: 24px
   body-md:
     fontFamily: "Timeless Grotesk"
-    fontSize: 12px
+    fontSize: 14px
     fontWeight: 400
-    lineHeight: 18px
+    lineHeight: 20px
   body-sm:
     fontFamily: "Timeless Grotesk"
-    fontSize: 11px
+    fontSize: 12px
     fontWeight: 400
-    lineHeight: 14px
+    lineHeight: 16px
   label-md:
     fontFamily: "Timeless Grotesk"
-    fontSize: 12px
+    fontSize: 14px
     fontWeight: 500
-    lineHeight: 18px
+    lineHeight: 20px
   label-sm:
     fontFamily: "Timeless Grotesk"
-    fontSize: 11px
-    fontWeight: 500
-    lineHeight: 14px
-  numeric:
-    fontFamily: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace
     fontSize: 12px
+    fontWeight: 500
+    lineHeight: 16px
+  numeric:
+    fontFamily: "Timeless Grotesk"
+    fontSize: 14px
     fontWeight: 400
-    lineHeight: 18px
+    lineHeight: 20px
 rounded:
   sm: 5px
   md: 9px
@@ -100,7 +100,7 @@ spacing:
   gutter: 17px
   margin: 17px
   section: 34px
-  content-max: 64rem
+  content-max: 72rem
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
@@ -236,65 +236,43 @@ components:
 
 ## Overview
 
-**CEDEARs Argentina** es una utilidad financiera clara y confiable: listados, precios, ratios y calculadoras para inversores argentinos. La personalidad es sobria, precisa y sin adornos — más terminal de datos que landing promocional.
+**cedears.com** responde dos preguntas: qué CEDEARs hay y si están a precio justo. El dato va primero, en lenguaje llano, y cada número lleva una lectura al lado ("Está a precio justo", "Tenés dólares en el país").
 
-El estilo es **Stone Utility**: shadcn `base-nova` sobre la base `stone`, tipografía Geist, controles compactos y mucho contraste tipográfico. La interfaz prioriza escanear tablas, filtrar y exportar; el color de marca no compite con los datos. Copy y UI en **español argentino (es-AR)**.
-
-Implementación de referencia: variables CSS en `app/globals.css`, componentes en `components/ui/*`, layout de página en `app/*/page.tsx`.
+Copy y UI en **español argentino (es-AR)**. Implementación de referencia: variables CSS en `app/globals.css`, primitives en `components/ui/*`, secciones del sitio en `lib/site-sections.ts`.
 
 ## Colors
 
-La paleta es casi monocromática: neutros stone cálidos y un primario casi negro. No hay accent cromático de marca; la interacción se resuelve con inversión (foreground sobre background) y estados muted.
+Tinta azulada sobre blanco, un gris azulado para superficies y un solo azul. En oscuro se invierten sobre `#0b0f17`.
 
-- **Primary (#1c1917):** Piedra oscura para botones principales, badges default y texto de énfasis.
-- **On-primary (#fafaf9):** Texto sobre primary.
-- **Secondary / muted (#f5f5f4):** Fondos suaves de chips, hovers y superficies auxiliares.
-- **Tertiary / muted-foreground (#79716b):** Metadatos, captions, nav inactiva y copy secundario.
-- **Background (#f5f5f4):** Lienzo de página (alineado con `themeColor` light `#f5f4f1`).
-- **On-background / foreground (#0c0a09):** Texto principal y nav activa (invertida).
-- **Surface (#ffffff):** Cards, inputs, filas de tabla y paneles sobre el fondo.
-- **Callout (#ebe9e6 / dark #3a3530):** Bloques informativos sobre el lienzo de página (respuestas directas, contexto SEO, avisos neutros). Más oscuro que el background en light, ligeramente más claro en dark — sin llegar a `bg-card`.
-- **Border / input (#e7e5e4):** Contornos 1px (`border`, `input`); jerarquía sin sombras pesadas. Tokens de borde no van en `components.*` porque el schema no modela `borderColor` — se aplican vía clases Tailwind.
-- **Ring (#a8a29e):** Focus visible (`ring-3` + `ring-ring/50`); no es color de texto.
-- **Destructive (#e7000b):** Errores y alertas; en botones suele ir como tinte (`/10`) + texto destructive.
-- **Positive / negative:** Variación % del mercado — emerald (`#059669` / dark `#34d399`) y red (`#dc2626` / dark `#f87171`). No usarlos como decoración de marca.
+- **Primary / foreground (#0c1424):** texto, botón principal, chip activo.
+- **Muted-foreground (#566072):** metadatos, encabezados de tabla, notas.
+- **Muted / callout (#f3f5f9):** paneles de resumen, campo de búsqueda del menú, chips.
+- **Border (#dfe3ea):** líneas de 1px entre filas y secciones.
+- **Accent / ring (#1746d1, oscuro #7f9dff):** links de acción, foco y la línea del gráfico. No usarlo como fondo decorativo.
+- **Positive / negative (#0a7a55 y #c22a34, oscuro #3fbf8f y #ff7b82):** solo variaciones de precio, siempre con flecha y texto para lector de pantalla (`PriceChange`). El rojo no es color de marca.
 
-En código las tokens viven como `oklch(...)` en `:root` / `.dark` / `prefers-color-scheme`. Dark mode es ciudadano de primera: invertir superficies, suavizar bordes a blanco ~10% opacity, y mantener la misma jerarquía (tabla, card, muted). No introducir púrpuras, glows ni acentos “AI default”.
+Usar los tokens de `:root` y `.dark`; no escribir hex en componentes.
 
 ## Typography
 
-Una sola familia: **Geist** (`next/font/google`, variable `--font-sans`). Sin serif display ni segunda familia de UI.
+Una familia: **Timeless Grotesk** en 400, 500 y 600 (archivos en `public/fonts/timeless/`). Escala: 12, 14, 16, 22, 34 y 48 px.
 
-- **Headlines:** `font-semibold tracking-tight`, `text-3xl` → `md:text-4xl` en H1 de página; secciones en `text-lg` / `text-base`.
-- **Body:** `text-sm` como default de lectura; `text-muted-foreground` para apoyo; `text-pretty` / `text-balance` en títulos y párrafos largos.
-- **Labels:** `text-sm font-medium` en botones, nav y headers de tabla.
-- **Números:** `font-mono tabular-nums` (y a menudo `text-right`) para precios, %, ratios y montos. Formateo con `Intl.NumberFormat("es-AR")`.
-
-Antialiasing en `body`. No mezclar pesos libres: preferí 400 / 500 / 600.
+- **H1 de la home:** 34 px en teléfono, 48 px desde `md`. **Secciones:** 22 px semibold.
+- **Cuerpo y tablas:** 14 px. **Notas y encabezados de tabla:** 12 px, nunca menos.
+- **Números:** `tabular-nums` y alineados a la derecha en tablas, con `Intl.NumberFormat("es-AR")`. `font-mono` apunta a la misma familia; la monoespaciada real queda para `code` y `pre`.
 
 ## Layout
 
-Columna única centrada: `max-w-5xl` (64rem), `px-4`, `py-10 md:py-16`, `gap-8` entre bloques mayores. Cada página sigue el mismo esqueleto:
+Ancho máximo `max-w-6xl` (72rem) con `.site-container`. `components/site-shell.tsx` pone el menú, `<main>` y el footer: las páginas no los repiten.
 
-1. `SiteNav`
-2. `h1` (+ opcional lead `text-muted-foreground`)
-3. Contenido (tabla, tool, detalle)
-4. `SiteFooter` con `mt-auto border-t`
-
-Espaciado interno de herramientas y listados: `gap-3`–`gap-4` entre controles; grids de tools en `sm:grid-cols-2`. Toolbar de filtros: columna en mobile, fila en `sm+`. Contenedores de tabla: `overflow-hidden rounded-lg border`.
-
-No armar dashboards multi-panel ni hero marketing en páginas de datos.
+- **Menú:** Mercado, Explorar, Calendario, Dólar y Aprender, más "Mi cartera". Una página nueva se agrega en `lib/site-sections.ts`, y de ahí salen el menú, el submenú, la hoja "Más" y el footer.
+- **Home:** título, buscador, estado del mercado, listado, agenda e índice A–Z.
+- **Ficha:** dos columnas desde `lg` (contenido y 20rem). En teléfono es una sola columna y se reordena con `order-*`.
+- **Tablas:** sin caja; filas separadas por líneas. En teléfono se ocultan columnas secundarias, no se achica el texto.
 
 ## Elevation & Depth
 
-Profundidad por **tonos y anillos**, no por sombras decorativas.
-
-- Página = background stone; contenido interactivo = `bg-card` blanco (o superficie dark).
-- Callouts informativos = `bg-callout` (`Alert variant="callout"`): panel tenue entre el fondo y las cards; no usar `bg-muted` semitransparente sobre `bg-background` (en light son el mismo tono).
-- Cards: `ring-1 ring-foreground/10` (ver `components/ui/card.tsx`).
-- Menús / selects: `shadow-md` + el mismo ring — reserva sombra para overlays flotantes.
-- Hover de filas y links de tools: `hover:bg-muted/50` o `hover:border-foreground/30`.
-- Separadores: `border-t` / `border-b`, no drop shadows bajo secciones.
+La jerarquía sale de tamaño, espacio y líneas. Un panel `bg-muted` por zona, para el resumen que se lee primero. Sombra solo en lo que flota: menús, selects, sugerencias del buscador y hojas.
 
 ## Shapes
 
@@ -310,27 +288,28 @@ Radio base `--radius: 0.625rem` (10px), con escala Tailwind derivada (`rounded-s
 
 Stack: **shadcn/ui (base-nova) + Base UI + Lucide**. Preferí los primitives de `components/ui` antes de inventar controles nuevos.
 
-- **Buttons:** Compactos (`h-8` default). Variantes `default` | `outline` | `secondary` | `ghost` | `destructive` | `link`. CTA principal = inversión piedra oscura, no color brand.
-- **Nav:** Desktop = links `rounded-md`; activo = `bg-foreground text-background`. Mobile (< md) = barra de pestañas fija abajo (Listado, Portfolio, Dólar, Calcular, Más); "Más" abre un `Sheet` inferior con el resto de las secciones. `--bottom-nav-height` (0px en md+) incluye el safe area: otras barras fijas abajo usan `bottom: var(--bottom-nav-height, 0px)`.
+- **Buttons:** Compactos (`h-8` default). Variantes `default` | `outline` | `secondary` | `ghost` | `destructive` | `link`. CTA principal = tinta oscura, no azul.
+- **Nav:** Desktop = cinco secciones con subrayado de 2px en la activa y "Mi cartera" a la derecha. Mobile (< md) = barra fija abajo (Mercado, Explorar, Cartera, Dólar, Más); "Más" abre un `Sheet` inferior. `--bottom-nav-height` (0px en md+) incluye el safe area: otras barras fijas abajo usan `bottom: var(--bottom-nav-height, 0px)`.
 - **Inputs / selects:** Alto 32px, `bg-card`, borde `input`, focus ring. Search con icono Lucide absoluto a la izquierda (`pl-9`).
-- **Tables:** Header `bg-muted`, filas `bg-card` + hover muted; números mono alineados a la derecha.
+- **Tables:** `.listing-table`: encabezado de 12px en gris, filas con línea inferior, números alineados a la derecha.
 - **Cards / tool tiles:** Borde + `bg-card`; tiles de herramientas con icono en pozo `bg-muted` `rounded-md`.
 - **Badges:** Altura fija `h-5`, pill, variantes default/secondary/outline/destructive.
 - **Alerts:** `rounded-lg border`; destructive coloreada en texto, no en fondo saturado.
 - **Callouts:** `Alert variant="callout"` para mensajes informativos sobre el fondo de página (p. ej. “Sí, existe CEDEAR de …”). Fondo `bg-callout`, borde `border-border/60`, icono `text-muted-foreground`, cuerpo `text-callout-foreground`. No mezclar con cards ni con alerts de error (`destructive`).
 - **Empty states:** `Empty` centrado dentro de contenedor `rounded-lg border`.
 - **Toasts:** Sonner (`Toaster` en layout).
-- **Sheets:** Detalle de CEDEAR y menú mobile; side panels, no modales centricos para navegación.
+- **Sheets:** menú "Más" y edición de cartera. El detalle de un CEDEAR es siempre su página `/cedear/[ticker]`.
 
 ## Do's and Don'ts
 
-- Do reutilizar el shell `max-w-5xl` + nav + h1 + footer en páginas nuevas.
-- Do mantener controles a altura ~32px y tipografía `text-sm` en UI densa.
-- Do usar `font-mono tabular-nums` para cualquier cifra comparable.
+- Do reutilizar el shell (`.site-container`, menú y footer) en páginas nuevas.
+- Do dar 44px de alto a lo que se toca en teléfono.
+- Do usar `tabular-nums` para cualquier cifra comparable.
 - Do respetar light/dark vía tokens CSS existentes; no hardcodear hex sueltos salvo excepciones (p. ej. % positivo/negativo).
 - Do copy en español argentino, tono directo y utilitario.
 - Don't introducir una segunda familia tipográfica o un accent púrpura/índigo/terracotta de “AI default”.
-- Don't llenar el primer viewport con stats strips, pills decorativas o heroes con imagen.
+- Don't poner en el primer viewport pills decorativas o heroes con imagen.
+- Don't mostrar un valor implícito cuando el ratio es dudoso (desvío mayor a 15% de la referencia).
 - Don't usar cards con sombra multi-capa ni glassmorphism; el ring sutil alcanza.
 - Don't saturar de badges: uno o dos por fila de datos, no clusters.
 - Don't romper shadcn: extendé variantes CVA en los UI primitives en lugar de CSS one-off.

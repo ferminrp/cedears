@@ -203,7 +203,8 @@ async function getYahooUnderlyingPrices(
   const prices = new Map<string, number>()
   if (symbols.length === 0) return prices
 
-  const { yahooFinance } = await import("@/lib/yahoo-finance")
+  const { createYahooClient } = await import("@/lib/yahoo-finance")
+  const yahooFinance = createYahooClient()
 
   for (const chunk of chunkSymbols(symbols, YAHOO_QUOTE_CHUNK_SIZE)) {
     try {
@@ -240,7 +241,9 @@ async function fillMissingUsPrices(cedears: Cedear[]): Promise<Cedear[]> {
   ]
   if (missing.length === 0) return cedears
 
-  const yahooPrices = await getYahooUnderlyingPrices(missing)
+  let yahooPrices = await getYahooUnderlyingPrices(missing)
+  // Nothing at all means the Yahoo session failed, and the result is cached.
+  if (yahooPrices.size === 0) yahooPrices = await getYahooUnderlyingPrices(missing)
   if (yahooPrices.size === 0) return cedears
 
   return cedears.map((c) => {

@@ -20,21 +20,24 @@ function renderTickerLinks(tickers: string[]): string {
 export function CedearsTickerAzIndex({ groups }: { groups: TickerAzGroup[] }) {
   if (groups.length === 0) return null
 
+  // Closed by default; the links are still in the HTML for crawlers.
   return (
-    <section
-      aria-labelledby="indice-az-titulo"
-      className="rounded-[var(--radius-m)] border border-border bg-card p-4 sm:p-6"
+    <details
+      id="indice-az"
+      className="group rounded-[var(--radius-l)] ring-1 ring-border ring-inset"
     >
-      <h2
-        id="indice-az-titulo"
-        className="text-base font-medium text-foreground"
-      >
-        Índice A–Z de CEDEARs
-      </h2>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Enlace directo a la ficha de cada ticker.
-      </p>
-      <div className="mt-4 flex flex-col gap-4">
+      <summary className="flex min-h-15 cursor-pointer list-none items-center justify-between gap-4 px-[var(--space-xl)] [&::-webkit-details-marker]:hidden">
+        <h2
+          id="indice-az-titulo"
+          className="text-[length:var(--size-l)] leading-[var(--line-l)] font-semibold tracking-[var(--letter-spacing-l)]"
+        >
+          Índice A–Z de CEDEARs
+        </h2>
+        <span aria-hidden="true" className="text-muted-foreground group-open:rotate-180">
+          ▾
+        </span>
+      </summary>
+      <div className="px-[var(--space-xl)] pb-[var(--space-xl)] flex flex-col gap-4">
         {groups.map(({ letter, tickers }) => (
           <div key={letter} className="min-w-0">
             <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -49,6 +52,6 @@ export function CedearsTickerAzIndex({ groups }: { groups: TickerAzGroup[] }) {
           </div>
         ))}
       </div>
-    </section>
+    </details>
   )
 }

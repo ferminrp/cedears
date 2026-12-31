@@ -1,4 +1,4 @@
-import { yahooFinance } from "@/lib/yahoo-finance"
+import { getYahooClient } from "@/lib/yahoo-finance"
 
 export type UnderlyingCompanyProfile = {
   ticker: string
@@ -15,9 +15,15 @@ function normalizeTicker(ticker: string): string {
   return ticker.trim().toUpperCase()
 }
 
+function fetchSummary(symbol: string) {
+  return getYahooClient().quoteSummary(symbol, {
+    modules: ["assetProfile", "summaryProfile", "quoteType"],
+  })
+}
+
 function parseProfile(
   ticker: string,
-  summary: Awaited<ReturnType<typeof yahooFinance.quoteSummary>>,
+  summary: Awaited<ReturnType<typeof fetchSummary>>,
 ): UnderlyingCompanyProfile | null {
   const profile = summary.assetProfile ?? summary.summaryProfile
   if (!profile) return null
@@ -56,9 +62,7 @@ export async function getUnderlyingProfile(
   if (!normalized) return null
 
   try {
-    const summary = await yahooFinance.quoteSummary(normalized, {
-      modules: ["assetProfile", "summaryProfile", "quoteType"],
-    })
+    const summary = await fetchSummary(normalized)
     return parseProfile(normalized, summary)
   } catch (error) {
     console.error("No se pudo obtener el perfil de Yahoo Finance", {
