@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ratioOperation } from "@/lib/cedears"
 import {
   formatEstimatedCedearUsd,
   formatFrequencyShort,
@@ -72,7 +73,7 @@ export function CedearDividendSummary({
         <DetailRow
           label="Cobro estimado (anual)"
           value={formatEstimatedCedearUsd(estimatedUsd)}
-          hint={`Dividendo anual USD ÷ ratio ${ratio}`}
+          hint={`Dividendo anual USD ${ratioOperation(ratio)}`}
         />
       </div>
     </div>

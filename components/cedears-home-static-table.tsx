@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import type { Cedear } from '@/lib/cedears'
+import { type Cedear, formatRatio } from '@/lib/cedears'
 import {
   cedearPctChangeClassName,
   formatCedearPctChange,
@@ -61,7 +61,7 @@ export function CedearsHomeStaticTable({
               <td className={`ch-td ch-td-r ${cedearPctChangeClassName(c.pctChange)}`}>
                 {formatCedearPctChange(c.pctChange)}
               </td>
-              <td className="ch-td ch-td-r">{c.Ratio}</td>
+              <td className="ch-td ch-td-r">{formatRatio(c.Ratio)}</td>
               <td className="ch-td ch-td-r text-muted-foreground">{c.TickerOriginal}</td>
             </tr>
           ))}

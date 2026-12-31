@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { BriefcaseIcon, PlusIcon, SearchIcon } from "lucide-react"
+import { cedearSearchFields, matchesSearch } from "@/lib/cedear-search"
 import {
   type Cedear,
   formatArs,
@@ -290,18 +291,11 @@ export function PortfolioView({
   )
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
-
     return cedears.filter((cedear) => {
       const quantity = layoutHoldings[cedear.Cedears] ?? 0
       if (onlyHoldings && quantity <= 0) return false
 
-      if (q === "") return true
-
-      return (
-        cedear.Cedears.toLowerCase().includes(q) ||
-        cedear.Name.toLowerCase().includes(q)
-      )
+      return matchesSearch(cedearSearchFields(cedear), query)
     })
   }, [cedears, layoutHoldings, onlyHoldings, query])
 

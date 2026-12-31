@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { ArrowUpRight, CalendarIcon, SearchIcon } from "lucide-react"
+import { matchesSearch } from "@/lib/cedear-search"
 import type { EarningsDay, EarningsTimeline } from "@/lib/earnings"
 import { TickerLogo } from "@/components/ticker-logo"
 import { Badge } from "@/components/ui/badge"
@@ -41,14 +42,7 @@ function matchesQuery(
   item: EarningsDay["items"][number],
   query: string,
 ): boolean {
-  const normalized = query.trim().toLowerCase()
-  if (!normalized) return true
-
-  return (
-    item.cedear.toLowerCase().includes(normalized) ||
-    item.name.toLowerCase().includes(normalized) ||
-    item.tickerOriginal.toLowerCase().includes(normalized)
-  )
+  return matchesSearch({ ...item, ticker: item.cedear }, query)
 }
 
 export function EarningsTimelineView({ timeline }: { timeline: EarningsTimeline }) {

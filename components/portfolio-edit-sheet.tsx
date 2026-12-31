@@ -4,6 +4,8 @@ import { useId, useMemo, useRef, useState, type FormEvent } from "react"
 import { MinusIcon, PlusIcon, SearchIcon, XIcon } from "lucide-react"
 
 import { type Cedear, formatArs, formatUsd } from "@/lib/cedears"
+import { cedearSearchFields } from "@/lib/cedear-search"
+import { compareCedearsByTradedValueDesc, tradedValueArs } from "@/lib/home-page"
 import { rankPickerResults } from "@/lib/picker-search"
 import {
   parseQuantityInput,
@@ -197,15 +199,15 @@ function PickStep({
   const listId = useId()
 
   const options = useMemo(
-    () => cedears.map((c) => ({ ticker: c.Cedears, name: c.Name, cedear: c })),
+    () => cedears.map((c) => ({ ...cedearSearchFields(c), cedear: c })),
     [cedears],
   )
 
   const popular = useMemo(
     () =>
       cedears
-        .filter((c) => c.volume !== null && c.volume > 0)
-        .sort((a, b) => (b.volume ?? 0) - (a.volume ?? 0))
+        .filter((c) => tradedValueArs(c) > 0)
+        .sort(compareCedearsByTradedValueDesc)
         .slice(0, POPULAR_LIMIT),
     [cedears],
   )

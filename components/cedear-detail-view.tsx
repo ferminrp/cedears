@@ -7,12 +7,14 @@ import {
   fairUsdPrice,
   formatArs,
   formatPct,
+  formatRatio,
   formatUnderlyingPrice,
   formatUsd,
   formatVolume,
   implicitFxRate,
   pctClassName,
   premiumPct,
+  ratioOperation,
 } from "@/lib/cedears"
 import { Badge } from "@/components/ui/badge"
 
@@ -55,7 +57,7 @@ export function CedearDetailView({ cedear }: { cedear: Cedear }) {
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant="secondary">{cedear.Market}</Badge>
         <span className="text-xs text-muted-foreground">
-          Ratio {cedear.Ratio}:1 · Subyacente {cedear.TickerOriginal}
+          Ratio {formatRatio(cedear.Ratio)} · Subyacente {cedear.TickerOriginal}
         </span>
       </div>
 
@@ -91,9 +93,9 @@ export function CedearDetailView({ cedear }: { cedear: Cedear }) {
         />
         {usdFairValue ? (
           <DetailRow
-            label="Teórico (precio / ratio)"
+            label="Teórico (según ratio)"
             value={formatUsd(fairUsd)}
-            hint={`${cedear.TickerOriginal} ÷ ${cedear.Ratio}`}
+            hint={`${cedear.TickerOriginal} ${ratioOperation(cedear.Ratio)}`}
           />
         ) : null}
       </section>

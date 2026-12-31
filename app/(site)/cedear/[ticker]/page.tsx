@@ -21,6 +21,7 @@ import { categoryPath } from "@/lib/cedear-tags"
 import {
   formatArs,
   formatPct,
+  formatRatio,
   formatUnderlyingPrice,
   formatVolume,
   pctClassName,
@@ -79,7 +80,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const empresa = cedearCompanyLabel(cedear)
   const priceSnippet =
     cedear.price !== null ? ` Cotiza a ${formatArs(cedear.price)}.` : ""
-  const description = `¿Existe CEDEAR de ${cedear.TickerOriginal}? Sí: ${cedear.Cedears} (${empresa}). Ratio ${cedear.Ratio}:1, precio, MEP, cable y gráfico histórico.${priceSnippet}`
+  const description = `¿Existe CEDEAR de ${cedear.TickerOriginal}? Sí: ${cedear.Cedears} (${empresa}). Ratio ${formatRatio(cedear.Ratio)}, precio, MEP, cable y gráfico histórico.${priceSnippet}`
   const canonical = absoluteCanonical(`/cedear/${cedear.Cedears}`)
 
   return {
@@ -296,7 +297,7 @@ export default async function CedearPage({ params }: PageProps) {
           <InfoIcon />
           <AlertDescription>
             Sí, existe CEDEAR de {cedear.TickerOriginal} en Argentina. Operás
-            bajo el ticker {cedear.Cedears} en BYMA, con ratio {cedear.Ratio}:1
+            bajo el ticker {cedear.Cedears} en BYMA, con ratio {formatRatio(cedear.Ratio)}
             respecto a la acción en {cedear.Market}.{" "}
             <Link href="/ratios" prefetch={true} className="underline underline-offset-4">
               Ratios y calculadora
@@ -348,7 +349,7 @@ export default async function CedearPage({ params }: PageProps) {
 
       <dl className="grid grid-cols-2 gap-[var(--space-s)] max-md:order-1 md:hidden">
         {[
-          { label: "Ratio", value: `${cedear.Ratio}:1` },
+          { label: "Ratio", value: formatRatio(cedear.Ratio) },
           { label: "Mercado", value: cedear.Market, sans: true },
           {
             label: `Precio ${cedear.TickerOriginal}`,

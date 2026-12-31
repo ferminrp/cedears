@@ -16,6 +16,8 @@ type PickerOption = {
   name: string
   logoTicker: string | null
   badge: string | null
+  tags?: readonly string[]
+  tickerOriginal?: string
 }
 
 export function CedearPicker({
@@ -47,6 +49,8 @@ export function CedearPicker({
         name: c.Name,
         logoTicker: c.TickerOriginal,
         badge: null,
+        tags: c.tags,
+        tickerOriginal: c.TickerOriginal,
       })),
       ...bonds.map((b) => ({
         ticker: b.symbol,

@@ -67,7 +67,7 @@ function RatiosJsonLd({
             acceptedAnswer: {
               "@type": "Answer",
               text:
-                "El ratio indica cuántos CEDEARs equivalen a una acción del activo subyacente en el mercado de origen. Por ejemplo, un ratio 10:1 significa que diez CEDEARs representan una acción.",
+                "El ratio indica cuántos CEDEARs equivalen a una acción del activo subyacente en el mercado de origen. Por ejemplo, un ratio 10:1 significa que diez CEDEARs representan una acción. En algunos es al revés: 1:3 significa que un CEDEAR equivale a tres acciones.",
             },
           },
         ],
@@ -100,7 +100,8 @@ export default async function RatiosPage() {
             {RATIOS_PAGE_H1}
           </h1>
           <p className="text-muted-foreground text-pretty">
-            El ratio indica cuántos CEDEARs equivalen a una acción del subyacente.
+            El ratio indica cuántos CEDEARs equivalen a una acción del subyacente. En
+            algunos es al revés: 1:3 significa que un CEDEAR equivale a tres acciones.
           </p>
           {fetchedAt ? (
             <p className="text-sm text-muted-foreground">

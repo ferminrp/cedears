@@ -22,10 +22,31 @@ export type Cedear = {
   priceCcl: number | null
 }
 
+/** CEDEARs per share. Accepts "20", "20:1" and "1:3" (one CEDEAR = 3 shares → 1/3). */
 export function parseRatio(ratio: string): number | null {
-  const value = Number(ratio)
+  const [cedears, shares = "1", ...rest] = ratio.split(":")
+  if (rest.length > 0) return null
+  const value = Number(cedears) / Number(shares)
   if (!Number.isFinite(value) || value <= 0) return null
   return value
+}
+
+/** "20" → "20:1"; ratios that already carry their direction ("1:3") stay as is. */
+export function formatRatio(ratio: string): string {
+  const trimmed = ratio.trim()
+  return trimmed.includes(":") ? trimmed : `${trimmed}:1`
+}
+
+/** Shares held by one CEDEAR for 1:N ratios (N > 1); null for the usual N:1. */
+export function sharesPerCedear(ratio: string): number | null {
+  const value = parseRatio(ratio)
+  return value !== null && value < 1 ? Math.round(1 / value) : null
+}
+
+/** How the ratio turns a per-share amount into a per-CEDEAR one: "÷ 20" or "× 3". */
+export function ratioOperation(ratio: string): string {
+  const shares = sharesPerCedear(ratio)
+  return shares !== null ? `× ${shares}` : `÷ ${parseRatio(ratio) ?? ratio}`
 }
 
 export function fairUsdPrice(cedear: Cedear): number | null {
