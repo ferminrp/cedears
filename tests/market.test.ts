@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 import type { Cedear } from "@/lib/cedears"
+import { compareCedearsByTradedValueDesc } from "@/lib/home-page"
 import { marketStatus, quoteSessionDay } from "@/lib/byma-hours"
 import { shortCedearName } from "@/lib/cedear-names"
 import {
@@ -83,6 +84,20 @@ describe("market summary", () => {
     assert.deepEqual(summary.gainers.map((m) => m.ticker), ["BIG"])
     assert.deepEqual(summary.losers.map((m) => m.ticker), ["DOWN"])
     assert.deepEqual([summary.up, summary.flat, summary.down], [2, 0, 1])
+  })
+
+  it("before the open, with every volume at 0, shows the last close", () => {
+    const usual = ["SPY", "IBIT", "NVDA", "MU", "GOOGL", "META"]
+    const all = [
+      cedear({ Cedears: "AAL", pctChange: 9, volume: 0, usPrice: 5 }),
+      ...usual.map((t, i) => cedear({ Cedears: t, volume: 0, pctChange: i % 2 ? 1 : -1 })),
+    ]
+    const summary = summarizeMarket(all)
+    assert.equal(summary.referenceCcl, 1700)
+    assert.equal(summary.tradedArs, 0)
+    assert.deepEqual([summary.up, summary.down], [4, 3])
+    assert.deepEqual(summary.gainers.map((m) => m.ticker), ["IBIT", "MU", "META"])
+    assert.equal([...all].sort(compareCedearsByTradedValueDesc)[0].Cedears, "SPY")
   })
 
   it("formats millions", () => {

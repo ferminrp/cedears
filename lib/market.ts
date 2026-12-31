@@ -1,7 +1,8 @@
 import type { Cedear } from "@/lib/cedears"
 import { parseRatio } from "@/lib/cedears"
 import { supportsUsdFairValueMetrics } from "@/lib/cedear-underlying"
-import { tradedValueArs } from "@/lib/home-page"
+import { compareCedearsByTradedValueDesc, tradedValueArs } from "@/lib/home-page"
+import { isUsuallyLiquid } from "@/lib/liquid-cedears"
 
 /** The reference CCL is the median of the most traded CEDEARs, so one bad quote can't move it. */
 const REFERENCE_SAMPLE = 30
@@ -35,8 +36,8 @@ export function median(values: readonly number[]): number | null {
 
 export function referenceCcl(cedears: readonly Cedear[]): number | null {
   const rates = cedears
-    .filter((c) => tradedValueArs(c) > 0)
-    .sort((a, b) => tradedValueArs(b) - tradedValueArs(a))
+    .filter((c) => tradedValueArs(c) > 0 || isUsuallyLiquid(c.Cedears))
+    .sort(compareCedearsByTradedValueDesc)
     .flatMap((c) => impliedCcl(c) ?? [])
     .slice(0, REFERENCE_SAMPLE)
   return rates.length >= REFERENCE_MIN ? median(rates) : null
@@ -47,6 +48,21 @@ export function gapVsReference(implied: number | null, reference: number | null)
   if (implied === null || !reference) return null
   const gap = (implied / reference - 1) * 100
   return Math.abs(gap) > UNRELIABLE_GAP_PCT ? null : gap
+}
+
+/** No volume anywhere: the round hasn't started and prices are the last close. */
+export function isBeforeFirstTrade(cedears: readonly Cedear[]): boolean {
+  return cedears.every((c) => tradedValueArs(c) === 0)
+}
+
+/** CEDEARs whose change is worth ranking, today or, before the open, at the last close. */
+export function rankableMovers(cedears: readonly Cedear[]): Cedear[] {
+  const quiet = isBeforeFirstTrade(cedears)
+  return cedears.filter((c) => {
+    if (!c.pctChange) return false
+    const traded = tradedValueArs(c)
+    return traded >= MOVERS_MIN_TRADED_ARS || (isUsuallyLiquid(c.Cedears) && (quiet || traded > 0))
+  })
 }
 
 export type FairPriceVerdict = "fair" | "cheap" | "expensive"
@@ -88,7 +104,10 @@ export function marketHeadline(up: number, flat: number, down: number): string {
 }
 
 export function summarizeMarket(cedears: readonly Cedear[]): MarketSummary {
-  const traded = cedears.filter((c) => tradedValueArs(c) > 0 && c.pctChange !== null)
+  const quiet = isBeforeFirstTrade(cedears)
+  const traded = cedears.filter(
+    (c) => c.price !== null && c.pctChange !== null && (quiet || tradedValueArs(c) > 0),
+  )
   const up = traded.filter((c) => c.pctChange! > 0).length
   const down = traded.filter((c) => c.pctChange! < 0).length
   const flat = traded.length - up - down
@@ -97,8 +116,7 @@ export function summarizeMarket(cedears: readonly Cedear[]): MarketSummary {
   const tradedArs = amounts.reduce((sum, v) => sum + v, 0)
   const top20 = amounts.slice(0, 20).reduce((sum, v) => sum + v, 0)
 
-  const movers = traded
-    .filter((c) => tradedValueArs(c) >= MOVERS_MIN_TRADED_ARS)
+  const movers = rankableMovers(cedears)
     .map((c) => ({ ticker: c.Cedears, pctChange: c.pctChange! }))
     .sort((a, b) => b.pctChange - a.pctChange)
 

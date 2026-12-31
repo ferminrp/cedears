@@ -1,4 +1,5 @@
 import type { Cedear } from '@/lib/cedears'
+import { liquidRank } from '@/lib/liquid-cedears'
 
 /** Rows rendered on the server (HTML budget); the rest load on demand and the A–Z index links them all. */
 export const HOME_TABLE_LIMIT = 25
@@ -17,10 +18,14 @@ export function tradedValueArs(cedear: Pick<Cedear, 'price' | 'volume'>): number
   return (cedear.price ?? 0) * (cedear.volume ?? 0)
 }
 
+/** Most traded first; before the open, when every volume is 0, the usual order. */
 export function compareCedearsByTradedValueDesc(a: Cedear, b: Cedear): number {
   const va = tradedValueArs(a)
   const vb = tradedValueArs(b)
   if (vb !== va) return vb - va
+  const ra = liquidRank(a.Cedears)
+  const rb = liquidRank(b.Cedears)
+  if (ra !== rb) return ra - rb
   return a.Cedears.localeCompare(b.Cedears, 'es')
 }
 
