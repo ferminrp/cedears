@@ -203,7 +203,8 @@ async function getYahooUnderlyingPrices(
   const prices = new Map<string, number>()
   if (symbols.length === 0) return prices
 
-  const { yahooFinance } = await import("@/lib/yahoo-finance")
+  const { createYahooClient } = await import("@/lib/yahoo-finance")
+  const yahooFinance = createYahooClient()
 
   for (const chunk of chunkSymbols(symbols, YAHOO_QUOTE_CHUNK_SIZE)) {
     try {

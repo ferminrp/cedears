@@ -4,21 +4,28 @@ import { useEffect, useState } from "react"
 import Link, { useLinkStatus } from "next/link"
 import { usePathname } from "next/navigation"
 import {
-  CalculatorIcon,
+  ChartLineIcon,
   ChartPieIcon,
   ChevronRightIcon,
   DollarSignIcon,
   EllipsisIcon,
-  ListIcon,
+  LayoutGridIcon,
+  SearchIcon,
+  XIcon,
   type LucideIcon,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { isNavLinkActive, matchesAnyNavHref } from "@/lib/site-nav-active"
 import {
-  CATEGORIAS_NAV_MATCH,
-  isNavLinkActive,
-  matchesAnyNavHref,
-} from "@/lib/site-nav-active"
+  PORTFOLIO_SECTION,
+  SITE_SECTIONS,
+  findSiteSection,
+  sectionMatches,
+  type SitePage,
+  type SiteSection,
+} from "@/lib/site-sections"
+import { SiteSearch } from "@/components/site-search"
 import { useNavPending } from "@/components/nav-pending"
 import { useInstall } from "@/components/pwa/install-provider"
 import {
@@ -28,71 +35,26 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet"
 
-const links = [
-  { href: "/", label: "Listado" },
-  { href: "/nuevos-cedears", label: "Nuevos" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/categorias", label: "Categorías", match: CATEGORIAS_NAV_MATCH },
-  { href: "/ratios", label: "Ratios" },
-  { href: "/herramientas", label: "Herramientas" },
-  { href: "/alycs", label: "ALyCs" },
-  { href: "/dolar-mep", label: "Dólar MEP" },
-  { href: "/dolar-cable", label: "Dólar cable" },
-  { href: "/earnings", label: "Earnings" },
-  { href: "/dividendos", label: "Dividendos" },
-] as const
-
-/** Mobile tab bar (< md). `match` lists every section that lights the tab up. */
+/** Mobile tab bar (< md). `match` lists every path that lights the tab up. */
 const tabs: readonly {
   href: string
   label: string
   icon: LucideIcon
   match: readonly string[]
 }[] = [
-  // CEDEAR detail pages hang off the listing.
-  { href: "/", label: "Listado", icon: ListIcon, match: ["/", "/cedear"] },
-  { href: "/portfolio", label: "Portfolio", icon: ChartPieIcon, match: ["/portfolio"] },
-  { href: "/dolar-mep", label: "Dólar", icon: DollarSignIcon, match: ["/dolar-mep", "/dolar-cable"] },
-  { href: "/herramientas", label: "Calcular", icon: CalculatorIcon, match: ["/herramientas", "/ratios"] },
+  { href: "/", label: "Mercado", icon: ChartLineIcon, match: sectionMatches(section("Mercado")) },
+  { href: "/categorias", label: "Explorar", icon: LayoutGridIcon, match: sectionMatches(section("Explorar")) },
+  { href: "/portfolio", label: "Cartera", icon: ChartPieIcon, match: sectionMatches(PORTFOLIO_SECTION) },
+  { href: "/dolar-mep", label: "Dólar", icon: DollarSignIcon, match: sectionMatches(section("Dólar")) },
 ]
 
-/** Sections that live behind "Más" (grouped as in the approved mockup). */
-const moreGroups: readonly {
-  title: string
-  items: readonly {
-    href: string
-    label: string
-    hint: string
-    match?: readonly string[]
-  }[]
-}[] = [
-  {
-    title: "Explorar",
-    items: [
-      { href: "/nuevos-cedears", label: "Nuevos", hint: "Últimos CEDEARs listados en BYMA" },
-      {
-        href: "/categorias",
-        label: "Categorías",
-        hint: "CEDEARs agrupados por temática",
-        match: CATEGORIAS_NAV_MATCH,
-      },
-      { href: "/earnings", label: "Earnings", hint: "Calendario de balances" },
-      { href: "/dividendos", label: "Dividendos", hint: "Próximos pagos y frecuencia" },
-      { href: "/ratios", label: "Ratios", hint: "Ratios de conversión de cada CEDEAR" },
-      { href: "/dolar-cable", label: "Dólar cable", hint: "CCL implícito en CEDEARs" },
-    ],
-  },
-  {
-    title: "Operar",
-    items: [{ href: "/alycs", label: "ALyCs", hint: "Comisiones y tarifarios para operar" }],
-  },
-  {
-    title: "Datos y app",
-    items: [{ href: "/mcp", label: "MCP y descargas", hint: "Para agentes de IA, CSV y Markdown" }],
-  },
-]
+function section(label: string): SiteSection {
+  return SITE_SECTIONS.find((s) => s.label === label)!
+}
 
-const moreMatch = ["/nuevos-cedears", "/categorias", "/categoria", "/earnings", "/dividendos", "/alycs", "/mcp"] as const
+/** Sections without a tab of their own live behind "Más". */
+const moreSections = [section("Calendario"), section("Aprender")]
+const moreMatch = moreSections.flatMap(sectionMatches)
 
 function NavLinkLabel({ label }: { label: string }) {
   const { pending } = useLinkStatus()
@@ -126,42 +88,67 @@ function usePendingNav(href: string) {
   }
 }
 
-function NavLink({
-  href,
-  label,
-  match,
-  className,
-  onNavigate,
-}: {
-  href: string
-  label: string
-  match?: readonly string[]
-  className?: string
-  onNavigate?: () => void
-}) {
-  const { pathname, isPendingTarget, markPending } = usePendingNav(href)
-  const isActive = isNavLinkActive(pathname, href, match)
+function SectionLink({ section }: { section: SiteSection }) {
+  const { pathname, isPendingTarget, markPending } = usePendingNav(section.href)
+  const isActive = matchesAnyNavHref(pathname, sectionMatches(section))
 
   return (
     <Link
-      href={href}
+      href={section.href}
+      prefetch={true}
+      aria-current={isActive ? (pathname === section.href ? "page" : "true") : undefined}
+      aria-busy={isPendingTarget || undefined}
+      onNavigate={markPending}
+      className={cn(
+        "relative inline-flex h-17 items-center text-sm font-medium transition-colors duration-[var(--motion-duration)] ease-[var(--motion-easing)] hover:text-foreground",
+        isActive || isPendingTarget
+          ? "text-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-foreground"
+          : "text-muted-foreground",
+      )}
+    >
+      <NavLinkLabel label={section.label} />
+    </Link>
+  )
+}
+
+/** Pages of the current section. Skipped where the page itself is the way in. */
+function SectionPages() {
+  const pathname = usePathname() ?? "/"
+  const current = findSiteSection(pathname)
+  if (!current || current.pages.length < 2) return null
+  if (pathname === "/" || pathname.startsWith("/cedear/")) return null
+
+  return (
+    <nav
+      aria-label={current.label}
+      className="-mx-[var(--space-l)] flex gap-[var(--space-s)] overflow-x-auto px-[var(--space-l)] [scrollbar-width:none]"
+    >
+      {current.pages.map((page) => (
+        <SectionPageLink key={page.href} page={page} />
+      ))}
+    </nav>
+  )
+}
+
+function SectionPageLink({ page }: { page: SitePage }) {
+  const { pathname, isPendingTarget, markPending } = usePendingNav(page.href)
+  const isActive = isNavLinkActive(pathname, page.href, page.match)
+
+  return (
+    <Link
+      href={page.href}
       prefetch={true}
       aria-current={isActive ? "page" : undefined}
       aria-busy={isPendingTarget || undefined}
-      onNavigate={() => {
-        markPending()
-        onNavigate?.()
-      }}
+      onNavigate={markPending}
       className={cn(
-        "inline-flex min-h-11 items-center rounded-[var(--radius-s)] px-[var(--space-m)] py-[var(--space-xs)] text-[length:var(--size-s)] leading-[var(--line-s)] font-medium transition-colors duration-[var(--motion-duration)] ease-[var(--motion-easing)]",
+        "inline-flex min-h-11 shrink-0 items-center rounded-[var(--radius-m)] px-[var(--space-l)] text-sm font-medium transition-colors duration-[var(--motion-duration)] ease-[var(--motion-easing)]",
         isActive || isPendingTarget
-          ? "bg-navigation-active text-navigation-active-foreground"
-          : "text-muted-foreground hover:bg-muted hover:text-foreground",
-        isPendingTarget && "animate-pulse",
-        className,
+          ? "bg-foreground text-background"
+          : "text-foreground ring-1 ring-border ring-inset hover:bg-muted",
       )}
     >
-      <NavLinkLabel label={label} />
+      <NavLinkLabel label={page.label} />
     </Link>
   )
 }
@@ -314,15 +301,15 @@ function MobileTabBar() {
             </SheetTitle>
           </SheetHeader>
           <nav aria-label="Más secciones" className="flex flex-col gap-[var(--space-l)]">
-            {moreGroups.map((group) => {
-              const showInstall = group.title === "Datos y app" && install.method !== null
+            {moreSections.map((group) => {
+              const showInstall = group.label === "Aprender" && install.method !== null
               return (
-                <section key={group.title} className="flex flex-col gap-[var(--space-xs)]">
+                <section key={group.label} className="flex flex-col gap-[var(--space-xs)]">
                   <h2 className="text-[length:var(--size-s)] leading-[var(--line-s)] font-semibold text-muted-foreground">
-                    {group.title}
+                    {group.label}
                   </h2>
                   <div className="more-group overflow-hidden rounded-[var(--radius-l)] bg-muted">
-                    {group.items.map((item) => (
+                    {group.pages.map((item) => (
                       <MoreLink
                         key={item.href}
                         href={item.href}
@@ -353,24 +340,68 @@ function MobileTabBar() {
   )
 }
 
-export function SiteNav() {
-  return (
-    <>
-      {/* Desktop: enlaces horizontales. Also the server-rendered link list
-          crawlers follow on every viewport (hidden with CSS below md). */}
-      <nav aria-label="Secciones" className="hidden flex-wrap gap-2 md:flex">
-        {links.map((link) => (
-          <NavLink
-            key={link.href}
-            href={link.href}
-            label={link.label}
-            match={"match" in link ? link.match : undefined}
-          />
-        ))}
-      </nav>
+export function SiteHeader() {
+  const pathname = usePathname() ?? "/"
+  const [searchOpen, setSearchOpen] = useState(false)
+  const { isPendingTarget, markPending } = usePendingNav("/portfolio")
+  const portfolioActive = matchesAnyNavHref(pathname, sectionMatches(PORTFOLIO_SECTION))
+  // The home page opens with its own, larger search.
+  const isHome = pathname === "/"
 
-      {/* Mobile: barra de pestañas fija abajo */}
-      <MobileTabBar />
-    </>
+  useEffect(() => {
+    setSearchOpen(false)
+  }, [pathname])
+
+  return (
+    <header className="border-b border-border print:hidden">
+      <div className="site-container flex h-15 items-center gap-[var(--space-xl)] md:h-17">
+        <Link href="/" className="inline-flex min-h-11 items-center text-[21px] font-semibold tracking-[-0.02em]">
+          cedears<span className="text-gui-1">.com</span>
+        </Link>
+        <nav aria-label="Secciones" className="hidden gap-[var(--space-xl)] md:flex">
+          {SITE_SECTIONS.map((s) => (
+            <SectionLink key={s.href} section={s} />
+          ))}
+        </nav>
+        <div className="ml-auto flex items-center gap-[var(--space-l)]">
+          {isHome ? null : (
+            <>
+              <SiteSearch className="hidden w-64 lg:block" />
+              <button
+                type="button"
+                aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar CEDEAR"}
+                aria-expanded={searchOpen}
+                onClick={() => setSearchOpen((value) => !value)}
+                className="-mr-3 inline-flex size-11 items-center justify-center rounded-[var(--radius-m)] md:mr-0 lg:hidden"
+              >
+                {searchOpen ? <XIcon className="size-5" /> : <SearchIcon className="size-5" />}
+              </button>
+            </>
+          )}
+          <Link
+            href="/portfolio"
+            prefetch={true}
+            aria-current={portfolioActive ? "true" : undefined}
+            aria-busy={isPendingTarget || undefined}
+            onNavigate={markPending}
+            className={cn(
+              "hidden h-11 items-center rounded-[var(--radius-m)] px-[var(--space-l)] text-sm font-semibold transition-colors duration-[var(--motion-duration)] ease-[var(--motion-easing)] md:inline-flex",
+              portfolioActive || isPendingTarget
+                ? "bg-foreground text-background"
+                : "ring-1 ring-foreground ring-inset hover:bg-muted",
+            )}
+          >
+            Mi cartera
+          </Link>
+        </div>
+      </div>
+      {searchOpen && !isHome ? (
+        <div className="site-container pb-[var(--space-m)] lg:hidden">
+          <SiteSearch autoFocus onNavigate={() => setSearchOpen(false)} />
+        </div>
+      ) : null}
+    </header>
   )
 }
+
+export { MobileTabBar, SectionPages }

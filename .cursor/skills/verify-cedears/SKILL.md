@@ -73,9 +73,9 @@ node scripts/verify-cedears.mjs --mode workers --port 8787 --artifact-dir /opt/c
 
 **Feature recipes:** read [features/README.md](./features/README.md) and the linked feature file before interactive checks. Prefer Playwright (bundled via `playwright` devDependency) with ARIA roles:
 
-- Search: `getByRole('searchbox', { name: 'Buscar CEDEARs' })`
-- Market filter: `getByRole('combobox', { name: 'Filtrar por mercado' })`
-- Cedear row link: `getByRole('link', { name: /Ver detalle de / })`
+- Search: `getByRole('combobox', { name: 'Buscar CEDEARs' })` (sugerencias en `getByRole('listbox')`
+- Market filter: `getByRole('combobox', { name: 'Filtrar por mercado' })` after clicking **Filtrar**
+- Cedear row link: `locator('.listing-table tbody a[href^="/cedear/"]')`
 - Main nav: desktop `getByRole('navigation', { name: 'Secciones' })`; mobile `getByRole('navigation', { name: 'Secciones principales' })` — see [features/site-nav.md](./features/site-nav.md).
 
 **Unit tests (logic only, no browser):**

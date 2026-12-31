@@ -41,7 +41,7 @@ export function CedearNews({
         id="cedear-news-heading"
         className="text-[length:var(--size-l)] leading-[var(--line-l)] font-semibold tracking-[var(--letter-spacing-l)]"
       >
-        Noticias
+        Noticias, en inglés
       </h2>
 
       {items.length === 0 ? (

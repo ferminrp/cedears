@@ -148,6 +148,8 @@
   --radius-full: 9999px;
   --font-heading: var(--font-ui);
   --font-sans: var(--font-ui);
+  /* Figures use the site font with tabular-nums; code keeps a real mono (base layer). */
+  --font-mono: var(--font-ui);
   --font-brand: var(--font-brand);
   --font-editorial: var(--font-editorial);
   --font-data: var(--font-data);
@@ -194,7 +196,7 @@
   --theme-icon-family: Lucide;
   --theme-icon-style: outlined;
   --toolbar-divider-bleed: 0;
-  --focus-ring-outline: 2px solid #fc032d;
+  --focus-ring-outline: 2px solid #1746d1;
   --icon-stroke-width: 2;
   --icon-light-display: none;
   --icon-regular-display: inline;
@@ -214,17 +216,17 @@
   --motion-large-iterations: infinite;
   --motion-popup-scale: 0.96;
   --motion-press-distance: 1px;
-  --option-badge-background: #e5e7eb;
-  --option-badge-foreground: #000000;
-  --navigation-active-foreground: #000000;
-  --emphasis-chart-fill: #fc032d33;
+  --option-badge-background: #dfe3ea;
+  --option-badge-foreground: #0c1424;
+  --navigation-active-foreground: #0c1424;
+  --emphasis-chart-fill: #1746d133;
   --emphasis-balance-background: #c8ced5;
-  --emphasis-rewards-background: #f3f4f6;
-  --emphasis-icon-background: #f3f4f6;
-  --emphasis-icon-foreground: #000000;
-  --emphasis-type-background: #f3f4f6;
-  --emphasis-type-foreground: #000000;
-  --navigation-active-background: #e5e7eb;
+  --emphasis-rewards-background: #f3f5f9;
+  --emphasis-icon-background: #f3f5f9;
+  --emphasis-icon-foreground: #0c1424;
+  --emphasis-type-background: #f3f5f9;
+  --emphasis-type-foreground: #0c1424;
+  --navigation-active-background: #f3f5f9;
   --surface-raised-image: none;
   --surface-raised-shadow: 0 0 0 0 transparent;
   --surface-recessed-image: none;
@@ -237,27 +239,27 @@
   --space-l: 17px;
   --space-xl: 22px;
   --space-xxl: 34px;
-  --size-xxs: 9px;
-  --line-xxs: 12px;
+  --size-xxs: 11px;
+  --line-xxs: 14px;
   --letter-spacing-xxs: 0em;
-  --size-xs: 11px;
-  --line-xs: 14px;
+  --size-xs: 12px;
+  --line-xs: 16px;
   --letter-spacing-xs: 0em;
-  --size-s: 12px;
-  --line-s: 18px;
+  --size-s: 14px;
+  --line-s: 21px;
   --letter-spacing-s: 0em;
-  --size-m: 14px;
-  --line-m: 21px;
+  --size-m: 16px;
+  --line-m: 24px;
   --letter-spacing-m: 0em;
-  --size-l: 21px;
-  --line-l: 28px;
-  --letter-spacing-l: 0em;
-  --size-xl: 32px;
-  --line-xl: 35px;
-  --letter-spacing-xl: 0em;
-  --size-xxl: 42px;
-  --line-xxl: 46px;
-  --letter-spacing-xxl: 0em;
+  --size-l: 22px;
+  --line-l: 29px;
+  --letter-spacing-l: -0.01em;
+  --size-xl: 34px;
+  --line-xl: 39px;
+  --letter-spacing-xl: -0.02em;
+  --size-xxl: 48px;
+  --line-xxl: 52px;
+  --letter-spacing-xxl: -0.02em;
   --radius-zero: 0px;
   --radius-xs: 2px;
   --radius-s: 5px;
@@ -270,7 +272,7 @@
   --border-s: 0px;
   --border-m: 0px;
   --border-l: 0px;
-  --border-default-color: #e5e7eb33;
+  --border-default-color: #dfe3ea33;
   --border-shadow-none: 0 0 0 0 transparent;
   --border-shadow-s: 0 0 0 0 transparent;
   --border-shadow-m: 0 0 0 0 transparent;
@@ -292,63 +294,63 @@
   --weight-data-medium: 500;
   --weight-data-heavy: 600;
   --color-none: transparent;
-  --gui-color-1: #fc032d;
-  --gui-color-1-transparent: #fc032d33;
-  --gui-color-2: #ffc5ce;
-  --gui-color-2-transparent: #ffc5ce33;
+  --gui-color-1: #1746d1;
+  --gui-color-1-transparent: #1746d133;
+  --gui-color-2: #c9d5fb;
+  --gui-color-2-transparent: #c9d5fb33;
   --gui-color-3: #153d85;
   --gui-color-3-transparent: #153d8533;
   --gui-color-4: #ffd7ad;
   --gui-color-4-transparent: #ffd7ad33;
   --neutral-1: #ffffff;
   --neutral-1-transparent: #ffffff33;
-  --neutral-2: #fbfbfc;
-  --neutral-2-transparent: #fbfbfc33;
-  --neutral-3: #f3f4f6;
-  --neutral-3-transparent: #f3f4f633;
-  --neutral-4: #e5e7eb;
-  --neutral-4-transparent: #e5e7eb33;
-  --neutral-5: #c8ced5;
-  --neutral-5-transparent: #c8ced533;
-  --neutral-6: #9ca2a9;
+  --neutral-2: #ffffff;
+  --neutral-2-transparent: #ffffff33;
+  --neutral-3: #f3f5f9;
+  --neutral-3-transparent: #f3f5f933;
+  --neutral-4: #dfe3ea;
+  --neutral-4-transparent: #dfe3ea33;
+  --neutral-5: #c5ccd8;
+  --neutral-5-transparent: #c5ccd833;
+  --neutral-6: #949eae;
   --neutral-6-transparent: #9ca2a933;
-  --neutral-7: #787e84;
+  --neutral-7: #6d788a;
   --neutral-7-transparent: #787e8433;
-  --neutral-8: #51565c;
+  --neutral-8: #566072;
   --neutral-8-transparent: #51565c33;
-  --neutral-9: #2f3439;
+  --neutral-9: #28334a;
   --neutral-9-transparent: #2f343933;
-  --neutral-10: #000000;
-  --neutral-10-transparent: #00000033;
-  --success: #00906c;
-  --success-transparent: #00906c33;
+  --neutral-10: #0c1424;
+  --neutral-10-transparent: #0c142433;
+  --success: #0a7a55;
+  --success-transparent: #0a7a5533;
   --warning: #ffea00;
   --warning-transparent: #ffea0033;
-  --error: #fc032d;
-  --error-transparent: #fc032d33;
-  --positive-text: #007a5c;
-  --negative-text: #d4001f;
+  --error: #c22a34;
+  --error-transparent: #c22a3433;
+  --positive-text: #0a7a55;
+  --negative-text: #c22a34;
   --shadow-none: none;
   --shadow-s: 0px 2px 4px 0px #00000000;
   --shadow-m: 0px 2px 6px 0px #0000000d, 0px 8px 24px 0px #00000013;
   --shadow-l: 0px 16px 48px 0px #00000000;
   --cte-canvas: #ffffff;
-  --cte-surface: #fbfbfc;
-  --cte-surface-muted: #f3f4f6;
-  --cte-text: #000000;
-  --cte-text-muted: #6a7075;
-  --cte-border: #e5e7eb33;
-  --cte-accent: #fc032d;
-  --cte-accent-text: #fbfbfc;
-  --cte-danger: #fc032d;
-  --cte-focus: #fc032d;
+  --cte-surface: #ffffff;
+  --cte-surface-muted: #f3f5f9;
+  --cte-text: #0c1424;
+  --cte-text-muted: #566072;
+  --cte-border: #dfe3ea33;
+  --cte-accent: #1746d1;
+  --cte-accent-text: #ffffff;
+  --cte-danger: #c22a34;
+  --cte-focus: #1746d1;
   --cte-font: "Timeless Grotesk", "Timeless Grotesk Fallback", sans-serif;
-  --cte-font-size: 12px;
+  --cte-font-size: 14px;
   --cte-font-weight: 400;
-  --cte-line-height: 18px;
+  --cte-line-height: 21px;
   --cte-letter-spacing: 0em;
-  --cte-detail-font-size: 11px;
-  --cte-detail-line-height: 14px;
+  --cte-detail-font-size: 12px;
+  --cte-detail-line-height: 16px;
   --cte-detail-letter-spacing: 0em;
 
   /* shadcn semantic aliases → Untitled */
@@ -389,65 +391,66 @@
 
 .dark {
   color-scheme: dark;
-  --option-badge-background: #393e43;
+  --focus-ring-outline: 2px solid #7f9dff;
+  --option-badge-background: #2a3342;
   --option-badge-foreground: #ffffff;
   --navigation-active-foreground: #ffffff;
-  --emphasis-chart-fill: #fc032d33;
-  --emphasis-balance-background: #52575d;
-  --emphasis-rewards-background: #272b31;
-  --emphasis-icon-background: #272b31;
+  --emphasis-chart-fill: #7f9dff33;
+  --emphasis-balance-background: #3d485a;
+  --emphasis-rewards-background: #1b2330;
+  --emphasis-icon-background: #1b2330;
   --emphasis-icon-foreground: #ffffff;
-  --emphasis-type-background: #272b31;
+  --emphasis-type-background: #1b2330;
   --emphasis-type-foreground: #ffffff;
-  --navigation-active-background: #393e43;
-  --border-default-color: #393e4333;
-  --gui-color-1: #fc032d;
-  --gui-color-1-transparent: #fc032d33;
-  --gui-color-2: #ffc5ce;
-  --gui-color-2-transparent: #ffc5ce33;
+  --navigation-active-background: #1b2330;
+  --border-default-color: #2a334233;
+  --gui-color-1: #7f9dff;
+  --gui-color-1-transparent: #7f9dff33;
+  --gui-color-2: #2c3a66;
+  --gui-color-2-transparent: #2c3a6633;
   --gui-color-3: #153d85;
   --gui-color-3-transparent: #153d8533;
   --gui-color-4: #ffd7ad;
   --gui-color-4-transparent: #ffd7ad33;
-  --neutral-1: #000000;
-  --neutral-1-transparent: #00000033;
-  --neutral-2: #1c2026;
-  --neutral-2-transparent: #1c202633;
-  --neutral-3: #272b31;
-  --neutral-3-transparent: #272b3133;
-  --neutral-4: #393e43;
-  --neutral-4-transparent: #393e4333;
-  --neutral-5: #52575d;
-  --neutral-5-transparent: #52575d33;
-  --neutral-6: #7e848a;
+  --neutral-1: #0b0f17;
+  --neutral-1-transparent: #0b0f1733;
+  --neutral-2: #141a24;
+  --neutral-2-transparent: #141a2433;
+  --neutral-3: #1b2330;
+  --neutral-3-transparent: #1b233033;
+  --neutral-4: #2a3342;
+  --neutral-4-transparent: #2a334233;
+  --neutral-5: #3d485a;
+  --neutral-5-transparent: #3d485a33;
+  --neutral-6: #76839a;
   --neutral-6-transparent: #7e848a33;
-  --neutral-7: #a6acb3;
+  --neutral-7: #9aa6b8;
   --neutral-7-transparent: #a6acb333;
-  --neutral-8: #cad0d7;
+  --neutral-8: #c4cddb;
   --neutral-8-transparent: #cad0d733;
-  --neutral-9: #f3f4f6;
+  --neutral-9: #e3e8f0;
   --neutral-9-transparent: #f3f4f633;
-  --neutral-10: #ffffff;
+  --neutral-10: #f2f5fa;
   --neutral-10-transparent: #ffffff33;
-  --success: #00906c;
-  --success-transparent: #00906c33;
+  --success: #3fbf8f;
+  --success-transparent: #3fbf8f33;
   --warning: #ffea00;
   --warning-transparent: #ffea0033;
-  --error: #fc032d;
-  --error-transparent: #fc032d33;
+  --error: #ff7b82;
+  --error-transparent: #ff7b8233;
   --shadow-s: 0px 2px 4px 0px #00000000;
   --shadow-m: 0px 2px 6px 0px #0000000d, 0px 8px 24px 0px #00000013;
   --shadow-l: 0px 16px 48px 0px #00000000;
-  --cte-canvas: #000000;
-  --cte-surface: #1c2026;
-  --cte-surface-muted: #272b31;
-  --cte-text: #ffffff;
-  --cte-text-muted: #a6acb3;
-  --cte-border: #393e4333;
-  --cte-accent: #fc032d;
-  --cte-accent-text: #1c2026;
-  --cte-danger: #fc032d;
-  --cte-focus: #fc032d;
+  --cte-canvas: #0b0f17;
+  --cte-surface: #141a24;
+  --cte-surface-muted: #1b2330;
+  --cte-text: #f2f5fa;
+  --cte-text-muted: #9aa6b8;
+  --cte-border: #2a334233;
+  --cte-accent: #7f9dff;
+  --cte-accent-text: #0b0f17;
+  --cte-danger: #ff7b82;
+  --cte-focus: #7f9dff;
   --positive-text: var(--success);
   --negative-text: var(--error);
 
@@ -489,65 +492,66 @@
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
     color-scheme: dark;
-    --option-badge-background: #393e43;
+  --focus-ring-outline: 2px solid #7f9dff;
+    --option-badge-background: #2a3342;
     --option-badge-foreground: #ffffff;
     --navigation-active-foreground: #ffffff;
-    --emphasis-chart-fill: #fc032d33;
-    --emphasis-balance-background: #52575d;
-    --emphasis-rewards-background: #272b31;
-    --emphasis-icon-background: #272b31;
+    --emphasis-chart-fill: #7f9dff33;
+    --emphasis-balance-background: #3d485a;
+    --emphasis-rewards-background: #1b2330;
+    --emphasis-icon-background: #1b2330;
     --emphasis-icon-foreground: #ffffff;
-    --emphasis-type-background: #272b31;
+    --emphasis-type-background: #1b2330;
     --emphasis-type-foreground: #ffffff;
-    --navigation-active-background: #393e43;
-    --border-default-color: #393e4333;
-    --gui-color-1: #fc032d;
-    --gui-color-1-transparent: #fc032d33;
-    --gui-color-2: #ffc5ce;
-    --gui-color-2-transparent: #ffc5ce33;
+    --navigation-active-background: #1b2330;
+    --border-default-color: #2a334233;
+    --gui-color-1: #7f9dff;
+    --gui-color-1-transparent: #7f9dff33;
+    --gui-color-2: #2c3a66;
+    --gui-color-2-transparent: #2c3a6633;
     --gui-color-3: #153d85;
     --gui-color-3-transparent: #153d8533;
     --gui-color-4: #ffd7ad;
     --gui-color-4-transparent: #ffd7ad33;
-    --neutral-1: #000000;
-    --neutral-1-transparent: #00000033;
-    --neutral-2: #1c2026;
-    --neutral-2-transparent: #1c202633;
-    --neutral-3: #272b31;
-    --neutral-3-transparent: #272b3133;
-    --neutral-4: #393e43;
-    --neutral-4-transparent: #393e4333;
-    --neutral-5: #52575d;
-    --neutral-5-transparent: #52575d33;
-    --neutral-6: #7e848a;
+    --neutral-1: #0b0f17;
+    --neutral-1-transparent: #0b0f1733;
+    --neutral-2: #141a24;
+    --neutral-2-transparent: #141a2433;
+    --neutral-3: #1b2330;
+    --neutral-3-transparent: #1b233033;
+    --neutral-4: #2a3342;
+    --neutral-4-transparent: #2a334233;
+    --neutral-5: #3d485a;
+    --neutral-5-transparent: #3d485a33;
+    --neutral-6: #76839a;
     --neutral-6-transparent: #7e848a33;
-    --neutral-7: #a6acb3;
+    --neutral-7: #9aa6b8;
     --neutral-7-transparent: #a6acb333;
-    --neutral-8: #cad0d7;
+    --neutral-8: #c4cddb;
     --neutral-8-transparent: #cad0d733;
-    --neutral-9: #f3f4f6;
+    --neutral-9: #e3e8f0;
     --neutral-9-transparent: #f3f4f633;
-    --neutral-10: #ffffff;
+    --neutral-10: #f2f5fa;
     --neutral-10-transparent: #ffffff33;
-    --success: #00906c;
-    --success-transparent: #00906c33;
+    --success: #3fbf8f;
+    --success-transparent: #3fbf8f33;
     --warning: #ffea00;
     --warning-transparent: #ffea0033;
-    --error: #fc032d;
-    --error-transparent: #fc032d33;
+    --error: #ff7b82;
+    --error-transparent: #ff7b8233;
     --shadow-s: 0px 2px 4px 0px #00000000;
     --shadow-m: 0px 2px 6px 0px #0000000d, 0px 8px 24px 0px #00000013;
     --shadow-l: 0px 16px 48px 0px #00000000;
-    --cte-canvas: #000000;
-    --cte-surface: #1c2026;
-    --cte-surface-muted: #272b31;
-    --cte-text: #ffffff;
-    --cte-text-muted: #a6acb3;
-    --cte-border: #393e4333;
-    --cte-accent: #fc032d;
-    --cte-accent-text: #1c2026;
-    --cte-danger: #fc032d;
-    --cte-focus: #fc032d;
+    --cte-canvas: #0b0f17;
+    --cte-surface: #141a24;
+    --cte-surface-muted: #1b2330;
+    --cte-text: #f2f5fa;
+    --cte-text-muted: #9aa6b8;
+    --cte-border: #2a334233;
+    --cte-accent: #7f9dff;
+    --cte-accent-text: #0b0f17;
+    --cte-danger: #ff7b82;
+    --cte-focus: #7f9dff;
     --positive-text: var(--success);
     --negative-text: var(--error);
 
@@ -602,6 +606,12 @@
   html {
     font-family: var(--font-ui);
   }
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
   :focus-visible {
     outline: var(--focus-ring-outline);
     outline-offset: 2px;
@@ -610,57 +620,55 @@
 
 /* Compact SSR markup for home CEDEAR table (same visuals, shorter HTML). */
 @layer components {
-  .ch-wrap {
-    @apply max-w-full overflow-x-auto rounded-[var(--radius-m)] border border-border;
+  /* One page width for header, body and footer. */
+  .site-container {
+    @apply mx-auto w-full max-w-6xl;
+    padding-inline: max(
+      var(--space-l),
+      env(safe-area-inset-left, 0px),
+      env(safe-area-inset-right, 0px)
+    );
   }
-  .ch-cap {
-    @apply border-b border-border bg-muted/40 px-4 py-2 text-sm text-muted-foreground;
+  .site-body {
+    @apply flex flex-1 flex-col gap-[var(--space-xl)] pt-[var(--space-xl)] md:pt-[var(--space-xxl)];
+    padding-bottom: calc(
+      max(var(--space-xxl), env(safe-area-inset-bottom, 0px)) + var(--bottom-nav-height, 0px)
+    );
   }
-  .ch-table {
-    @apply min-w-[44rem] w-full caption-bottom font-[family-name:var(--font-ui)] text-[length:var(--size-s)] leading-[var(--line-s)];
+  /* Listing and comparison tables: hairlines, right-aligned figures, whole row is the link. */
+  .listing-table {
+    @apply w-full border-collapse text-[15px] leading-6 tabular-nums;
   }
-  /* Targeted by structure (the SSR markup has no thead/tbody classes): before,
-     these rules matched nothing, so the static table had no header fill or row
-     borders and its rows were 1px shorter than the interactive table's, which
-     moved everything below by ~100px when one replaced the other. */
-  .ch-table > thead > tr {
-    @apply border-b border-border bg-muted;
+  .listing-table :is(th, td) {
+    @apply border-b border-border px-2.5 text-right align-middle font-normal whitespace-nowrap;
   }
-  .ch-th {
-    @apply h-auto px-[var(--space-s)] py-[var(--space-s)] text-left align-middle font-medium whitespace-nowrap text-foreground;
+  .listing-table thead th {
+    @apply py-2.5 text-xs font-medium text-muted-foreground;
   }
-  .ch-th-r {
-    @apply text-right;
+  .listing-table tbody :is(th, td) {
+    @apply py-2;
   }
-  .ch-th-pin {
-    @apply w-10 px-1;
+  .listing-table .listing-name {
+    @apply w-full max-w-0 text-left;
   }
-  .ch-table > tbody > tr {
-    @apply border-b border-border bg-card;
+  .listing-table tbody tr {
+    @apply relative;
   }
-  .ch-td {
-    @apply px-[var(--space-s)] py-[var(--space-s)] align-middle whitespace-nowrap;
+  .listing-table .listing-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
   }
-  .ch-td .ch-logo {
-    @apply mr-1.5 inline-block align-middle;
-  }
-  .ch-td-pin {
-    @apply px-1;
-  }
-  .ch-td-r {
-    @apply text-right font-mono tabular-nums;
-  }
-  .ch-td-emp {
-    @apply max-w-52 text-muted-foreground;
-  }
-  .ch-ticker {
-    @apply font-mono font-medium underline-offset-4 hover:underline;
-  }
-  .ch-badge {
-    @apply inline-flex items-center rounded-[var(--radius-s)] border border-transparent bg-secondary px-[var(--space-xs)] py-0.5 text-[length:var(--size-xs)] font-medium text-secondary-foreground;
-  }
-  .ch-logo {
-    @apply size-4 shrink-0 rounded-sm bg-muted object-contain;
+  @media (hover: hover) {
+    .listing-table tbody tr:hover {
+      @apply bg-muted/60;
+    }
+    .listing-table .listing-pin:not([data-pinned], :focus-visible) {
+      opacity: 0;
+    }
+    .listing-table tr:hover .listing-pin {
+      opacity: 1;
+    }
   }
   .ch-az-line {
     @apply min-w-0 text-sm leading-snug;
@@ -764,7 +772,6 @@ label {
 }
 
 /* Wide tables scroll inside their box: keep the gesture from dragging the page sideways. */
-.ch-wrap,
 [data-slot="table-container"] {
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
@@ -886,126 +893,9 @@ input.portfolio-qty-input {
 /* ── end Portfolio mobile ── */
 /* ==========================================================================
    Flujo 1 · Consultar un CEDEAR (phones, < md). Desktop (md+) is untouched.
-   Unlayered on purpose: wins over the table utilities / .ch-* components.
+   Unlayered on purpose: wins over the table utilities.
    ========================================================================== */
 @media (width < 48rem) {
-  /* CEDEAR list (home SSR table .ch-table + interactive .ch-list): each <tr> becomes
-     a two-line row. Same markup on every breakpoint, so the SSR HTML stays one table.
-     Columns: 1 pin · 2 logo+ticker · 3 empresa · 4 mercado · 5 precio · 6 var. % ·
-     7 ratio · 8 ticker original. 1, 4, 7, 8 are hidden here (still in the HTML). */
-  :is(.ch-table, .ch-list) {
-    display: block;
-    width: 100%;
-    min-width: 0;
-  }
-
-  :is(.ch-table, .ch-list) > thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  :is(.ch-table, .ch-list) > tbody {
-    display: block;
-  }
-
-  :is(.ch-table, .ch-list) > tbody > tr {
-    position: relative;
-    display: grid;
-    grid-template-columns: 2rem minmax(0, 1fr) auto;
-    grid-template-rows: auto auto;
-    column-gap: var(--space-m);
-    align-content: center;
-    align-items: center;
-    min-height: 60px;
-    padding: var(--space-s) var(--space-m);
-    border-bottom: 1px solid var(--border);
-  }
-
-  :is(.ch-table, .ch-list) > tbody > tr:last-child {
-    border-bottom: 0;
-  }
-
-  :is(.ch-table, .ch-list) > tbody > tr:active {
-    background-color: var(--muted);
-  }
-
-  :is(.ch-table, .ch-list) > tbody > tr > td {
-    min-width: 0;
-    max-width: none;
-    padding: 0;
-    white-space: nowrap;
-  }
-
-  :is(.ch-table, .ch-list) > tbody > tr > td:is(:nth-child(1), :nth-child(4), :nth-child(7), :nth-child(8)) {
-    display: none;
-  }
-
-  :is(.ch-table, .ch-list) > tbody > tr > td:nth-child(2),
-  :is(.ch-table, .ch-list) > tbody > tr > td:nth-child(2) > span {
-    display: contents;
-  }
-
-  :is(.ch-table, .ch-list) > tbody > tr > td:nth-child(2) img {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    width: 2rem;
-    height: 2rem;
-    margin: 0;
-    border-radius: var(--radius-m);
-  }
-
-  :is(.ch-table, .ch-list) > tbody > tr > td:nth-child(2) a {
-    grid-column: 2;
-    grid-row: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: var(--size-m);
-    line-height: var(--line-m);
-    font-weight: var(--weight-ui-medium);
-  }
-
-  /* The ticker link covers the whole row: one tap target to /cedear/TICKER. */
-  :is(.ch-table, .ch-list) > tbody > tr > td:nth-child(2) a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-
-  /* The row shows the press state instead of dimming only the ticker text. */
-  :is(.ch-table, .ch-list) > tbody > tr > td:nth-child(2) a:active {
-    opacity: 1;
-  }
-
-  :is(.ch-table, .ch-list) > tbody > tr > td:nth-child(3) {
-    grid-column: 2;
-    grid-row: 2;
-    font-size: var(--size-s);
-    line-height: var(--line-s);
-  }
-
-  :is(.ch-table, .ch-list) > tbody > tr > td:nth-child(5) {
-    grid-column: 3;
-    grid-row: 1;
-    font-size: var(--size-m);
-    line-height: var(--line-m);
-    font-weight: var(--weight-ui-medium);
-    text-align: right;
-  }
-
-  :is(.ch-table, .ch-list) > tbody > tr > td:nth-child(6) {
-    grid-column: 3;
-    grid-row: 2;
-    font-size: var(--size-s);
-    line-height: var(--line-s);
-    text-align: right;
-  }
-
-  /* Filter chips: one horizontally scrollable row. */
   /* Category tables (/categoria/[label]): the ticker link covers the whole row. */
   [data-category-theme-table] > tbody > tr {
     position: relative;

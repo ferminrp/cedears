@@ -46,12 +46,12 @@ function analyzeHtml(html) {
   const scriptBytes = Buffer.byteLength(scripts.join(""), "utf8")
   const staticBytes = Buffer.byteLength(staticHtml, "utf8")
 
-  const azStart = staticHtml.indexOf("indice-az-titulo")
+  const azStart = staticHtml.indexOf('id="indice-az"')
   const azEnd = staticHtml.indexOf("sobre-cedears")
   const azSection =
     azStart >= 0 && azEnd > azStart ? staticHtml.slice(azStart, azEnd) : ""
 
-  const tableStart = staticHtml.indexOf("cedears-home-static-table")
+  const tableStart = staticHtml.indexOf("listing-table")
   const tableEnd = azStart > 0 ? azStart : staticHtml.length
   const tableSection =
     tableStart >= 0 ? staticHtml.slice(tableStart, tableEnd) : ""
@@ -76,8 +76,7 @@ function analyzeHtml(html) {
       azIndexSectionBytes: Buffer.byteLength(azSection, "utf8"),
       rscCedearPayloadBytes: rscPayloadBytes,
     },
-    tableRowAriaLabels: (staticHtml.match(/aria-label="Ver detalle de /g) ?? [])
-      .length,
+    tableRows: (tableSection.match(/<tr/g) ?? []).length,
     cedearHrefCount: (html.match(/href="\/cedear\//g) ?? []).length,
     serializedFieldHits: {
       usPriceInScripts: scripts.join("").split("usPrice").length - 1,

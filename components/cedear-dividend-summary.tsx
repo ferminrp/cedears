@@ -2,9 +2,7 @@ import Link from "next/link"
 import { ratioOperation } from "@/lib/cedears"
 import {
   formatEstimatedCedearUsd,
-  formatFrequencyShort,
   formatShortDividendDate,
-  formatUnderlyingYieldPercent,
 } from "@/lib/dividend-display"
 import { estimatedAnnualUsdPerCedear } from "@/lib/dividends-shared"
 import type { UnderlyingDividends } from "@/lib/underlying-dividends"
@@ -47,7 +45,7 @@ export function CedearDividendSummary({
   return (
     <div>
       <p className="text-sm text-muted-foreground">
-        Yield y fechas del subyacente vía Yahoo Finance.{" "}
+        Fechas de la acción según Yahoo Finance.{" "}
         <Link href="/dividendos" className="underline underline-offset-4">
           Ver calendario de dividendos
         </Link>
@@ -55,15 +53,7 @@ export function CedearDividendSummary({
       </p>
       <div className="mt-4">
         <DetailRow
-          label="Yield (USD)"
-          value={formatUnderlyingYieldPercent(dividends.yield)}
-        />
-        <DetailRow
-          label="Frecuencia (estimada)"
-          value={formatFrequencyShort(dividends.frequency)}
-        />
-        <DetailRow
-          label="Próxima ex-date"
+          label="Próxima fecha ex-dividendo"
           value={formatShortDividendDate(dividends.exDate, referenceDateIso)}
         />
         <DetailRow

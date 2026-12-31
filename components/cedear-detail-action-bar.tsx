@@ -28,7 +28,7 @@ export function CedearDetailActionBar({ ticker }: { ticker: string }) {
           })}
         >
           <PlusIcon data-icon="inline-start" aria-hidden />
-          Agregar al portfolio
+          Agregar a mi cartera
         </Link>
       </div>
     </>

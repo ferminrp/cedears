@@ -1,13 +1,13 @@
 # Site navigation (Secciones)
 
-The header exposes primary routes under `nav` **Secciones** on desktop (`md+`). Below `md`, a fixed **bottom tab bar** (`nav` **Secciones principales**) replaces the former hamburger + side sheet: Listado, Portfolio, Dólar, Calcular, and **Más** (bottom sheet with grouped links and optional **Instalar la app**). Client navigations keep the current page visible until the next route commits; a thin progress indicator appears only when a transition takes longer than ~150ms.
+The header exposes primary routes under `nav` **Secciones** on desktop (`md+`). Below `md`, a fixed **bottom tab bar** (`nav` **Secciones principales**) holds Mercado, Explorar, Cartera, Dólar and **Más** (bottom sheet with grouped links and optional **Instalar la app**). Client navigations keep the current page visible until the next route commits; a thin progress indicator appears only when a transition takes longer than ~150ms.
 
 ## Sub-features
 
-- `nav-links-desktop` — Listado, **Nuevos**, Portfolio, Categorías, Ratios, Herramientas, ALyCs, Dólar MEP, Dólar cable, Earnings, Dividendos (`components/site-nav.tsx`, `hidden md:flex`). **Categorías** uses `aria-current="page"` on `/categorias` and on `/categoria/{slug}` (`CATEGORIAS_NAV_MATCH` in `lib/site-nav-active.ts`).
-- `nav-tab-bar-mobile` — Five tabs at the bottom: Listado (also active on `/cedear/*`), Portfolio, Dólar (`/dolar-mep` + `/dolar-cable`), Calcular (`/herramientas` + `/ratios`), **Más** button opening a bottom sheet (`aria-label="Secciones principales"`).
-- `nav-mas-sheet` — Sheet title **Más**; nested `nav` **Más secciones** with grouped links (Explorar includes **Nuevos** + Categorías/Ratios/Dividendos; Operar; Datos y app). **Instalar la app** row when the browser exposes an install path.
-- `nav-bottom-offset` — `--bottom-nav-height` is `0px` on `md+`; on mobile it includes the tab bar and `safe-area-inset-bottom`. Main padding, Sonner toasts, detail **Agregar al portfolio** bar, and portfolio sheets stack above it.
+- `nav-links-desktop` — Mercado, Explorar, Calendario, Dólar, Aprender and **Mi cartera**, from `lib/site-sections.ts`. Every page belongs to one section, which gets `aria-current` (`/categoria/*` lights Explorar, `/cedear/*` lights Mercado); its sibling pages show in a sub-menu.
+- `nav-tab-bar-mobile` — Mercado, Explorar, Cartera, Dólar and the **Más** button (`aria-label="Secciones principales"`).
+- `nav-mas-sheet` — Sheet **Más** with the Calendario and Aprender pages, plus **Instalar la app** when available.
+- `nav-bottom-offset` — `--bottom-nav-height` is `0px` on `md+`; on mobile it includes the tab bar and `safe-area-inset-bottom`. Main padding, Sonner toasts, detail **Agregar a mi cartera** bar, and portfolio sheets stack above it.
 - `nav-touch-targets` — Desktop links use `min-h-11` (44px). Mobile tabs use `min-h-12` (48px item height inside the bar).
 - `nav-prefetch` — Internal `Link` entries in desktop **Secciones** and mobile tabs use `prefetch={true}`. Inline body links to `/ratios` also prefetch.
 - `nav-csv-no-prefetch` — **Descargar CSV** on `/ratios` and `/dividendos` is a plain `<a download>` so the router does not RSC-prefetch `/ratios.csv` or `/dividendos.csv`.
@@ -21,8 +21,8 @@ The header exposes primary routes under `nav` **Secciones** on desktop (`md+`). 
 ## How to get to it (user POV)
 
 - **Desktop:** use links under **Secciones** in the header.
-- **Mobile:** use the bottom tabs; tap **Más** for Categorías, Ratios, Dividendos, ALyCs, MCP, etc.
-- Click any section link to exercise client navigation (e.g. **Calcular** → `/herramientas`).
+- **Mobile:** use the bottom tabs; tap **Más** for Resultados, Dividendos, Cómo comprar, Comisiones and MCP.
+- Click any section link to exercise client navigation (e.g. **Dólar** → `/dolar-mep`).
 
 ## Driving it with Playwright
 
@@ -32,9 +32,9 @@ Preconditions:
 
 - **Desktop landmarks.** Viewport ≥ 768px: `getByRole('navigation', { name: 'Secciones' })` visible.
 - **Mobile landmarks.** Viewport 390×844: `getByRole('navigation', { name: 'Secciones principales' })` visible; `getByRole('button', { name: 'Más' })` opens dialog/sheet with heading **Más**.
-- **Client nav.** From `/`, mobile `getByRole('link', { name: 'Calcular' }).click()` → URL under `/herramientas` or `/ratios` per tab routing. Desktop: `getByRole('link', { name: 'Ratios' }).click()` → `/ratios`. No full-page skeleton flash; optional progress bar on slow loads.
+- **Client nav.** From `/`, `getByRole('link', { name: 'Explorar' }).click()` → `/categorias`. No full-page skeleton flash.
 - **Touch layout.** Harness clips `nav-desktop-768.png` (header) and `nav-mobile-390.png` (bottom tab bar) and asserts no horizontal overflow at 768px and 390px.
-- **Categorías active state (optional).** On `/categoria/tecnologia`, desktop `getByRole('link', { name: 'Categorías' })` has `aria-current="page"`; mobile open **Más** and assert the Categorías row is marked current when the sheet lists it.
+- **Active section (optional).** On `/categoria/tecnologia`, desktop **Explorar** is marked current. Covered by `tests/site-nav-categorias-wiring.test.ts`.
 - **Skip link (optional a11y).** Tab to **Saltar al contenido**, activate, assert `#main` is focused and shows visible focus ring; `document.querySelectorAll('main')` length is 1.
 
 ## Gotchas

@@ -1059,7 +1059,7 @@ async function captureScreenshots(baseUrl, artifactDir, setBrowser) {
       path: join(artifactDir, "home-desktop.png"),
       fullPage: false,
     })
-    const search = desktop.getByRole("searchbox", { name: "Buscar CEDEARs" })
+    const search = desktop.getByRole("combobox", { name: "Buscar CEDEARs" })
     if (await search.count()) {
       await search.first().focus()
       const outlineWidth = await search.first().evaluate((el) =>

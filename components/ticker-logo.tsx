@@ -52,7 +52,7 @@ export function TickerLogo({
         width={32}
         height={32}
         className={cn(
-          "absolute inset-0 size-full rounded-[inherit] bg-muted object-contain",
+          "absolute inset-0 size-full rounded-[inherit] bg-muted object-contain dark:bg-white",
           imageVisible ? "opacity-100" : "opacity-0",
         )}
         loading="lazy"

@@ -1,12 +1,12 @@
 import { ImageResponse } from 'next/og'
 
 /**
- * App mark: black tile, three ascending bars (white, white, brand red #fc032d).
+ * App mark: ink tile, three ascending bars (white, white, brand blue #5b83ff).
  * Geometry comes from the approved mockup's 64px tile; everything scales from it.
  *
  * - `rounded`: tile with rounded corners on a transparent canvas (`purpose: any`, favicon).
- * - `square`: full-bleed black, no transparency (Apple touch icon; iOS rounds it).
- * - `maskable`: full-bleed black with the bars inside the central 80% safe zone.
+ * - `square`: full-bleed ink, no transparency (Apple touch icon; iOS rounds it).
+ * - `maskable`: full-bleed ink with the bars inside the central 80% safe zone.
  *   The bar group spans 26.6% × 25% of the canvas from the centre (corner at
  *   ~36.5% radius), inside the 40% safe-zone circle, so it uses the same geometry.
  */
@@ -22,7 +22,7 @@ const MARK = {
   bars: [
     { height: 14, color: '#ffffff' },
     { height: 24, color: '#ffffff' },
-    { height: 32, color: '#fc032d' },
+    { height: 32, color: '#5b83ff' },
   ],
 } as const
 
@@ -45,7 +45,7 @@ export function PwaIconMark({
         justifyContent: 'center',
         gap: s(MARK.barGap),
         paddingBottom: s(MARK.bottomPadding),
-        background: '#000000',
+        background: '#0c1424',
         borderRadius: variant === 'rounded' ? s(MARK.radius) : 0,
       }}
     >
