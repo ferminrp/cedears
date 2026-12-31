@@ -2,6 +2,7 @@ import { cache } from "react"
 import { unstable_cache } from "next/cache"
 import additionsBundle from "@/data/cedears-additions.json" with { type: "json" }
 import { type Cedear } from "@/lib/cedears"
+import { correctRatio } from "@/lib/ratio-corrections"
 import { mergeCedearBases } from "@/lib/merge-cedear-bases"
 import { cedearYahooSymbol } from "@/lib/cedear-yahoo"
 import { tryLoad } from "@/lib/try-load"
@@ -93,7 +94,7 @@ function parseCedearBase(value: unknown): CedearBase | null {
     Cedears: value.Cedears,
     Name: value.Name,
     Market: value.Market,
-    Ratio: value.Ratio,
+    Ratio: correctRatio(value.Cedears, value.Ratio),
     TickerOriginal: value.TickerOriginal,
     yahooSymbol: parseYahooSymbol(value),
     underlyingCurrency: parseUnderlyingCurrency(value),
@@ -279,7 +280,7 @@ async function loadCedearBasesPayload(): Promise<CedearBase[]> {
 
 const getCedearBasesCached = unstable_cache(
   loadCedearBasesPayload,
-  ["cedear-bases-v2"],
+  ["cedear-bases-v3"],
   { revalidate: 86400 },
 )
 
@@ -342,7 +343,7 @@ async function loadCedearsPayload(): Promise<CedearsPayload> {
 
 const getCedearsPayloadCached = unstable_cache(
   loadCedearsPayload,
-  ["cedears-live-v4"],
+  ["cedears-live-v5"],
   { revalidate: 300 },
 )
 

@@ -1,4 +1,5 @@
 import type { DividendFrequencyLabel } from "@/lib/dividend-display"
+import { matchesSearch } from "@/lib/cedear-search"
 import { parseRatio } from "@/lib/cedears"
 
 export function estimatedAnnualUsdPerCedear(
@@ -46,14 +47,8 @@ export function filterDividendRows(
   rows: CedearDividendRow[],
   query: string,
 ): CedearDividendRow[] {
-  const normalized = query.trim().toLowerCase()
-  if (!normalized) return rows
-  return rows.filter(
-    (row) =>
-      row.cedear.toLowerCase().includes(normalized) ||
-      row.name.toLowerCase().includes(normalized) ||
-      row.tickerOriginal.toLowerCase().includes(normalized),
-  )
+  if (!query.trim()) return rows
+  return rows.filter((row) => matchesSearch({ ...row, ticker: row.cedear }, query))
 }
 
 export function filterDividendRowsByFrequency(

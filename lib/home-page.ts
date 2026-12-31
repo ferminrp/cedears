@@ -12,15 +12,20 @@ export const HOME_PAGE_DESCRIPTION =
 export const HOME_INTRO =
   'En esta página encontrás un listado de CEDEARs (Certificados de Depósito Argentinos) negociados en BYMA: precios en ARS, ratio y variación diaria de los más operados, más un índice A–Z con enlace a cada ticker. Para explorar el universo completo por temática, usá las categorías.'
 
-export function compareCedearsByVolumeDesc(a: Cedear, b: Cedear): number {
-  const va = a.volume ?? 0
-  const vb = b.volume ?? 0
+/** Pesos traded. `volume` alone counts units, which favors cheap CEDEARs. */
+export function tradedValueArs(cedear: Pick<Cedear, 'price' | 'volume'>): number {
+  return (cedear.price ?? 0) * (cedear.volume ?? 0)
+}
+
+export function compareCedearsByTradedValueDesc(a: Cedear, b: Cedear): number {
+  const va = tradedValueArs(a)
+  const vb = tradedValueArs(b)
   if (vb !== va) return vb - va
   return a.Cedears.localeCompare(b.Cedears, 'es')
 }
 
 export function selectHomeTableCedears(cedears: Cedear[]): Cedear[] {
-  return [...cedears].sort(compareCedearsByVolumeDesc).slice(0, HOME_TABLE_LIMIT)
+  return [...cedears].sort(compareCedearsByTradedValueDesc).slice(0, HOME_TABLE_LIMIT)
 }
 
 export type TickerAzGroup = {

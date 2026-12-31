@@ -8,7 +8,7 @@ import {
   ArrowUpIcon,
   SearchIcon,
 } from "lucide-react"
-import { type Cedear, formatArs, parseRatio } from "@/lib/cedears"
+import { type Cedear, formatArs, formatRatio, parseRatio } from "@/lib/cedears"
 import { filterRatiosCedears } from "@/lib/ratios"
 import { logoUrl } from "@/lib/logo"
 import { Button } from "@/components/ui/button"
@@ -315,7 +315,7 @@ export function RatiosTable({ cedears }: { cedears: Cedear[] }) {
                   <TableCell
                     className={`${numericCellClassName} px-[var(--space-xs)] md:px-[var(--space-s)]`}
                   >
-                    {c.Ratio}:1
+                    {formatRatio(c.Ratio)}
                   </TableCell>
                   <TableCell
                     className={`${numericCellClassName} px-[var(--space-xs)] md:px-[var(--space-s)]`}

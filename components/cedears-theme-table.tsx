@@ -12,6 +12,7 @@ import {
   type Cedear,
   formatArs,
   formatPct,
+  formatRatio,
   parseRatio,
   pctClassName,
 } from "@/lib/cedears"
@@ -373,7 +374,7 @@ export function CedearsThemeTable({
                   <TableCell
                     className={`hidden md:table-cell ${numericCellClassName} px-[var(--space-xs)] md:px-[var(--space-s)]`}
                   >
-                    {c.Ratio}:1
+                    {formatRatio(c.Ratio)}
                   </TableCell>
                   <TableCell
                     className={`${numericCellClassName} px-[var(--space-s)] md:px-[var(--space-s)]`}

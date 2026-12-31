@@ -1,4 +1,6 @@
 import detectedAtBundle from "@/data/nuevos-cedears-detected-at.json" with { type: "json" }
+import { formatRatio } from "@/lib/cedears"
+import { correctRatio } from "@/lib/ratio-corrections"
 
 const AR_TIMEZONE = "America/Argentina/Buenos_Aires"
 
@@ -89,7 +91,10 @@ export function getNuevosCedearsDataset(): NuevosCedearsDataset {
 }
 
 export function getNuevosCedearsRows(): NuevoCedearRow[] {
-  return getNuevosCedearsDataset().entries
+  return getNuevosCedearsDataset().entries.map((row) => ({
+    ...row,
+    ratio: correctRatio(row.ticker, row.ratio),
+  }))
 }
 
 export function formatDetectedSince(isoDay: string): string {
@@ -106,7 +111,7 @@ export function formatNuevosRatio(ratio: string): {
   if (!trimmed) {
     return { display: "—", ariaLabel: "Ratio sin informar" }
   }
-  return { display: `${trimmed}:1` }
+  return { display: formatRatio(trimmed) }
 }
 
 export function cutoffIsoDayMonthsAgo(

@@ -84,7 +84,7 @@ function HomeJsonLd({ cedearCount }: { cedearCount: number }) {
 function homeTableCaption() {
   return (
     <>
-      Mostrando los {HOME_TABLE_LIMIT} CEDEARs con mayor volumen en la tabla. El
+      Mostrando los {HOME_TABLE_LIMIT} CEDEARs con mayor monto operado en la tabla. El
       resto del listado está en{' '}
       <Link
         href="/categorias"

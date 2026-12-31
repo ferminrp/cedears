@@ -1,5 +1,6 @@
 import { supportsUsdFairValueMetrics } from "@/lib/cedear-underlying"
-import { type Cedear, parseRatio } from "@/lib/cedears"
+import { type Cedear, parseRatio, ratioCsvValue } from "@/lib/cedears"
+import { cedearSearchFields, matchesSearch } from "@/lib/cedear-search"
 
 const AR_TIMEZONE = "America/Argentina/Buenos_Aires"
 
@@ -34,19 +35,8 @@ export function ratiosMetadataTitle(_fetchedAt?: Date | null): string {
 }
 
 export function filterRatiosCedears(cedears: Cedear[], query: string): Cedear[] {
-  const normalized = query.trim().toLowerCase()
-  if (!normalized) return cedears
-
-  return cedears.filter((c) => {
-    const ticker = c.Cedears.toLowerCase()
-    const name = c.Name.toLowerCase()
-    const underlying = c.TickerOriginal.toLowerCase()
-    return (
-      ticker.includes(normalized) ||
-      name.includes(normalized) ||
-      underlying.includes(normalized)
-    )
-  })
+  if (!query.trim()) return cedears
+  return cedears.filter((c) => matchesSearch(cedearSearchFields(c), query))
 }
 
 export type RatiosCsvRow = {
@@ -69,7 +59,7 @@ export function toRatiosCsv(cedears: Cedear[]): string {
     const row: RatiosCsvRow = {
       ticker: c.Cedears,
       empresa: c.Name,
-      ratio: c.Ratio,
+      ratio: ratioCsvValue(c.Ratio),
       precioArs: c.price !== null ? String(c.price) : "",
     }
     return [row.ticker, row.empresa, row.ratio, row.precioArs]

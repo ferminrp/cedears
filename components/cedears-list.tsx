@@ -21,7 +21,8 @@ import {
   trackSearchTicker,
   trackSelectTicker,
 } from "@/lib/analytics"
-import { type Cedear, toCsv, toMarkdown } from "@/lib/cedears"
+import { type Cedear, formatRatio, toCsv, toMarkdown } from "@/lib/cedears"
+import { cedearSearchFields, rankBySearch } from "@/lib/cedear-search"
 import { selectHomeTableCedears } from "@/lib/home-page"
 import { getUniqueTags } from "@/lib/cedear-tags"
 import { readRecentCedears } from "@/lib/recent-cedears"
@@ -296,16 +297,10 @@ export function CedearsList({
   }
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    return cedears.filter((c) => {
+    return rankBySearch(cedears, query, cedearSearchFields).filter((c) => {
       const matchesMarket = market === ALL_MARKETS || c.Market === market
       const matchesTag = tag === ALL_TAGS || c.tags.includes(tag)
-      const matchesQuery =
-        q === "" ||
-        c.Cedears.toLowerCase().includes(q) ||
-        c.Name.toLowerCase().includes(q) ||
-        c.TickerOriginal.toLowerCase().includes(q)
-      return matchesMarket && matchesTag && matchesQuery
+      return matchesMarket && matchesTag
     })
   }, [cedears, query, market, tag])
 
@@ -674,7 +669,7 @@ export function CedearsList({
                     {formatPctChange(c.pctChange)}
                   </TableCell>
                   <TableCell className={numericCellClassName}>
-                    {c.Ratio}
+                    {formatRatio(c.Ratio)}
                   </TableCell>
                   <TableCell className="text-right font-mono text-muted-foreground">
                     {c.TickerOriginal}

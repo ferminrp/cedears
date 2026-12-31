@@ -1,4 +1,4 @@
-import type { Cedear } from "@/lib/cedears"
+import { type Cedear, formatRatio } from "@/lib/cedears"
 
 export type CedearIdentity = Pick<
   Cedear,
@@ -18,7 +18,7 @@ export function buildCedearDetailTitle(
   paysDividends: boolean,
 ): string {
   const empresa = cedearCompanyLabel(cedear)
-  let title = `CEDEAR de ${empresa} (${cedear.Cedears}): precio hoy, ratio ${cedear.Ratio}:1`
+  let title = `CEDEAR de ${empresa} (${cedear.Cedears}): precio hoy, ratio ${formatRatio(cedear.Ratio)}`
   if (paysDividends) {
     title += " y dividendos"
   }

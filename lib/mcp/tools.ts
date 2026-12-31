@@ -1,4 +1,5 @@
 import { MCP_ROW_COLUMNS, type Cedear, toMcpRow } from "../cedears"
+import { cedearSearchFields, matchesSearch } from "../cedear-search"
 import {
   INTERNAL_ERROR,
   INVALID_PARAMS,
@@ -139,16 +140,6 @@ function parseLimit(value: unknown): number | { error: string } {
   return value
 }
 
-function matchesQuery(cedear: Cedear, query: string): boolean {
-  const q = query.trim().toLowerCase()
-  if (!q) return true
-  return (
-    cedear.Cedears.toLowerCase().includes(q) ||
-    cedear.Name.toLowerCase().includes(q) ||
-    cedear.TickerOriginal.toLowerCase().includes(q)
-  )
-}
-
 function matchesTag(cedear: Cedear, tag: string): boolean {
   const needle = tag.trim().toLowerCase()
   if (!needle) return true
@@ -214,7 +205,7 @@ async function listCedears(args: unknown, deps: McpDeps): Promise<ToolResult> {
   }
 
   const filtered = rows.filter((row) => {
-    if (query && !matchesQuery(row, query)) return false
+    if (query && !matchesSearch(cedearSearchFields(row), query)) return false
     if (tag && !matchesTag(row, tag)) return false
     return true
   })

@@ -5,8 +5,11 @@ import {
   fairUsdPrice,
   formatArs,
   formatPct,
+  formatRatio,
   formatUnderlyingPrice,
   formatUsd,
+  parseRatio,
+  sharesPerCedear,
 } from "@/lib/cedears"
 
 export type CedearFaq = {
@@ -20,6 +23,15 @@ export type CedearFaq = {
 export function buildCedearFaqs(cedear: Cedear): CedearFaq[] {
   const usdFairValue = supportsUsdFairValueMetrics(cedear)
   const fairUsd = fairUsdPrice(cedear)
+  const shares = sharesPerCedear(cedear.Ratio)
+  const equivalenceText =
+    shares !== null
+      ? `1 CEDEAR equivale a ${shares} acciones de ${cedear.TickerOriginal}`
+      : `${parseRatio(cedear.Ratio) ?? cedear.Ratio} CEDEARs equivalen a 1 acción de ${cedear.TickerOriginal}`
+  const fairUsdMethodText =
+    shares !== null
+      ? `se calcula multiplicando el precio de ${cedear.TickerOriginal} por las ${shares} acciones que representa cada CEDEAR`
+      : `se calcula dividiendo el precio de ${cedear.TickerOriginal} por el ratio (${parseRatio(cedear.Ratio) ?? cedear.Ratio})`
   const priceText =
     cedear.price !== null ? formatArs(cedear.price) : "sin cotización disponible"
   const underlyingPriceText =
@@ -42,7 +54,7 @@ export function buildCedearFaqs(cedear: Cedear): CedearFaq[] {
     },
     {
       question: `¿Cuál es el ratio del CEDEAR ${cedear.Cedears}?`,
-      answer: `El CEDEAR ${cedear.Cedears} tiene un ratio de ${cedear.Ratio}:1. Eso significa que ${cedear.Ratio} CEDEARs equivalen a 1 acción de ${cedear.TickerOriginal}.`,
+      answer: `El CEDEAR ${cedear.Cedears} tiene un ratio de ${formatRatio(cedear.Ratio)}. Eso significa que ${equivalenceText}.`,
     },
     {
       question: `¿Cuánto vale el CEDEAR ${cedear.Cedears} hoy?`,
@@ -69,7 +81,7 @@ export function buildCedearFaqs(cedear: Cedear): CedearFaq[] {
   if (usdFairValue) {
     faqs.splice(5, 0, {
       question: `¿Cuál es el precio teórico del CEDEAR ${cedear.Cedears} en dólares?`,
-      answer: `El precio teórico del CEDEAR ${cedear.Cedears} se calcula dividiendo el precio de ${cedear.TickerOriginal} por el ratio (${cedear.Ratio}). Hoy resulta en ${fairUsdText}.`,
+      answer: `El precio teórico del CEDEAR ${cedear.Cedears} ${fairUsdMethodText}. Hoy resulta en ${fairUsdText}.`,
     })
   }
 

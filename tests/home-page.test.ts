@@ -40,6 +40,17 @@ describe('home-page helpers', () => {
     assert.equal(picked[2].Cedears, 'LOW')
   })
 
+  it('selectHomeTableCedears ranks by pesos traded, not units', () => {
+    const cheap = { ...sample('CHEAP', 1000), price: 10 }
+    const pricey = { ...sample('PRICEY', 100), price: 5000 }
+    const noPrice = { ...sample('NOPRICE', 9999), price: null }
+    const picked = selectHomeTableCedears([cheap, noPrice, pricey])
+    assert.deepEqual(
+      picked.map((c) => c.Cedears),
+      ['PRICEY', 'CHEAP', 'NOPRICE'],
+    )
+  })
+
   it(`selectHomeTableCedears caps at ${HOME_TABLE_LIMIT}`, () => {
     const items = Array.from({ length: 120 }, (_, i) =>
       sample(`T${i}`, i),
