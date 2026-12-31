@@ -12,6 +12,7 @@ import {
   toMcpRow,
 } from "../lib/cedears.ts"
 import { estimatedAnnualUsdPerCedear } from "../lib/dividends-shared.ts"
+import { toRatiosCsv } from "../lib/ratios.ts"
 import { correctRatio } from "../lib/ratio-corrections.ts"
 
 const abev: Cedear = {
@@ -67,6 +68,9 @@ describe("ratio direction", () => {
     assert.match(text, /ratio de 1:3\. Eso significa que 1 CEDEAR equivale a 3 acciones de ABEV/)
     assert.doesNotMatch(text, /3 CEDEARs equivalen/)
     assert.equal(toMcpRow(abev).Ratio, "1:3")
-    assert.match(toCsv([abev]), /ABEV,Ambev S\.A\.,NYSE,1:3,/)
+    // Spreadsheets read "1:3" as a time, so CSV keeps a plain number.
+    assert.match(toCsv([abev]), /ABEV,Ambev S\.A\.,NYSE,0\.333333,/)
+    assert.match(toRatiosCsv([abev]), /^ABEV,Ambev S\.A\.,0\.333333,/m)
+    assert.match(toRatiosCsv([{ ...abev, Ratio: "20" }]), /^ABEV,Ambev S\.A\.,20,/m)
   })
 })

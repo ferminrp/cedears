@@ -1,5 +1,5 @@
 import { supportsUsdFairValueMetrics } from "@/lib/cedear-underlying"
-import { type Cedear, parseRatio } from "@/lib/cedears"
+import { type Cedear, parseRatio, ratioCsvValue } from "@/lib/cedears"
 import { cedearSearchFields, matchesSearch } from "@/lib/cedear-search"
 
 const AR_TIMEZONE = "America/Argentina/Buenos_Aires"
@@ -59,7 +59,7 @@ export function toRatiosCsv(cedears: Cedear[]): string {
     const row: RatiosCsvRow = {
       ticker: c.Cedears,
       empresa: c.Name,
-      ratio: c.Ratio,
+      ratio: ratioCsvValue(c.Ratio),
       precioArs: c.price !== null ? String(c.price) : "",
     }
     return [row.ticker, row.empresa, row.ratio, row.precioArs]

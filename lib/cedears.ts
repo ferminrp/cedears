@@ -43,6 +43,12 @@ export function sharesPerCedear(ratio: string): number | null {
   return value !== null && value < 1 ? Math.round(1 / value) : null
 }
 
+/** CEDEARs per share as a plain number: spreadsheets read "1:3" as a time. */
+export function ratioCsvValue(ratio: string): string {
+  const value = parseRatio(ratio)
+  return value === null ? ratio : String(Number(value.toFixed(6)))
+}
+
 /** How the ratio turns a per-share amount into a per-CEDEAR one: "÷ 20" or "× 3". */
 export function ratioOperation(ratio: string): string {
   const shares = sharesPerCedear(ratio)
@@ -226,7 +232,9 @@ function escapeCsv(value: string): string {
 export function toCsv(cedears: Cedear[]): string {
   const header = CSV_COLUMNS.map((c) => escapeCsv(c.label)).join(",")
   const rows = cedears.map((c) =>
-    CSV_COLUMNS.map((col) => escapeCsv(cellValue(c, col.key))).join(","),
+    CSV_COLUMNS.map((col) =>
+      escapeCsv(col.key === "Ratio" ? ratioCsvValue(c.Ratio) : cellValue(c, col.key)),
+    ).join(","),
   )
   return [header, ...rows].join("\n")
 }
