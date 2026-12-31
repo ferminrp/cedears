@@ -17,7 +17,7 @@ import {
   buildTickerAzGroups,
   selectHomeTableCedears,
 } from '@/lib/home-page'
-import { arIsoDay, isBymaRegularSessionOpen, quoteSessionDay } from '@/lib/byma-hours'
+import { arIsoDay, marketStatus, quoteSessionDay } from '@/lib/byma-hours'
 import { getCedearHistorical } from '@/lib/historical'
 import { summarizeImplicitDollar } from '@/lib/implicit-dollar'
 import { summarizeMarket } from '@/lib/market'
@@ -127,13 +127,6 @@ const EVENTS_FROM_TOP = 60
 function dayMonth(isoDay: string): string {
   const [, month, day] = isoDay.split('-')
   return `${day}/${month}`
-}
-
-function marketStatus(sessionDay: string | null): string {
-  if (isBymaRegularSessionOpen() && sessionDay === arIsoDay()) return 'Mercado abierto'
-  if (!sessionDay) return 'Últimos precios disponibles'
-  const [year, month, day] = sessionDay.split('-')
-  return `Mercado cerrado. Cierre del ${day}/${month}/${year}`
 }
 
 const sectionTitleClassName =

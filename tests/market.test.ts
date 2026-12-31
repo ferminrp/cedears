@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 import type { Cedear } from "@/lib/cedears"
-import { quoteSessionDay } from "@/lib/byma-hours"
+import { marketStatus, quoteSessionDay } from "@/lib/byma-hours"
 import { shortCedearName } from "@/lib/cedear-names"
 import {
   fairPriceVerdict,
@@ -157,6 +157,20 @@ describe("upcomingEvents", () => {
         ["2027-01-05", "KO", "Rinde 2,8% anual"],
         ["2027-02-10", "KO", "Fecha estimada"],
       ],
+    )
+  })
+})
+
+describe("marketStatus", () => {
+  const during = new Date("2026-12-31T15:00:00Z")
+  it("never says closed during session hours", () => {
+    assert.equal(marketStatus("2026-12-31", during), "Mercado abierto")
+    assert.equal(marketStatus("2026-12-30", during), "Precios del 30/12/2026")
+  })
+  it("says closed outside session hours", () => {
+    assert.equal(
+      marketStatus("2026-12-31", new Date("2026-12-31T21:00:00Z")),
+      "Mercado cerrado. Cierre del 31/12/2026",
     )
   })
 })

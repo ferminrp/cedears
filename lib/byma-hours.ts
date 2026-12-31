@@ -63,3 +63,15 @@ export function quoteSessionDay(
   const started = weekday !== "Sat" && weekday !== "Sun" && hour >= SESSION_OPEN.hour
   return started ? today : lastBar.date
 }
+
+/**
+ * Market line on the home. During session hours an unchanged price can't tell a
+ * holiday from a quiet open, so it dates the prices without saying it is closed.
+ */
+export function marketStatus(sessionDay: string | null, at: Date = new Date()): string {
+  if (!sessionDay) return "Últimos precios disponibles"
+  const [year, month, day] = sessionDay.split("-")
+  const date = `${day}/${month}/${year}`
+  if (!isBymaRegularSessionOpen(at)) return `Mercado cerrado. Cierre del ${date}`
+  return sessionDay === arIsoDay(at) ? "Mercado abierto" : `Precios del ${date}`
+}
