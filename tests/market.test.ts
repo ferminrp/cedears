@@ -56,6 +56,15 @@ describe("implied dollar", () => {
     assert.equal(referenceCcl(good.slice(0, 4)), null)
   })
 
+  it("drops last-close quotes once enough CEDEARs traded today", () => {
+    const today = Array.from({ length: 5 }, (_, i) => cedear({ Cedears: `T${i}`, price: 1800 }))
+    const stale = ["SPY", "IBIT", "NVDA", "MU", "GOOGL", "META"].map((t) =>
+      cedear({ Cedears: t, volume: 0 }),
+    )
+    assert.equal(referenceCcl([...today, ...stale]), 1800)
+    assert.equal(referenceCcl([...today.slice(0, 1), ...stale]), 1700)
+  })
+
   it("doesn't call cheap what is a stale quote or a wrong ratio", () => {
     assert.equal(gapVsReference(33, 1744), null)
     assert.equal(gapVsReference(null, 1744), null)

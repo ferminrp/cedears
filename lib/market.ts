@@ -34,13 +34,20 @@ export function median(values: readonly number[]): number | null {
   return sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2
 }
 
+/**
+ * Uses today's trades only; the usually liquid CEDEARs, at their last close, stand
+ * in just while there are too few trades to take a median.
+ */
 export function referenceCcl(cedears: readonly Cedear[]): number | null {
-  const rates = cedears
-    .filter((c) => tradedValueArs(c) > 0 || isUsuallyLiquid(c.Cedears))
-    .sort(compareCedearsByTradedValueDesc)
-    .flatMap((c) => impliedCcl(c) ?? [])
-    .slice(0, REFERENCE_SAMPLE)
-  return rates.length >= REFERENCE_MIN ? median(rates) : null
+  const sorted = [...cedears].sort(compareCedearsByTradedValueDesc)
+  const ratesOf = (list: Cedear[]) =>
+    list.flatMap((c) => impliedCcl(c) ?? []).slice(0, REFERENCE_SAMPLE)
+  const today = ratesOf(sorted.filter((c) => tradedValueArs(c) > 0))
+  if (today.length >= REFERENCE_MIN) return median(today)
+  const usual = ratesOf(
+    sorted.filter((c) => tradedValueArs(c) > 0 || isUsuallyLiquid(c.Cedears)),
+  )
+  return usual.length >= REFERENCE_MIN ? median(usual) : null
 }
 
 /** % above (+) or below (−) the reference dollar; null when it can't be trusted. */
