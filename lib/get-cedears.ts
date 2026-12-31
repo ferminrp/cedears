@@ -241,7 +241,9 @@ async function fillMissingUsPrices(cedears: Cedear[]): Promise<Cedear[]> {
   ]
   if (missing.length === 0) return cedears
 
-  const yahooPrices = await getYahooUnderlyingPrices(missing)
+  let yahooPrices = await getYahooUnderlyingPrices(missing)
+  // Nothing at all means the Yahoo session failed, and the result is cached.
+  if (yahooPrices.size === 0) yahooPrices = await getYahooUnderlyingPrices(missing)
   if (yahooPrices.size === 0) return cedears
 
   return cedears.map((c) => {
