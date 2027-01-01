@@ -35,3 +35,4 @@ The helper script `scripts/verify-cedears.mjs` records these in `smoke.json` (in
 
 - When GitHub data is down, JSON may return 500 with `{ "error": "Error al cargar los datos" }`; treat as environment failure, not a passing export check.
 - `NEXT_PUBLIC_SITE_URL` / wrangler `vars` set absolute `<loc>` values; production uses `https://cedears.com`. Canonical tags in HTML follow the same origin (see harness `canonical-smoke.json`).
+- **Ratio encoding (#134):** JSON, Markdown and MCP keep direction-aware strings (`20` or `1:3`). CSV exports (`/cedears.csv`, `/ratios.csv`, filtered home CSV) use `ratioCsvValue` — a plain CEDEARs-per-share number (`0.333333` for `1:3`) so spreadsheets do not treat `1:3` as a time. Consumers that parse Ratio as a number must handle both shapes.

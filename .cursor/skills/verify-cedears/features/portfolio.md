@@ -1,6 +1,6 @@
-# Portfolio
+# Portfolio (Mi cartera)
 
-The portfolio page tracks nominal holdings in browser storage. **Desktop (`md+`)** keeps the searchable full CEDEAR table with per-row quantity inputs. **Mobile** shows a summary, inline allocation bar, and holdings list only; **Agregar CEDEAR** opens a bottom sheet (search → quantity stepper → Guardar / Quitar). Deep link **`/portfolio?agregar=TICKER`** opens add/edit for that ticker (from the detail **Agregar al portfolio** bar on mobile or row focus on desktop).
+The portfolio page tracks nominal holdings in browser storage. **Desktop (`md+`)** keeps the searchable full CEDEAR table with per-row quantity inputs. **Mobile** shows a summary, inline allocation bar, and holdings list only; **Agregar CEDEAR** opens a bottom sheet (search → quantity stepper → Guardar / Quitar). Deep link **`/portfolio?agregar=TICKER`** opens add/edit for that ticker (from the detail **Agregar a mi cartera** bar on mobile or row focus on desktop).
 
 ## Sub-features
 
@@ -12,9 +12,10 @@ The portfolio page tracks nominal holdings in browser storage. **Desktop (`md+`)
 
 ## How to get to it (user POV)
 
-- Choose **Portfolio** in desktop **Secciones** or the mobile bottom tab.
+- Desktop: **Mi cartera** in the header (right of **Secciones**).
+- Mobile: bottom tab **Cartera**.
 - **Desktop:** use **Buscar en cartera** when holdings are present; edit quantities inline.
-- **Mobile:** tap **Agregar CEDEAR** or a holding row to edit; or arrive from a ficha via **Agregar al portfolio**.
+- **Mobile:** tap **Agregar CEDEAR** or a holding row to edit; or arrive from a ficha via **Agregar a mi cartera**.
 
 ## Driving it with Playwright
 
@@ -23,7 +24,7 @@ Preconditions:
 - `GET /portfolio` → 200.
 - No server-side seed data; holdings start empty per browser profile.
 
-- **Load page.** `page.goto(\`${VERIFY_BASE_URL}/portfolio\`)`. Active nav: desktop link **Portfolio** with `aria-current="page"`; mobile tab **Portfolio** highlighted in **Secciones principales**.
+- **Load page.** `page.goto(\`${VERIFY_BASE_URL}/portfolio\`)`. Active nav: desktop link **Mi cartera** with `aria-current`; mobile tab **Cartera** highlighted in **Secciones principales**.
 - **Desktop.** Viewport 1280×800: `getByRole('searchbox', { name: 'Buscar en cartera' })` visible once the table layout mounts.
 - **Mobile.** Viewport 390×844: `getByRole('button', { name: 'Agregar CEDEAR' })` visible; bottom tab bar present. Optional: `goto(\`${VERIFY_BASE_URL}/portfolio?agregar=AAPL\`)` → sheet heading **Agregar CEDEAR** or ticker title with **Agregar** sr-only prefix.
 - **Proof.** Screenshot `portfolio-desktop.png` at desktop width. If you add holdings via UI, re-open the page and confirm tickers persist (localStorage).
@@ -35,3 +36,4 @@ Preconditions:
 - Mobile never renders the full ~400-row table; do not expect per-ticker inputs for every CEDEAR on narrow viewports.
 - Storage format is unchanged across the mobile redesign; existing profiles load after upgrade.
 - **Desktop:** while a **Nominales** input has focus, row order and the **Solo en cartera** filter stay frozen so the active row does not jump or disappear mid-edit; order refreshes when focus leaves the table.
+- DCA and rebalance live under the same **Mi cartera** section (`lib/site-sections.ts` `PORTFOLIO_SECTION`); see [herramientas.md](./herramientas.md).

@@ -18,8 +18,9 @@ Spanish documentation for connecting assistants to the public CEDEARs MCP. Brows
 
 ## How to get to it (user POV)
 
+- Desktop: **Aprender → Datos y MCP**; mobile: **Más → Datos y MCP**.
 - Open `/mcp` in a normal browser (default `Accept` includes `text/html`).
-- Or follow **MCP** / connection links on home or footer.
+- Or follow MCP / connection links on home or footer.
 - Assistants use `https://cedears.com/mcp` as the remote `streamable-http` URL (`server.json` in repo root for the MCP Registry).
 
 ## Driving it with Playwright

@@ -21,7 +21,7 @@ The header exposes primary routes under `nav` **Secciones** on desktop (`md+`). 
 ## How to get to it (user POV)
 
 - **Desktop:** use links under **Secciones** in the header.
-- **Mobile:** use the bottom tabs; tap **Más** for Resultados, Dividendos, Cómo comprar, Comisiones and MCP.
+- **Mobile:** use the bottom tabs (**Mercado**, **Explorar**, **Cartera**, **Dólar**); tap **Más** for Calendario (Resultados, Dividendos) and Aprender (Cómo comprar, Comisiones, Datos y MCP).
 - Click any section link to exercise client navigation (e.g. **Dólar** → `/dolar-mep`).
 
 ## Driving it with Playwright

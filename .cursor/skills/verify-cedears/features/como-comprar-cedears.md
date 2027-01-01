@@ -13,7 +13,8 @@ Beginner SEO guide: qué es un CEDEAR, ratio, ALyC steps, costos, impuestos, and
 
 ## How to get to it (user POV)
 
-- Open `/como-comprar-cedears` or follow **Cómo comprar CEDEARs** from home or nuevos intro.
+- Desktop: **Aprender → Cómo comprar**; mobile: **Más → Cómo comprar**.
+- Or open `/como-comprar-cedears` / links from home or nuevos intro.
 - H1 **Cómo comprar CEDEARs en Argentina**.
 - Use the table of contents (desktop) or scroll sections on mobile.
 
