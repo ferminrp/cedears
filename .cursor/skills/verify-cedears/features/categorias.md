@@ -15,7 +15,7 @@ El sitio agrupa CEDEARs por etiquetas en `/categorias` y en fichas `/categoria/{
 
 ## How to get to it (user POV)
 
-- Nav **Categorías** → `/categorias` (H1 **Categorías de CEDEARs**).
+- Desktop/mobile: **Explorar** (tab or **Secciones**) → `/categorias` (H1 **Categorías de CEDEARs**).
 - Elegí una fila del índice o un chip **Otras categorías** en otra ficha temática.
 - URL directa de ejemplo: `/categoria/tecnologia` (canonical en `<head>`).
 

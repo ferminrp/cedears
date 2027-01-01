@@ -13,7 +13,8 @@ Calendario de CEDEARs que pagan dividendos en `/dividendos`, con yield, frecuenc
 
 ## How to get to it (user POV)
 
-- Nav **Dividendos** → `/dividendos`.
+- Desktop: **Calendario** → sub-nav **Dividendos**, or mobile **Más → Dividendos**.
+- URL directa `/dividendos`.
 - H1 **CEDEARs que pagan dividendos**; `<title>` incluye **yield y próximas fechas**.
 - Desde una ficha CEDEAR, enlace **Ver próximos dividendos** cuando aplica el bloque de dividendos del subyacente.
 

@@ -9,11 +9,11 @@ Indexable page for recent BYMA listings: ticker, company, inferred listing date,
 - `nuevos-alta-intro` — short explainer on what an **alta** means; links to `/como-comprar-cedears` and `/ratios`.
 - `nuevos-archive` — when older months exist, **Ver el listado completo** expands archive groups (`nuevos-cedears-older-heading`).
 - `nuevos-faq` — `CedearFaqs` + FAQPage JSON-LD (`NUEVOS_CEDEARS_FAQ` in `lib/nuevos-cedears.ts`).
-- `nuevos-discovery` — desktop **Nuevos** in **Secciones**; mobile **Más → Explorar → Nuevos**; home hero/footer links; sitemap + `llms.txt`.
+- `nuevos-discovery` — **Mercado** sub-nav **Nuevos** (visible on Mercado pages other than `/` and `/cedear/*`); home/footer links; sitemap + `llms.txt`. Not in the mobile **Más** sheet (Más only lists Calendario and Aprender).
 
 ## How to get to it (user POV)
 
-- Open `/nuevos-cedears` or follow **Nuevos** in the header (desktop) or **Más** sheet (mobile).
+- Open `/nuevos-cedears`, follow a home/footer link, or open any Mercado page with the sub-nav (p. ej. `/ratios`) and tap **Nuevos**.
 - H1 **Nuevos CEDEARs en BYMA**.
 - Tap a ticker row to open `/cedear/[ticker]`.
 

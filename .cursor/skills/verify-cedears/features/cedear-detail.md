@@ -1,6 +1,6 @@
 # CEDEAR detail (ficha)
 
-`/cedear/[ticker]` shows the price in pesos, whether it is fairly priced, an interactive chart, what moved the price, the three ways to buy it, a purchase calculator, key facts, similar CEDEARs, dividends, news and FAQs. JSON-LD: WebPage, BreadcrumbList and FAQ.
+`/cedear/[ticker]` shows the price in pesos, whether it is fairly priced, an interactive chart, what moved the price, the three ways to buy it, a purchase calculator, key facts, similar CEDEARs, dividends, news and FAQs. JSON-LD: WebPage, BreadcrumbList and FAQ. There is no side sheet: the row opens the full ficha.
 
 ## Sub-features
 
@@ -13,6 +13,12 @@
 - `detail-brl-underlying` — B3/BRL tickers show **Subyacente (BRL)** and must not include **vs teórico**; smoke uses `/cedear/B3SA3`.
 - `detail-mobile-action-bar` — `< md`: fixed link **Agregar a mi cartera** → `/portfolio?agregar={ticker}`; records the ticker in recents.
 - `detail-ticker-logo` — the initial stays visible when `/api/logo` fails.
+- `detail-ratio` — facts/FAQ use `formatRatio` / direction-aware copy (`1:3` for inverted tickers such as ABEV).
+
+## How to get to it (user POV)
+
+- Tap a listing row or search suggestion on home, or open `/cedear/AAPL` (example).
+- Breadcrumb **Mercado** returns to the listado.
 
 ## Driving it with Playwright
 
@@ -20,6 +26,7 @@
 - Click **5A**; the chart label changes.
 - Fill `getByLabel('Monto en pesos')` with `1234567`; the result says how many CEDEARs it buys.
 - At 390 px, **Agregar a mi cartera** goes to `/portfolio?agregar=AAPL`.
+- Optional: `/cedear/ABEV` shows ratio **1:3** and fair-value math consistent with one CEDEAR = three shares.
 
 ## Gotchas
 

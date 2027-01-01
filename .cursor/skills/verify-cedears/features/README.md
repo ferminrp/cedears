@@ -39,6 +39,6 @@ Each feature file uses H1, one intro paragraph, then these H2 sections in order:
 - [Dividendos](./dividendos.md) — calendario `/dividendos`, filtros, CSV, sticky mobile table.
 - [Data exports and feeds](./data-exports.md) — CSV, Markdown, JSON, sitemap.
 - [MCP connection guide](./mcp-docs.md) — `/mcp` HTML docs vs JSON-RPC on the same URL.
-- [Portfolio](./portfolio.md) — local holdings; desktop table vs mobile sheet and `?agregar=` deep links.
-- [Tools (DCA and rebalance)](./herramientas.md) — calculators under Herramientas.
-- [Ratios](./ratios.md) — conversion table, calculator, and CSV at `/ratios`.
+- [Portfolio](./portfolio.md) — **Mi cartera** / mobile **Cartera**; desktop table vs mobile sheet and `?agregar=` deep links.
+- [Tools (DCA and rebalance)](./herramientas.md) — calculators under **Mi cartera** (Rebalanceo / Compra periódica).
+- [Ratios](./ratios.md) — conversion table, `formatRatio` / CSV numeric ratios, calculator at `/ratios`.
